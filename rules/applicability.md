@@ -1,6 +1,6 @@
 # Applicability & Scope — Level 2 Module
 
-**Version:** v1.20.0 · **Canonical spec:** [HIG.md §0](../HIG.md#layer-0-applicability--scope) · **Archetype packs:** [archetypes/](./archetypes/)
+**Version:** v1.21.0 · **Canonical spec:** [HIG.md §0](../HIG.md#layer-0-applicability--scope) · **Archetype packs:** [archetypes/](./archetypes/)
 
 > Resolve archetype **before** applying any other HIG rules. Load the matching archetype pack for default module set.
 
@@ -52,7 +52,7 @@ Resolve **surface** alongside archetype for content/marketing routes:
 
 | Surface | When | Module |
 | --- | --- | --- |
-| **document** | Default; docs, blog, classic landing | [animation.md](./animation.md) only (**HIG-MOT-003** full) |
+| **document** | Default; docs, blog, classic landing | [animation.md](./animation.md) (**HIG-MOT-003** in full). For bounded Tier 2 motion on content routes, apply the [expressive surface matrix](./expressive-surface.md#motion-tier-taxonomy-normative). |
 | **hybrid** | Expressive regions on a document spine | [expressive-surface.md](./expressive-surface.md) |
 | **experience** | Motion/scroll/time as primary structure | [expressive-surface.md](./expressive-surface.md) |
 

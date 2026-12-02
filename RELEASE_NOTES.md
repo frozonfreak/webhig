@@ -4,6 +4,18 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.21.0](./HIG.md) - 2026-12-02
+
+Minor guidance update for scroll-driven motion and scrollytelling.
+
+- **Document content routes.** The surface matrix permits bounded Tier 2 spatial motion using transform and opacity with content and reduced-motion parity. The **HIG-MOT-003** deny list continues to apply. [Surface permissions](./rules/expressive-surface.md#motion-tier-taxonomy-normative)
+- **Scroll timelines.** The core CSS features are Baseline Newly available. Check support for the features used and keep a usable static path. [Motion guidance](./HIG.md#scroll-driven-animations)
+- **Hybrid stories.** The fixture provides pinned chapters, direct links, a skip path, and a linear reading path for reduced motion, narrow viewports, and browsers without the enhancement. The fixture includes procedures for manual browser and assistive-technology review. [Audit fixture](./examples/audit-fixtures/scroll-driven-motion/README.md)
+
+The release retains 98 Quick imperatives and 76 stable rule IDs. WCAG mappings, rule severities, and Core Web Vitals thresholds are unchanged.
+
+---
+
 ## [v1.20.0](./HIG.md) - 2026-11-27
 
 Minor guidance update. The release retains 98 Quick imperatives and 76 stable rule IDs.

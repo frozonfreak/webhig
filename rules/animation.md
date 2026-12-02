@@ -1,6 +1,6 @@
 # Animation & Motion — Level 2 Module
 
-**Version:** v1.20.0 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
+**Version:** v1.21.0 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -59,9 +59,11 @@ A very small `animation-duration` does **not** stop scroll-linked progress. `ani
 
 #### Scroll-driven animations
 
-`animation-timeline` (`scroll()`, `view()`, or a named scroll/view timeline) and script-created `ScrollTimeline` / `ViewTimeline` objects are motion (**HIG-A11Y-001**). Firefox 159 (27 October 2026) enables the CSS feature by default. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline) still marks it limited availability, not Baseline. Keep a usable non-animated path for browsers that lack it.
+`animation-timeline` (`scroll()`, `view()`, or a named scroll or view timeline) and script-created `ScrollTimeline` / `ViewTimeline` objects are motion (**HIG-A11Y-001**). Progress follows scroll position or an element's passage through the scrollport. A scroll-triggered animation changes time-based playback at a scroll threshold. Apply the reduced-motion requirement to both.
 
-The browser does not decide whether the movement is decorative or necessary. On document surfaces and on controls, **HIG-MOT-003** still applies. On hybrid or experience surfaces, classify page-level effects with **HIG-EXP-006**, **HIG-EXP-013**, and **HIG-EXP-014**.
+[MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline) lists the core CSS scroll-timeline features as **Baseline 2026, newly available** since October 2026. Check the exact features used in the project's supported browsers and keep a usable static path wherever support is missing.
+
+Apply **HIG-MOT-003** on document surfaces and on controls. Apply the [surface permission matrix](./motion-tiers.yaml) to page-level effects on content routes. Classify each effect by purpose under **HIG-EXP-013** and **HIG-EXP-014** where applicable.
 
 Under `prefers-reduced-motion: reduce`, disable the animation or set `animation-timeline` to `auto` or `none`, and keep the same information and actions. A `no-preference` wrapper around the scroll-driven rule meets the same obligation. Verify keyboard scrolling, 200% zoom, and programmatic scrolling. A static check MAY flag a missing timeline reset; it does not judge necessity or distraction, and it does not see Web Animations API timelines.
 
@@ -98,7 +100,7 @@ Micro-animations are **functional feedback only** — never decorative flourish.
 
 ### Deny list (**HIG-MOT-003**)
 
-Applies in full to **document** surfaces (page-level) and to **interactive controls** on all surfaces. On content routes declared **hybrid** or **experience**, page-level motion MUST be classified (**HIG-EXP-013**, **HIG-EXP-014**) and permitted only per [motion-tiers.yaml](./motion-tiers.yaml) (**HIG-EXP-006**), subject to parity (**HIG-EXP-003**) and navigation (**HIG-EXP-005**).
+Applies in full to **document** surfaces and to **interactive controls** on all surfaces. Document content routes MAY use the bounded Tier 2 allowance in [motion-tiers.yaml](./motion-tiers.yaml) (**HIG-EXP-006**) alongside this deny list. On hybrid and experience content routes, the matrix governs page-level motion, with classification (**HIG-EXP-013**, **HIG-EXP-014**), parity (**HIG-EXP-003**), and navigation (**HIG-EXP-005**).
 
 * Decorative loops, idle wiggles, continuous brand ornaments, autoplay attention-grabbers.
 * Parallax, scroll-jacking, large-field oscillations.

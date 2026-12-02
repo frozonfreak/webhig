@@ -10,27 +10,68 @@
     <main>
       <h1>Scroll-driven animation</h1>
       <p>
-        This page uses <code>view()</code> and <code>scroll()</code>. The words stay in the
-        document. The bar is decorative. Emulate <code>prefers-reduced-motion: reduce</code>,
-        then repeat with keyboard scrolling, 200% zoom, and the programmatic button.
+        Follow three steps for planning a rain garden, or go straight to the checklist.
+        The chapter text and links work with and without the animated illustration.
       </p>
+      <p><a href="#checklist">Skip the story and open the checklist</a></p>
+      <nav aria-label="Story chapters">
+        <ol>
+          <li><a href="#observe">Observe the runoff</a></li>
+          <li><a href="#redirect">Redirect the water</a></li>
+          <li><a href="#plant">Plant the basin</a></li>
+        </ol>
+      </nav>
+      <section class="story" aria-label="Planning a rain garden" data-hig-motion-class="narrative" data-hig-motion-tier="3">
+        <div class="story-stage" aria-hidden="true">
+          <svg viewBox="0 0 160 88" width="160" height="88" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 36 42 14 77 36 M12 32v36h56V31 M4 68h76q18 0 29 10t46-10" />
+            <path class="story-water" d="M78 36v26q0 5 12 5t21 7" stroke-dasharray="4 3" />
+            <path class="story-plants" d="M122 76V54m0 14-8-8m8 4 7-9m8 17V51m0 14 9-8" />
+          </svg>
+        </div>
+        <div>
+          <section class="chapter chapter-observe">
+            <h2 id="observe" tabindex="-1">Observe the runoff</h2>
+            <p>Watch where water leaves the roof and where it collects after rain.</p>
+          </section>
+          <section class="chapter chapter-redirect">
+            <h2 id="redirect" tabindex="-1">Redirect the water</h2>
+            <p>Plan a route from the downspout to a shallow planting basin away from the building.</p>
+          </section>
+          <section class="chapter chapter-plant">
+            <h2 id="plant" tabindex="-1">Plant the basin</h2>
+            <p>Choose plants suited to local conditions and to the basin's wet and dry periods.</p>
+          </section>
+        </div>
+      </section>
+      <section aria-labelledby="checklist">
+        <h2 id="checklist" tabindex="-1">Rain garden checklist</h2>
+        <ul>
+          <li>Mark where roof runoff leaves the building.</li>
+          <li>Choose a basin location away from the building.</li>
+          <li>Check which local plants suit the basin.</li>
+        </ul>
+        <p><a href="#observe">Return to the first chapter</a></p>
+      </section>
       <section class="scroller" tabindex="0" aria-labelledby="scroll-heading">
         <h2 id="scroll-heading">Scroll container</h2>
-        <p>Focus this region and scroll with the keyboard, or use the button below.</p>
+        <p>Focus this region and scroll with the keyboard.</p>
         <div class="track">
           <p class="marker">Section marker. This text stays available when motion is reduced.</p>
           <p id="bar-label">Decorative scroll progress</p>
           <div class="bar" aria-hidden="true"></div>
         </div>
       </section>
-      <button type="button" id="jump">Scroll the container</button>
+      <button type="button" id="jump" hidden>Scroll the container</button>
     </main>
     <script>
-      document.querySelector('#jump').addEventListener('click', () => {
+      const jump = document.querySelector('#jump');
+      jump.addEventListener('click', () => {
         const scroller = document.querySelector('.scroller');
         scroller.scrollBy(0, 240);
         scroller.focus();
       });
+      jump.hidden = false;
     </script>
   </body>
 </html>

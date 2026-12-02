@@ -1,8 +1,8 @@
-# The Web HIG & Product Engine Contract — v1.20.0
+# The Web HIG & Product Engine Contract — v1.21.0
 
 ## Executive Summary
 
-The Web HIG v1.20.0 defines design principles, normative requirements, information architecture, state machines, interaction rules, accessibility standards, security & privacy standards, and programmatic execution constraints for modern web applications, content, commerce, and server-driven web platforms.
+The Web HIG v1.21.0 defines design principles, normative requirements, information architecture, state machines, interaction rules, accessibility standards, security & privacy standards, and programmatic execution constraints for modern web applications, content, commerce, and server-driven web platforms.
 
 This release adds a three-layer consumption model and archetype rule packs:
 
@@ -171,7 +171,7 @@ Content routes MUST declare a **surface** in product scope (**HIG-EXP-001**). If
 
 | Surface | Description |
 | --- | --- |
-| **document** | Default — reading order matches structure; **HIG-MOT-003** applies in full to page-level motion |
+| **document** | Default — reading order matches structure; **HIG-MOT-003** applies in full. Content routes may use the bounded Tier 2 spatial allowance in §1.5. |
 | **hybrid** | Document spine plus expressive regions — **HIG-EXP-002** through **HIG-EXP-012** mandatory |
 | **experience** | Motion, scroll, or time as primary structure — **HIG-EXP-002** through **HIG-EXP-012** mandatory |
 
@@ -241,9 +241,11 @@ A very small `animation-duration` does **not** stop scroll-linked progress. `ani
 
 #### Scroll-driven animations
 
-CSS scroll-driven animations are motion. `animation-timeline` with `scroll()`, `view()`, or a named `scroll-timeline` / `view-timeline`, and script-created `ScrollTimeline` or `ViewTimeline` objects, tie progress to scrolling or visibility rather than to elapsed time. Firefox 159, released 27 October 2026, enables the CSS feature by default. [MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline) still marks `animation-timeline` **limited availability**, not Baseline. Provide a usable non-animated path wherever the project's browsers lack the feature.
+CSS scroll-driven animations are motion. `animation-timeline` with `scroll()`, `view()`, or a named scroll or view timeline, and script-created `ScrollTimeline` or `ViewTimeline` objects, tie progress to scroll position or an element's passage through a scrollport. Scroll-triggered animations start or change playback at a scroll threshold and then progress on a time-based timeline. Both are subject to **HIG-A11Y-001**.
 
-The browser does not infer whether scroll-linked movement is decorative or necessary. Classify it with **HIG-A11Y-001**, with **HIG-MOT-003** on document surfaces and on interactive controls, and with **HIG-EXP-006**, **HIG-EXP-013**, and **HIG-EXP-014** for page-level motion on hybrid or experience surfaces.
+[MDN](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/animation-timeline) lists the core CSS scroll-timeline features as **Baseline 2026, newly available** since October 2026. Check the exact features used against the project's supported browsers and provide a usable static path when support is missing. Feature detection can include `animation-range` when the effect relies on it.
+
+Classify page-level scroll motion by purpose and apply **HIG-EXP-006**, **HIG-EXP-013**, and **HIG-EXP-014** where applicable. **HIG-MOT-003** applies on document surfaces and on interactive controls. See the [scrollytelling example](./rules/expressive-surface.md#scrollytelling-informative).
 
 Under `prefers-reduced-motion: reduce`, scroll-driven animations MUST be disabled or returned to the document timeline (`animation: none`, or `animation-timeline: auto` or `none`) and replaced by a static equivalent that keeps the same information and actions. Declaring the scroll-driven rule only inside `@media (prefers-reduced-motion: no-preference)` meets the same obligation. Verify keyboard scrolling, 200% zoom, and programmatic scrolling (`scrollTo`, `scrollBy`, or focus movement). A pointer-wheel check is not sufficient. Movement that hides required content, or that is the only way to reach a destination, still fails **HIG-EXP-002** and **HIG-EXP-005**.
 
@@ -299,13 +301,15 @@ Micro-animations are **functional feedback only** — never decorative flourish.
 * **Reduced motion:** §1.3 still applies — under `prefers-reduced-motion: reduce`, replace spatial micro-motion with instant state changes or a minimal opacity fade.
 * **One job:** a micro-animation MUST communicate exactly one of: affordance, acknowledgment, state change, or progress. If removing it loses no information and no feedback, it belongs on the deny list.
 
-* **Expressive surface exception (HIG-MOT-003):** On content routes with `surface: hybrid` or `surface: experience`, the deny list MUST still apply to **interactive controls**. Page-level ambient or narrative motion is governed by §1.5 (**HIG-EXP-006**), not by treating all brand motion as micro-feedback.
+* **Page-level motion (HIG-MOT-003):** On document content routes, the bounded Tier 2 allowance in §1.5 applies alongside the deny list. On hybrid and experience content routes, **HIG-EXP-006** governs page-level effects. The deny list applies in full to interactive controls on every surface.
 
 ### 1.5 Expressive Surface Baseline
 
 > **Level 2 module:** [rules/expressive-surface.md](./rules/expressive-surface.md)
 
 Fluid, scroll-driven, and motion-forward marketing surfaces MUST satisfy **HIG-EXP-001** through **HIG-EXP-012** when scope declares **hybrid** or **experience**. This baseline targets the majority of modern portfolio, agency, and campaign sites without prescribing visual patterns.
+
+On document content routes, **HIG-EXP-006** permits bounded Tier 2 spatial motion using transform and opacity only, subject to the [matrix constraints](./rules/motion-tiers.yaml), including content and reduced-motion parity. **HIG-MOT-003** continues to prohibit parallax, scroll-jacking, and large-field oscillations on document surfaces.
 
 | Rule ID | Requirement (summary) |
 | --- | --- |
@@ -1647,6 +1651,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.21.0 (2026-12-02):** §1.3 refreshes scroll timeline compatibility guidance. §1.5 clarifies bounded Tier 2 spatial motion on document content routes and adds a hybrid scrollytelling example. The audit fixture covers pinned chapters, direct navigation, a skip path, reduced motion, and reflow.
 * **v1.20.0 (2026-11-27):** Minor informative guidance release. §9.5 adds conditional digital-credential presentation guidance. §7.5 adds user-visible agent control boundaries. §6.6 adds accessibility-preserving Compute Pressure guidance. §7.6 distinguishes generated drafts from verified records. §1.3 extends reduced-motion review to pointer progress timelines and notes CSS `random()`. §6.4 notes Compression Dictionary Transport. Credential and pressure fixtures are conditional integration review, not static rules. Filter Effects Level 2, the WebAgents Community Group report, and pointer-timeline automation are tracked and deferred. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes.
 * **v1.19.0 (2026-11-20):** Minor informative guidance release. §7.4 adds target verification before, and result verification after, state-changing agent operations. §5.3 adds embedded-frame focus guidance for the `focus-without-user-activation` Permissions Policy. §3.2 adds foldable-device posture guidance. §5.5 describes geolocation accuracy as a 68% confidence radius. Embedded-frame, device-posture and image-text fixtures are manual or integration review, not static rules. The WCAG image-text contrast proposal, ARIA `listview`, `text-autospace-size`, View Transitions shadow roots and the Web Install API are tracked and deferred. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes.
 * **v1.18.0 (2026-11-13):** Minor packaging release for agent consumption. Accessibility, forms, motion, and performance rules carry maturity, browser target, fallback, automated checks, manual checks, and a source date. Audits judge outcomes and test both branches when a fallback exists. `image-animation` stays an experimental technique and is not a pass. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes. The ATAG update is tracked and not yet a requirement.

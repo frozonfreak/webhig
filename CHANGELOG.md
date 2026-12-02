@@ -17,6 +17,14 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
 ---
 
+## [1.21.0] - 2026-12-02
+
+### Changed
+
+- Clarify the bounded Tier 2 allowance on document content routes under **HIG-EXP-006** and the continued application of **HIG-MOT-003**. Refresh scroll timeline compatibility guidance, add a hybrid scrollytelling example, and extend the [scroll-driven motion fixture](./examples/audit-fixtures/scroll-driven-motion/) with pinned chapters and a static reading path.
+
+---
+
 ## [1.20.0] - 2026-11-27
 
 ### Added

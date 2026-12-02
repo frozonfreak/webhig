@@ -1,9 +1,9 @@
 # The Web HIG — Motion tier registry (machine-readable)
-# Version: 1.20.0
+# Version: 1.21.0
 # Normative prose: rules/expressive-surface.md § Motion tier taxonomy
 # Enforced by: HIG-EXP-006, HIG-EXP-013, HIG-EXP-014
 
-version: "1.20.0"
+version: "1.21.0"
 
 # Numeric tiers (Tier 0–3) align with motion_class for functional/spatial/narrative.
 # "ambient" is a separate motion_class (environmental loops — not narrative structure).
@@ -52,6 +52,7 @@ motion_classes:
       state, or required meaning — grain, idle marks, background loops, atmospheric
       WebGL/Rive accents. MUST be pausable; MUST default off under prefers-reduced-motion.
 
+# Page-level permissions below apply to content routes.
 # Permission levels: allowed | limited | denied
 # "limited" requires ALL constraints listed in limited_constraints[motion_class][surface]
 
@@ -77,7 +78,7 @@ limited_constraints:
     document:
       - MUST use transform and opacity only (HIG-MOT-005)
       - MUST NOT exceed one bounded expressive region per viewport unless documented exception
-      - MUST NOT couple to scroll-jacking on the main document (HIG-EXP-005)
+      - MUST comply with HIG-MOT-003, including its bans on parallax, scroll-jacking, and large-field oscillations
       - MUST satisfy HIG-EXP-002 and HIG-EXP-003
     hybrid: []
     experience: []
@@ -104,7 +105,7 @@ limited_constraints:
 
 # "allowed" on experience still requires universal HIG-EXP-* obligations; constraints above apply where listed.
 
-# HIG-MOT-003 applies to all motion_class on document surface page-level except functional (Tier 1).
+# HIG-MOT-003 applies in full on document surfaces, including the bounded Tier 2 allowance on content routes.
 # On hybrid/experience, HIG-MOT-003 deny list applies to interactive controls only;
 # page-level motion MUST comply with surface_permissions above.
 

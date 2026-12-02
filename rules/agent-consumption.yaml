@@ -1,10 +1,10 @@
 # The Web HIG — agent consumption metadata
-# Version: 1.20.0
+# Version: 1.21.0
 # Packaging for agents and auditors. Not a conformance score.
 # Intentional differences from Modern Web Guidance 1.0: docs/research/2026-11-13-brief.md
 # Regenerate is manual. npm run validate checks this file.
 
-version: "1.20.0"
+version: "1.21.0"
 reviewed: "2026-11-27"
 
 rules:
@@ -101,7 +101,7 @@ rules:
     minimum_browser_target: "Project supported browser matrix."
     fallback: "No decorative motion. The static state is the path."
     automated_checks: "A stylesheet cannot prove that motion is decorative."
-    manual_checks: "Whether the motion is essential or decorative, on document surfaces and on controls."
+    manual_checks: "Check functional motion on controls and the deny list on document surfaces. Apply HIG-EXP-006 to bounded Tier 2 motion on document content routes."
     source_date: "2026-11-13"
 
   HIG-MOT-004:

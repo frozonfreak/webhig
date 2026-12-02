@@ -1,6 +1,6 @@
 # The Web HIG — Core (Level 0)
 
-**Version:** v1.20.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Practical:** [HIG-LITE.md](./HIG-LITE.md) · **Full spec:** [HIG.md](./HIG.md)
+**Version:** v1.21.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Practical:** [HIG-LITE.md](./HIG-LITE.md) · **Full spec:** [HIG.md](./HIG.md)
 
 Session preamble: philosophy, vocabulary, archetype resolution, and simplicity rule. Load once per session alongside Layer 1 Quick Reference.
 
@@ -34,7 +34,7 @@ For **content** routes, also declare **surface** in product scope ([HIG-EXP-001]
 
 | Surface | Meaning |
 | --- | --- |
-| **document** | Default — strict functional motion (**HIG-MOT-003**) |
+| **document** | Default. Full **HIG-MOT-003** deny list. Content routes have a bounded Tier 2 spatial allowance under **HIG-EXP-006**. |
 | **hybrid** | Document spine + expressive regions → load [expressive-surface.md](./rules/expressive-surface.md) |
 | **experience** | Motion/scroll/time as structure → load [expressive-surface.md](./rules/expressive-surface.md) |
 

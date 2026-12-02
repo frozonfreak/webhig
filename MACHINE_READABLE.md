@@ -6,7 +6,7 @@ Layer 7 defines how requirements become **deterministic** for linters, CI, and A
 
 ---
 
-## Today (v1.20.0)
+## Today (v1.21.0)
 
 | Artifact | Format | Purpose |
 | --- | --- | --- |

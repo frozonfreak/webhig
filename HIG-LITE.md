@@ -1,6 +1,6 @@
 # The Web HIG — Practical Guide (Layer 2)
 
-**Version:** v1.20.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
+**Version:** v1.21.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
 
 Practical documentation with rule IDs and checklists. Start with [HIG-QUICK.md](./HIG-QUICK.md) (Layer 1, ~5 min); open this file when you need rule ID links and archetype guidance. Load [rules/manifest.yaml](./rules/manifest.yaml) topic modules when the task requires depth beyond this summary.
 
@@ -73,7 +73,7 @@ Code-split route/feature load failures follow the same error recovery contract: 
 
 - Application CSS MUST NOT use `transition: all` — enumerate properties (**HIG-MOT-001** → [§1.1](./HIG.md#11-direct-manipulation--motion-ergonomics))
 - Use motion duration tokens (**HIG-MOT-002** → [§3.1](./HIG.md#31-design-token-architecture))
-- No decorative micro-animations on **document** surface and on **controls** everywhere (**HIG-MOT-003** → [§1.4](./HIG.md#14-functional-micro-animations)); hybrid/experience page motion via tiers (**HIG-EXP-006** → [§1.5](./HIG.md#15-expressive-surface-baseline))
+- Apply **HIG-MOT-003** on document surfaces and controls everywhere ([§1.4](./HIG.md#14-functional-micro-animations)). On content routes, use **HIG-EXP-006** for page-level motion, including the bounded Tier 2 allowance on document surfaces ([§1.5](./HIG.md#15-expressive-surface-baseline)).
 - Prefer `transform` / `opacity` for micro-feedback (**HIG-MOT-005** → [§1.4](./HIG.md#14-functional-micro-animations))
 - Destructive actions reversible where practical; no optimistic destructive confirmation without undo (**HIG-MUT-001** → [§2.4](./HIG.md#24-destructive-actions--permission-guardrails))
 

@@ -1,6 +1,6 @@
 # Expressive Surface Baseline — Level 2 Module
 
-**Version:** v1.20.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
+**Version:** v1.21.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
 
 > Standalone extract for progressive loading. Covers fluid, scroll-driven, and motion-forward **content** surfaces (~60–70% of public marketing and portfolio web). Not a visual pattern library — behavioral obligations only.
 
@@ -20,7 +20,7 @@ After archetype resolution, declare a **surface** per route or route group in `d
 
 | Surface | Description | Typical examples |
 | --- | --- | --- |
-| **document** | Reading order equals visual structure; motion is functional micro-feedback only | Blog, docs, classic landing, incredibles-style conversion page |
+| **document** | Reading order equals visual structure; functional motion and a bounded Tier 2 allowance on content routes | Blog, docs, classic landing |
 | **hybrid** | Document spine plus expressive regions (hero, reel, pinned section, kinetic type) | Agency home, SaaS marketing, studio launch |
 | **experience** | Structure revealed through scroll, time, or motion; fluid layout is primary | Portfolio index, campaign microsite, reel-first studio |
 
@@ -46,7 +46,7 @@ Application, commerce checkout, and auth routes MUST use **document** surface re
 
 Works with **HIG-A11Y-001**; exceeds minimum WCAG animation guidance for marketing surfaces.
 
-CSS scroll-driven animations (`animation-timeline`, `scroll()`, `view()`, and named scroll or view timelines) are page-level motion when they move the surface. They are not exempt because progress follows scrolling. Firefox 159 enables the CSS feature by default; it remains limited availability, not Baseline. Shortening `animation-duration` does not stop a scroll or view timeline. Reset `animation-timeline` to `auto` or `none`, or disable the animation, and check keyboard scrolling, 200% zoom, and programmatic scrolling. Necessity and distraction stay manual under the tier matrix below.
+CSS scroll-driven animations are page-level motion when they move the surface. Follow [the scroll-driven motion guidance](./animation.md#scroll-driven-animations) for browser support, static parity, and reduced motion. Shortening `animation-duration` alone leaves scroll-linked progress active.
 
 ### Navigation & scroll integrity
 
@@ -89,16 +89,16 @@ Page-level motion MUST comply with [motion-tiers.yaml](./motion-tiers.yaml) `sur
 
 **Limited** constraints (summary; authoritative list in YAML):
 
-* **document + spatial:** transform/opacity only; one bounded expressive region per viewport unless excepted; no scroll-jacking as sole nav; **HIG-EXP-002**, **HIG-EXP-003**.
+* **document content + spatial:** transform/opacity only; one bounded expressive region per viewport unless a documented exception applies; no main-document scroll takeover; **HIG-EXP-002**, **HIG-EXP-003**.
 * **hybrid + narrative:** skip/pause; must not block primary CTA; prefer one primary sequence per route; **HIG-EXP-003**.
 * **hybrid + ambient:** pausable; no autoplay audio; off/static under reduced motion; pause when tab hidden.
 * **experience + narrative / ambient:** skip/pause (narrative); pausable + media rules (ambient); **HIG-EXP-002**, **HIG-EXP-003**.
 
-**HIG-MOT-003 vs tiers:** On **document** surface, **HIG-MOT-003** applies to **all** page-level motion (only Tier 1 functional allowed). On **hybrid** and **experience**, **HIG-MOT-003** deny list applies to **controls only**; page-level motion MUST follow the matrix above — not a blanket decorative ban.
+**HIG-MOT-003 and surface permissions.** The deny list applies in full to document surfaces and interactive controls on every surface. Document content routes MAY use bounded Tier 2 spatial motion that satisfies the matrix and the deny list. On hybrid and experience content routes, the matrix governs page-level effects.
 
 **HIG-MOT-004** (≤300 ms) applies to **micro-feedback on controls** only. Tier 2–3 and ambient sequences are not micro-feedback.
 
-Scroll-jacking and parallax that violate **HIG-EXP-005** or **limited** spatial rules remain **denied** regardless of tier.
+Parallax, scroll-jacking, and large-field oscillations remain prohibited on document surfaces under **HIG-MOT-003**. On hybrid and experience content routes, **HIG-EXP-005** governs scroll takeover.
 
 ### Semantics & kinetic type
 
@@ -122,16 +122,16 @@ Scroll-jacking and parallax that violate **HIG-EXP-005** or **limited** spatial 
 | --- | --- |
 | HIG-EXP-001 | All content routes (declaration); default document if missing |
 | HIG-EXP-002–012 | Content archetype with `surface: hybrid` or `surface: experience` |
-| HIG-EXP-006, **HIG-EXP-013**, **HIG-EXP-014** | All content routes (matrix on document too); classification mandatory on hybrid/experience |
+| HIG-EXP-006, **HIG-EXP-013**, **HIG-EXP-014** | All content routes. Apply the matrix to document routes too, including **HIG-EXP-002** and **HIG-EXP-003** for the Tier 2 allowance. Classification is mandatory on hybrid and experience routes. |
 
-Commerce, application, and auth routes: **document** surface only — full **HIG-MOT-003**, no narrative tier.
+Application, commerce checkout, and auth routes use **document** surfaces with the full **HIG-MOT-003** deny list. The bounded Tier 2 allowance is for content routes.
 
 ---
 
 ## Agent workflow
 
 1. Resolve archetype → **content** (or other).
-2. Read `surface` from product scope (**HIG-EXP-001**).
+2. Read `surface` from product scope (**HIG-EXP-001**) and apply the matrix to page-level motion on content routes.
 3. If `hybrid` or `experience`, preload this module before applying global decorative-motion bans to page-level motion.
 4. Still enforce universal **HIG-A11Y-***, **HIG-TOK-***, **HIG-SEC-***, and Layer 6 performance rules.
 
@@ -147,6 +147,14 @@ These patterns are covered by the baseline above; optional future extensions may
 | Case study / campaign | **HIG-EXP-002**, **HIG-EXP-006**, **HIG-EXP-003** |
 | Conversion landing (document surface) | **HIG-MOT-003**; use **forms** module when forms exist |
 | Reel-first / cinematic home | **HIG-EXP-006**, **HIG-EXP-008**, **HIG-EXP-012** |
+
+### Scrollytelling (informative)
+
+A hybrid case study can keep the summary, chapter links, and primary action in ordinary HTML. Each chapter explains one step and can have a pinned illustration that changes as the reader scrolls. That sequence is Tier 3 when the changes carry story beats. A single bounded reveal or a parallax effect may be Tier 2 when it only changes the presentation. Scroll scrubbing, sticky positioning, horizontal translation, image sequences, and morphing can implement either purpose. Sticky positioning by itself is layout.
+
+Start with readable chapters and usable links. Add the enhanced layout and motion where the browser and viewport support them. Offer a skip link or equivalent escape and keep the same chapters and primary action under reduced motion. For an image sequence, a static set of labeled key frames can preserve meaningful stages. Keep required text in the DOM and keep motion assets off the LCP critical path.
+
+Use the [scroll-driven motion fixture](../examples/audit-fixtures/scroll-driven-motion/) to check direct chapter links, forward and reverse keyboard navigation, focus around pinned content, 320 CSS px reflow, and the static path. See [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [Chrome's scrollytelling guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling).
 
 ---
 

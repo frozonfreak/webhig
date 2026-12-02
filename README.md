@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.20.0-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.21.0-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -166,7 +166,11 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.20.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.21.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+
+### New in v1.21.0: scroll-driven motion and scrollytelling
+
+Document content routes can use one bounded region of Tier 2 spatial motion per viewport, with transform and opacity and an equivalent reduced-motion path. The [Expressive Surface Baseline](./rules/expressive-surface.md#scrollytelling-informative) shows how a hybrid content route can use a narrative sequence with direct chapter links and a skip path. The [audit fixture](./examples/audit-fixtures/scroll-driven-motion/README.md) covers pinned content, keyboard navigation, and reflow at 320 CSS pixels.
 
 ### New in v1.20.0: accessible credential flows and agent supervision
 

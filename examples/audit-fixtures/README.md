@@ -13,7 +13,7 @@ Sourced from the **2026-10-09**, **2026-10-16**, [**2026-10-23**](../../docs/res
 | Firefox 158 Android `aria-busy` (2026-10-13) | Manual review checklist in [`firefox-158-android-talkback.md`](./firefox-158-android-talkback.md); device testing pending |
 | JPEG XL (Chrome 155) | Spec-only — see **HIG-DOC-005**; no automated failure here |
 | Scoped transitions vs `transition: all` | [motion-transition-regression/](./motion-transition-regression/) — illustrative; not a normative rule change |
-| Firefox 159 scroll-driven animations (2026-10-27) | [scroll-driven-motion/](./scroll-driven-motion/) — reduced motion, keyboard, zoom, and programmatic scroll. Execution pending. A static check may flag a missing timeline reset; necessity stays manual. |
+| Scroll-driven motion and scrollytelling | [scroll-driven-motion/](./scroll-driven-motion/) — pinned chapters, direct links, a skip path, keyboard focus, reduced motion, 320 CSS px reflow, and programmatic scroll. |
 | Animated images (2026-11-07) | [animated-images/](./animated-images/) — pause or stop control, duration, essential-motion judgment, reduced motion, and a fallback in engines that ignore `image-animation`. The property is not a pass. Execution pending. |
 | Embedded-frame focus (Chrome 158, 2026-11-17) | [embedded-frame-focus/](./embedded-frame-focus/) — dialog and popover opening with `focus-without-user-activation` denied, user-initiated focus, keyboard reachability, and focus return. Integration test, not a static scan. Execution pending. |
 | Device Posture CRD (2026-11-17) | [device-posture/](./device-posture/) — folded and continuous layouts using WebDriver posture simulation where supported: content placement, focus order, announcements, reflow. Informative. Execution pending. |
