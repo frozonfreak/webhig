@@ -1,8 +1,8 @@
-# The Web HIG & Product Engine Contract — v1.21.0
+# The Web HIG & Product Engine Contract - v1.22.0
 
 ## Executive Summary
 
-The Web HIG v1.21.0 defines design principles, normative requirements, information architecture, state machines, interaction rules, accessibility standards, security & privacy standards, and programmatic execution constraints for modern web applications, content, commerce, and server-driven web platforms.
+The Web HIG defines design principles, normative requirements, information architecture, state machines, interaction rules, accessibility standards, security & privacy standards, and programmatic execution constraints for modern web applications, content, commerce, and server-driven web platforms.
 
 This release adds a three-layer consumption model and archetype rule packs:
 
@@ -269,6 +269,8 @@ The outcome is the same for every animation technology. When [WCAG 2.2.2 Pause, 
 
 Where an implementation sets the property, that is supporting evidence only. The audit still checks the user control, the duration, and whether the movement is essential. Absence of the property is not a failure. Presence of the property is not a pass. Until stable cross-engine support exists, keep a static image, video controls, or a script control that works in the supported matrix. See the [13 November research disposition](./docs/research/2026-11-13-brief.md) and the [animated-image fixture](./examples/audit-fixtures/animated-images/README.md).
 
+For scale or zoom transitions and animated charts, the [transition guidance](./rules/animation.md#scale-and-chart-transitions-informative) gives review cases for preserving context, keeping motion optional, and conveying the same information in static states.
+
 ### 1.4 Functional Micro-Animations
 
 Micro-animations are **functional feedback only** — never decorative flourish. They exist to acknowledge input, clarify state change, or communicate progress. Brand personality MAY live in timing tokens and easing, not in idle ornament.
@@ -330,6 +332,8 @@ On document content routes, **HIG-EXP-006** permits bounded Tier 2 spatial motio
 
 Normative detail and agent workflow: [rules/expressive-surface.md](./rules/expressive-surface.md).
 
+For scroll snapping, active chapter navigation, and reading progress indicators, see the [scroll navigation guidance](./rules/expressive-surface.md#scroll-navigation-informative). Review scroll reachability, programmatic chapter state, and orientation without the visual indicator.
+
 ---
 
 ## Layer 2: Information Architecture & Product Standards
@@ -370,6 +374,8 @@ Every page MUST ship:
   * Use SPA route guards or framework navigation blockers as primary interception.
   * Use `beforeunload` as a secondary backstop for tab close / external reload.
   * Implement `localStorage`/`IndexedDB` auto-save drafts for multi-step forms.
+
+For click-through stories, walkthroughs, and drill-down stories, see the [guided navigation guidance](./rules/ux.md#guided-navigation-informative). For configurators, 360° product spins, and 3D models, see the [commerce guidance](./rules/archetypes/commerce.md#product-inspection-and-configuration-informative).
 
 ### 2.4 Destructive Actions & Permission Guardrails
 
@@ -957,6 +963,8 @@ Three exceptions apply. A frame with transient user activation can still move fo
 * **Do not assume.** A component that works in a top-level page can behave differently in a frame, so test it in a frame, not only in isolation.
 
 **Integration test.** Add an iframe fixture with the policy denied and run it as a manual or integration test. Open a dialog and a popover from a click and from a timer. Confirm that user-initiated focus (click, Tab, Shift+Tab) works, that every control in the open dialog is keyboard-reachable, that Escape and the close control work, and that focus returns to the trigger. Repeat with focus delegated from the parent. See the [embedded-frame focus fixture](./examples/audit-fixtures/embedded-frame-focus/README.md). This is not a static HTML scanning rule: the header, the `allow` attribute, and the runtime behavior come from different documents. No new rule ID and no change to **HIG-A11Y-008**. See the [20 November research disposition](./docs/research/2026-11-20-brief.md).
+
+For interactive video, annotations, comparison sliders, scrubbers, magnifiers, and lightboxes, see the [interactive media guidance](./rules/accessibility.md#interactive-media-and-inspection-informative). Review keyboard operation and single-pointer alternatives to dragging independently.
 
 ### 5.4 Target Sizes
 
@@ -1651,6 +1659,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.22.0 (2026-12-02):** Adds informative guidance and manual review cases for 17 optional interaction techniques covering scroll navigation, guided stories, motion, interactive media, and product inspection.
 * **v1.21.0 (2026-12-02):** §1.3 refreshes scroll timeline compatibility guidance. §1.5 clarifies bounded Tier 2 spatial motion on document content routes and adds a hybrid scrollytelling example. The audit fixture covers pinned chapters, direct navigation, a skip path, reduced motion, and reflow.
 * **v1.20.0 (2026-11-27):** Minor informative guidance release. §9.5 adds conditional digital-credential presentation guidance. §7.5 adds user-visible agent control boundaries. §6.6 adds accessibility-preserving Compute Pressure guidance. §7.6 distinguishes generated drafts from verified records. §1.3 extends reduced-motion review to pointer progress timelines and notes CSS `random()`. §6.4 notes Compression Dictionary Transport. Credential and pressure fixtures are conditional integration review, not static rules. Filter Effects Level 2, the WebAgents Community Group report, and pointer-timeline automation are tracked and deferred. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes.
 * **v1.19.0 (2026-11-20):** Minor informative guidance release. §7.4 adds target verification before, and result verification after, state-changing agent operations. §5.3 adds embedded-frame focus guidance for the `focus-without-user-activation` Permissions Policy. §3.2 adds foldable-device posture guidance. §5.5 describes geolocation accuracy as a 68% confidence radius. Embedded-frame, device-posture and image-text fixtures are manual or integration review, not static rules. The WCAG image-text contrast proposal, ARIA `listview`, `text-autospace-size`, View Transitions shadow roots and the Web Install API are tracked and deferred. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes.

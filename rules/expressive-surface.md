@@ -1,6 +1,6 @@
 # Expressive Surface Baseline — Level 2 Module
 
-**Version:** v1.21.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
+**Version:** v1.22.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
 
 > Standalone extract for progressive loading. Covers fluid, scroll-driven, and motion-forward **content** surfaces (~60–70% of public marketing and portfolio web). Not a visual pattern library — behavioral obligations only.
 
@@ -155,6 +155,12 @@ A hybrid case study can keep the summary, chapter links, and primary action in o
 Start with readable chapters and usable links. Add the enhanced layout and motion where the browser and viewport support them. Offer a skip link or equivalent escape and keep the same chapters and primary action under reduced motion. For an image sequence, a static set of labeled key frames can preserve meaningful stages. Keep required text in the DOM and keep motion assets off the LCP critical path.
 
 Use the [scroll-driven motion fixture](../examples/audit-fixtures/scroll-driven-motion/) to check direct chapter links, forward and reverse keyboard navigation, focus around pinned content, 320 CSS px reflow, and the static path. See [W3C Reflow](https://www.w3.org/WAI/WCAG22/Understanding/reflow.html) and [Chrome's scrollytelling guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scrollytelling).
+
+### Scroll navigation (informative)
+
+* **Scroll snapping.** Prefer proximity snapping when panel lengths vary. Use mandatory snapping only after checking that users can reach all content, including content between snap points, at narrow widths and high zoom. Preserve native scrolling and a natural exit. Test keyboard, touch, and wheel input in both directions, including in a nested scroll region. [CSS scroll snap guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll_snap/Basic_concepts)
+* **Scrollspy or active chapter navigation.** Use real fragment links. If a table of contents marks the chapter in view, expose that state on the corresponding link with `aria-current="location"`. Passive scrolling leaves keyboard focus where it is. Test direct links and reverse scrolling, then disable the enhancement and verify the links still work. [Scroll snap state sync guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-behaviors/scroll-snap-state-sync)
+* **Reading progress indicator.** Treat scroll percentage as position within the reading area. Keep purely decorative indicators out of the accessibility tree and avoid live announcements of continuous scroll updates. Use labeled chapter links when readers need to know where they are. Check that the indicator respects reduced motion and that orientation remains available when the bar is hidden. [Scroll progress indicator guidance](https://developer.chrome.com/docs/modern-web-guidance/guides/ui-atoms/scroll-progress-indicator)
 
 ---
 

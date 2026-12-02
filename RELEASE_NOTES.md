@@ -4,6 +4,17 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.22.0](./HIG.md) - 2026-12-02
+
+Web HIG adds guidance and manual review cases for 17 optional interaction techniques.
+
+- **Scroll and guided navigation.** Check content reachability with scroll snapping, active chapter state, orientation without a progress bar, and the ability to revisit or leave a guided sequence. [Scroll navigation](./rules/expressive-surface.md#scroll-navigation-informative) and [guided navigation](./rules/ux.md#guided-navigation-informative)
+- **Motion and interactive media.** Check equivalent information under reduced motion, usable media controls, comparison and seeking without dragging, and focus restoration when closing a media viewer. [Transitions](./rules/animation.md#scale-and-chart-transitions-informative) and [interactive media](./rules/accessibility.md#interactive-media-and-inspection-informative)
+- **Product inspection and configuration.** Check configuration state, rotation and camera controls, and access to product details without the enhanced viewer. [Commerce guidance](./rules/archetypes/commerce.md#product-inspection-and-configuration-informative)
+- **Quick and Practical profiles.** Quick spells out single-pointer alternatives to dragging and reduced-motion behavior for input-linked effects. Practical links to interaction guidance and to review guidance for delegated agent actions and consequential generated drafts. [Quick accessibility](./HIG-QUICK.md#accessibility) and [Practical guide](./HIG-LITE.md#when-to-load-more)
+
+---
+
 ## [v1.21.0](./HIG.md) - 2026-12-02
 
 Minor guidance update for scroll-driven motion and scrollytelling.

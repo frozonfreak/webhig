@@ -17,6 +17,18 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
 ---
 
+## [1.22.0] - 2026-12-02
+
+### Added
+
+- Add informative guidance and manual review cases for 17 techniques across [scroll navigation](./rules/expressive-surface.md#scroll-navigation-informative), [guided stories](./rules/ux.md#guided-navigation-informative), [motion transitions](./rules/animation.md#scale-and-chart-transitions-informative), [interactive media](./rules/accessibility.md#interactive-media-and-inspection-informative), and [product inspection](./rules/archetypes/commerce.md#product-inspection-and-configuration-informative).
+
+### Changed
+
+- Clarify alternatives to dragging and reduced-motion behavior in [Quick Reference](./HIG-QUICK.md#accessibility). Link interaction techniques and user-facing agent guidance from the [Practical guide](./HIG-LITE.md#when-to-load-more).
+
+---
+
 ## [1.21.0] - 2026-12-02
 
 ### Changed

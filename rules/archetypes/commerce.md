@@ -1,6 +1,6 @@
 # Archetype Pack — Commerce
 
-**Version:** v1.21.0 · **Archetype:** `commerce` · **Matrix:** [applicability.md](../applicability.md)
+**Version:** v1.22.0 · **Archetype:** `commerce` · **Matrix:** [applicability.md](../applicability.md)
 
 Product listings, PDPs, cart, checkout. Conversion-critical, payment-sensitive.
 
@@ -45,3 +45,11 @@ All content defaults **plus:** HIG-SSR-001–003, HIG-MUT-001, HIG-MUT-002, HIG-
 | Checkout flow | forms, mutations, security |
 | Product filters/facets | search, ux (URL sync) |
 | Cart optimistic updates | mutations, states |
+
+## Product inspection and configuration (informative)
+
+Keep product specifications and essential images available when enhanced media fails to load. Load optional viewers without blocking the product page's primary content. Use the [interactive media guidance](../accessibility.md#interactive-media-and-inspection-informative) for shared controls and the [performance module](../performance.md) for loading and review.
+
+* **Product configurator or live preview.** Label options and show the current selection in text alongside the preview. Update price and availability with the selected configuration and expose applicable status messages without moving focus. Test an available and unavailable combination, then disable the preview and verify users can still select and review their configuration. [Product page research](https://baymard.com/research/product-page) and [WAI status messages guidance](https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html)
+* **360° product spin.** Offer labeled controls to rotate or select a view. Keep representative stills such as front, side, and back views available, and favor user-initiated rotation. Test whether the shopper can inspect the same relevant details without dragging and when the image sequence fails to load. [Product video and 360-view research](https://baymard.com/ecommerce-design-examples/video-and-360-views)
+* **Interactive 3D model.** Provide a lightweight preview image, labeled camera or preset-view controls, and a reset. Keep essential dimensions, materials, and details in text and still images. Test keyboard and single-pointer operation, then confirm product details remain available when the viewer or model asset is unavailable. [Product media UX guidelines](https://shopify.dev/docs/storefronts/themes/product-merchandising/media/media-ux)

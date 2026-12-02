@@ -1,8 +1,8 @@
 # The Web HIG — Progressive loading manifest
-# Version: 1.21.0
+# Version: 1.22.0
 # Human-readable index: rules/INDEX.md
 
-version: "1.21.0"
+version: "1.22.0"
 
 registries:
   - rules/registry.yaml
@@ -63,6 +63,9 @@ modules:
       - motion language
       - parallax
       - horizontal scroll
+      - scroll snap
+      - scrollspy
+      - reading progress
       - surface hybrid
       - surface experience
       - hig-exp
@@ -105,6 +108,12 @@ modules:
       - screen reader
       - wcag
       - target size
+      - interactive video
+      - hotspot
+      - comparison slider
+      - scrubber
+      - magnification
+      - lightbox
     rules:
       - HIG-A11Y-001
       - HIG-A11Y-002
@@ -133,6 +142,11 @@ modules:
       - destructive
       - undo
       - breadcrumb
+      - click-through story
+      - slideshow
+      - guided tour
+      - walkthrough
+      - drill-down story
       - document fundamentals
       - seo
     rules:

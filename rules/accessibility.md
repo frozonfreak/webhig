@@ -1,6 +1,6 @@
 # Accessibility — Level 2 Module
 
-**Version:** v1.21.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
+**Version:** v1.22.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -60,6 +60,17 @@ Icon buttons MUST have accessible names (**HIG-A11Y-004**). Images MUST have `al
 | Drag/drop | Keyboard alternative MUST exist |
 
 **Embedded content and programmatic focus (informative).** Chrome 158 and Edge 158 add the opt-in `focus-without-user-activation` Permissions Policy. When it is denied for the initiating frame, `element.focus()`, `window.focus()`, `autofocus`, and the focusing steps of dialogs and popovers are blocked, unless the frame has transient user activation or focus is already inside it. A focused parent can delegate focus to a child. Clicking and tabbing are never blocked. **A dialog or popover can still open with its focus step blocked**, so a cross-origin authentication, payment, or application widget can leave keyboard focus outside an open dialog. Open dialogs from the user-activation handler where practical. After a programmatic open, check where focus landed. Keep the dialog keyboard-reachable and dismissible if it did not move. Embedders that deny the policy deliver focus by delegation or leave it allowed for frames that need it. Test with an iframe fixture (policy denied): dialog and popover opening, user-initiated focus, keyboard reachability, and focus return. Manual or integration test, not a static scan. No change to **HIG-A11Y-008**. See [HIG.md §5.3](../HIG.md#embedded-content-and-programmatic-focus-informative) and the [fixture](../examples/audit-fixtures/embedded-frame-focus/README.md).
+
+### Interactive media and inspection (informative)
+
+For author-controlled dragging, [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html) also calls for a way to complete the action with a single pointer without dragging, subject to its exceptions. Verify that path independently of keyboard access.
+
+* **Interactive video.** Provide accessible playback and seeking controls, with captions and other alternatives as applicable under WCAG. Make chapter links and essential choices available outside time-limited overlays. Test reaching a chapter and making a choice with the keyboard and without waiting for the overlay. [WAI media guidance](https://www.w3.org/WAI/media/av/)
+* **Hotspots or interactive annotations.** Use named buttons for disclosures and links for destinations. Keep essential annotations available in a logical text order. Verify that every annotation is reachable by keyboard and touch, including when a hotspot overlaps another or is hidden by the current view. [WAI disclosure pattern](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/)
+* **Before-and-after comparison slider.** Label both states, and provide controls such as Before and After buttons to inspect each in full. If intermediate positions matter, provide a way to select them by click or tap without dragging. Test the comparison with keyboard, touch, and zoom. [WAI slider pattern](https://www.w3.org/WAI/ARIA/apg/patterns/slider/)
+* **Manual scrubber.** Prefer a labeled native range input where it fits. Present meaningful values, such as playback time or a named step. Offer click or tap to seek, or step controls that reach the available values. Verify that keyboard and touch users can move directly to a specific point. [WAI media seek example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek/)
+* **Zoom or magnification.** Provide labeled zoom and reset controls for media inspection. If panning reveals otherwise hidden detail, provide a way to reach it without a drag gesture. Preserve browser zoom. Test that the needed detail remains visible and controls stay reachable on a narrow viewport. [Product image zoom research](https://baymard.com/research-articles/ensure-sufficient-image-resolution-and-zoom)
+* **Lightbox or focused media viewer.** When modal, apply **HIG-A11Y-008**. Name the viewer, provide a visible Close control and Escape behavior, and restore focus to the launching control. Test closing after navigating to another image or changing zoom. [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
 
 ## 5.4 Target Sizes
 

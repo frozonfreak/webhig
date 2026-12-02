@@ -1,6 +1,6 @@
 # The Web HIG — Quick Reference
 
-**Layer 1** · ~5 minutes · **Version:** v1.21.0
+**Layer 1** · ~5 minutes · **Version:** v1.22.0
 
 **Pin this file — that is the whole onboarding path.** You do not need the rest of the repository to start.
 
@@ -136,12 +136,12 @@ Route/feature chunk failures are error states too: keep meaningful error text an
 68. Never use `<div onClick>` or `<span onClick>` for interactive controls.
 69. Every control must have an accessible name — especially icon-only buttons. Prefer visible/`<label>` text; verify names against the browser accessibility tree (platform AccName), not a simplified attribute checklist — especially for web components, slots, and hidden ID refs.
 70. Every informative image must have meaningful `alt` text; decorative images use `alt=""`.
-71. All functionality must be operable by keyboard alone.
+71. All functionality must be operable by keyboard alone. Where WCAG 2.2 SC 2.5.7 applies, also offer a way to perform the action with one pointer without dragging, such as by clicking or tapping controls.
 72. Focus must be visible on every interactive element — never `outline: none` without a custom ring.
 73. Modals must trap focus inside and restore focus to the trigger on close.
 74. Provide a "Skip to main content" link as the first tabbable element.
 75. Interactive targets MUST be at least 24×24 CSS px (**HIG-A11Y-007**) — WCAG 2.5.8 AA baseline; WCAG exceptions apply. Primary touch actions SHOULD use 44×44 CSS px as an HIG ergonomic recommendation — not mandatory for conformance.
-76. Respect `prefers-reduced-motion` — replace time-based motion with instant state changes or a minimal opacity fade. Scroll-linked movement (`animation-timeline`, `scroll()`, `view()`) is still motion; shortening `animation-duration` does not stop it.
+76. Respect `prefers-reduced-motion`. Use instant state changes or a minimal opacity fade for time-based effects. Disable scroll- and pointer-linked motion or provide an equivalent without the input-linked effect. Keep essential information and actions available with enhanced motion off.
 77. Content must remain usable at 200% zoom without loss of functionality.
 78. Dynamic content updates must be announced to screen readers (`aria-live` or focus management).
 79. Do not disable browser zoom or pinch-to-zoom.

@@ -1,6 +1,6 @@
 # Animation & Motion — Level 2 Module
 
-**Version:** v1.21.0 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
+**Version:** v1.22.0 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -81,6 +81,11 @@ The outcome covers every animation technology, including GIF, animated PNG, anim
 
 * Replace transform/momentum animations with instant state changes or a minimal opacity fade.
 * Disable parallax, auto-playing carousels, native View Transitions morphing, decorative looping motion, and unguarded scroll-driven animation.
+
+#### Scale and chart transitions (informative)
+
+* **Scale or zoom transition.** Preserve a recognizable point of reference when moving from an overview to a detail. Keep text and controls available throughout. Use an instant change or minimal fade under reduced motion. Verify that both paths reach the same detail and that the transition does not intercept browser zoom or shift keyboard focus unexpectedly. [WAI animation guidance](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)
+* **Animated infographic or chart transition.** Use motion to clarify what changed, such as how the same values move from one grouping to another. Keep scales and labels interpretable, and provide a text summary or structured data where needed to convey the same information. Verify that a reader can reach the same comparison with animation disabled. [Animated chart research](https://vis.stanford.edu/papers/animated-transitions.html) and [WAI complex images guidance](https://www.w3.org/WAI/tutorials/images/complex/)
 
 ## 1.4 Functional Micro-Animations
 

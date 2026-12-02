@@ -1,6 +1,6 @@
 # The Web HIG — Practical Guide (Layer 2)
 
-**Version:** v1.21.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
+**Version:** v1.22.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
 
 Practical documentation with rule IDs and checklists. Start with [HIG-QUICK.md](./HIG-QUICK.md) (Layer 1, ~5 min); open this file when you need rule ID links and archetype guidance. Load [rules/manifest.yaml](./rules/manifest.yaml) topic modules when the task requires depth beyond this summary.
 
@@ -138,6 +138,7 @@ Load [rules/expressive-surface.md](./rules/expressive-surface.md) when scope dec
 - For accessibility, forms, motion, or performance, read [rules/agent-consumption.yaml](./rules/agent-consumption.yaml) with the rule. Follow its maturity, browser target, fallback, and checks. A modern API is not a pass ([§7.1](./HIG.md#agent-consumption-metadata)).
 - For state-changing agent operations, resolve and validate the target against live state before execution, read back the result and check the postcondition after it, and report completion only when verified. Distinguish attempted, accepted, queued, and completed ([§7.4](./HIG.md#74-agent-tool-schema-review-informative), informative).
 - For agent tool execution, review current-schema validation, rejection of unknown tools, constrained repair and redacted audit trails ([§7.4](./HIG.md#74-agent-tool-schema-review-informative), informative; no automated website audit rule).
+- For products with delegated agent actions, show the agent's scope and approval points, provide ways to pause or cancel, and show what happened. Keep consequential generated drafts distinct from verified records and let a person review and correct them before commitment. [Agent controls](./rules/ai-enforcement.md#75-user-visible-agent-control-boundaries-informative) and [generated drafts](./rules/ai-enforcement.md#76-generated-drafts-and-records-informative)
 - Critical mutations SHOULD be idempotent (**HIG-MUT-002** → [§4.5](./HIG.md#45-concurrency-conflict--idempotency))
 
 ## 9. Security (universal)
@@ -180,6 +181,10 @@ After resolving archetype, preload the default module set:
 | Task signal | Load (Level 2 module) |
 | --- | --- |
 | Combobox, dialog, tabs, keyboard widget | [rules/accessibility.md](./rules/accessibility.md) |
+| Interactive video, annotations, comparison sliders, scrubbers, magnification, lightbox | [Interactive media and inspection](./rules/accessibility.md#interactive-media-and-inspection-informative) |
+| Scroll snapping, active chapter navigation, reading progress | [Scroll navigation](./rules/expressive-surface.md#scroll-navigation-informative) |
+| Slideshow, guided tour, drill-down story | [Guided navigation](./rules/ux.md#guided-navigation-informative) |
+| Configurator, 360° product spin, interactive 3D model | [Product inspection and configuration](./rules/archetypes/commerce.md#product-inspection-and-configuration-informative) |
 | Form, validation, checkout | [rules/forms.md](./rules/forms.md) |
 | Data table, dashboard density | [rules/data-density.md](./rules/data-density.md) |
 | SSR, RSC, streaming, mutations | [rules/architecture.md](./rules/architecture.md) + [framework/](./framework/) |
@@ -188,6 +193,7 @@ After resolving archetype, preload the default module set:
 | i18n, RTL, locale | [rules/i18n.md](./rules/i18n.md) |
 | CSP, auth, PII, cookies | [rules/security.md](./rules/security.md) |
 | Animation, view transitions | [rules/animation.md](./rules/animation.md) |
+| Scale or zoom transitions, animated charts | [Scale and chart transitions](./rules/animation.md#scale-and-chart-transitions-informative) |
 | Loading, empty, error states | [rules/states.md](./rules/states.md) |
 | Edge case or spec conflict | [HIG.md](./HIG.md) (Level 3) |
 
