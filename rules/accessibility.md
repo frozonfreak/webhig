@@ -1,6 +1,6 @@
 # Accessibility — Level 2 Module
 
-**Version:** v1.23.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
+**Version:** v1.24.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -71,6 +71,12 @@ For author-controlled dragging, [WCAG 2.2 SC 2.5.7](https://www.w3.org/WAI/WCAG2
 * **Manual scrubber.** Prefer a labeled native range input where it fits. Present meaningful values, such as playback time or a named step. Offer click or tap to seek, or step controls that reach the available values. Verify that keyboard and touch users can move directly to a specific point. [WAI media seek example](https://www.w3.org/WAI/ARIA/apg/patterns/slider/examples/slider-seek/)
 * **Zoom or magnification.** Provide labeled zoom and reset controls for media inspection. If panning reveals otherwise hidden detail, provide a way to reach it without a drag gesture. Preserve browser zoom. Test that the needed detail remains visible and controls stay reachable on a narrow viewport. [Product image zoom research](https://baymard.com/research-articles/ensure-sufficient-image-resolution-and-zoom)
 * **Lightbox or focused media viewer.** When modal, apply **HIG-A11Y-008**. Name the viewer, provide a visible Close control and Escape behavior, and restore focus to the launching control. Test closing after navigating to another image or changing zoom. [WAI modal dialog pattern](https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/)
+
+### Interactive data and maps (informative)
+
+For a yield chart, a text summary can answer a trend question. For exact comparisons, provide accessible values with units, time range and relevant uncertainty. For a map of pickup sites, let users find and select a site in a list. Keep the pin and list selection synchronized, label the reset control, and preserve focus in the view being used. Announce a committed selection without announcing every pan or hover. For a calculator, show the inputs, units and assumptions alongside the result and label estimates.
+
+**Manual review.** Look up the same value or place in both views. Select and clear a result using keyboard and touch. Disable the enhanced visual and verify that the underlying question can still be answered.
 
 ## 5.4 Target Sizes
 

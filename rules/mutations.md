@@ -1,6 +1,6 @@
 # Mutations, Conflicts & Idempotency — Level 2 Module
 
-**Version:** v1.23.0 · **Canonical spec:** [HIG.md §2.4, §4.5](../HIG.md#24-destructive-actions--permission-guardrails) · **Rule IDs:** HIG-MUT-001, HIG-MUT-002
+**Version:** v1.24.0 · **Canonical spec:** [HIG.md §2.4, §4.5](../HIG.md#24-destructive-actions--permission-guardrails) · **Rule IDs:** HIG-MUT-001, HIG-MUT-002
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -33,3 +33,9 @@ User A updates → User B updates → Conflict detected → Resolve / merge / ov
 | Payments | Idempotency key required; no blind retry |
 
 Conflict UI MUST present diff/merge/overwrite options — see [states.md](./states.md) §2.5.
+
+### Partial batch outcomes (informative)
+
+After a batch update, identify which items succeeded, which failed and which still await confirmation. Offer a retry for unresolved items only when it is safe under the retry rules above. Reconcile unknown outcomes before resubmitting. Test a mixed result and verify that retrying leaves completed items alone.
+
+For a reorderable list, offer labeled Move up and Move down buttons alongside dragging. After a move, keep focus with the item and expose its new position, such as “Delivery, 2 of 5.” Test keyboard operation and a single-pointer tap independently.

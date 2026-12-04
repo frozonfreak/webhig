@@ -1,6 +1,6 @@
 # Data Density — Level 2 Module
 
-**Version:** v1.23.0 · **Canonical spec:** [HIG.md §3.3](../HIG.md#33-data-density-standards-application--dashboard) · **Rule IDs:** HIG-DEN-001–008 · **Archetypes:** Application / Dashboard
+**Version:** v1.24.0 · **Canonical spec:** [HIG.md §3.3](../HIG.md#33-data-density-standards-application--dashboard) · **Rule IDs:** HIG-DEN-001–008 · **Archetypes:** Application / Dashboard
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -27,3 +27,5 @@ Additional requirements:
 * **HIG-DEN-008:** Datasets >100 rows SHOULD use virtual scrolling — see [performance.md](./performance.md).
 
 Sortable tables MUST have keyboard-accessible sort controls — see [accessibility.md](./accessibility.md) §5.3.
+
+For paged and progressively loaded collections, review [filter and return behavior](./search.md#collection-filters-and-return-state-informative).

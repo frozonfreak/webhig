@@ -15,6 +15,10 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 - Make Quick installation usable by the CLI, generate initial project configuration, preserve user settings, reject incompatible pins and malformed merge blocks before writes, and resolve `init` through its declared installer dependency.
 - Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./READINESS.md).
 
+## [1.24.0] - 2026-12-04
+
+- Add informative examples for collection navigation, multi-step and batch edits, checkout continuity, chart and map alternatives, and AI draft preservation.
+
 ---
 
 ## [1.23.0] - 2026-12-04

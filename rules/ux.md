@@ -1,6 +1,6 @@
 # UX & Information Architecture — Level 2 Module
 
-**Version:** v1.23.0 · **Canonical spec:** [HIG.md §2.1–2.4](../HIG.md#layer-2-information-architecture--product-standards) · **Rule IDs:** HIG-DOC-001–006, HIG-SEO-001–003, HIG-MUT-001, HIG-SIM-001
+**Version:** v1.24.0 · **Canonical spec:** [HIG.md §2.1–2.4](../HIG.md#layer-2-information-architecture--product-standards) · **Rule IDs:** HIG-DOC-001–006, HIG-SEO-001–003, HIG-MUT-001, HIG-SIM-001
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -46,6 +46,10 @@ Every page MUST ship:
 * **Interactive slideshow or click-through story.** Provide labeled Previous and Next controls and identify the current chapter or slide. Let users revisit earlier slides directly when the sequence is long. If rotation is provided, give it a visible stop control and stop rotation when focus enters. Verify that a keyboard user can move in both directions, that using Previous or Next preserves focus on the control, and that hidden slides have no reachable controls. [WAI carousel pattern](https://www.w3.org/WAI/ARIA/apg/patterns/carousel/)
 * **Guided tour or walkthrough.** Offer contextual help during the relevant task. If a tour is useful, make it dismissible and keep a visible way to reopen it. Verify that keyboard users can dismiss and reopen the tour and can complete the task after skipping it. Apply the existing focus rules when the tour uses a dialog. [Onboarding research](https://www.nngroup.com/articles/onboarding-tutorials/)
 * **Drill-down story.** Keep a labeled route back to the overview, and preserve the selected context and filters where applicable. Verify that browser Back and the in-page return path recover the expected view and that a shared detail URL still offers a route to the overview. [GOV.UK breadcrumbs guidance](https://design-system.service.gov.uk/components/breadcrumbs/)
+
+### Returning from detail (informative)
+
+When a split view collapses to a single pane, keep the selected record open. Provide a return route to its originating list. Resize while reading a record, return, and check the filters, item position and focus. See [collection filters and return state](./search.md#collection-filters-and-return-state-informative).
 
 ## 2.4 Destructive Actions & Permission Guardrails
 

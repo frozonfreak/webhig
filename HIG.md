@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.23.0
+# The Web HIG & Product Engine Contract - v1.24.0
 
 ## Executive Summary
 
@@ -377,6 +377,10 @@ Every page MUST ship:
 
 For click-through stories, walkthroughs, and drill-down stories, see the [guided navigation guidance](./rules/ux.md#guided-navigation-informative). For configurators, 360° product spins, and 3D models, see the [commerce guidance](./rules/archetypes/commerce.md#product-inspection-and-configuration-informative).
 
+#### Returning from detail (informative)
+
+When a split view collapses to a single pane, keep the selected record open. Provide a return route to its originating list. Resize while reading a record, return, and check the filters, item position and focus. See [collection filters and return state](#collection-filters-and-return-state-informative).
+
 ### 2.4 Destructive Actions & Permission Guardrails
 
 * **Role-Based Visibility** (App/Auth): Hide or explicitly disable actions that exceed a user's RBAC permissions. If disabled due to permissions, explain required administrative privileges on focus/hover.
@@ -487,6 +491,16 @@ Requirements:
 * **HIG-SRCH-005:** No-results and error states MUST follow §2.5 / §2.6 taxonomies.
 * **HIG-SRCH-006:** Recent searches MAY be persisted locally; persisted searches MUST respect privacy settings (Layer 9).
 
+#### Collection filters and return state (informative)
+
+In a catalog with an Apply button, show the applied filters beside the results and let the user remove each one. Keep draft selections in the filter panel until Apply. When results settle, announce the count if known, or explain that no items match and offer a way to revise the filters. Keep focus on the active control. Only the latest request may update results or announce their status.
+
+Put shareable query, filters and sort in the collection URL when appropriate for the data. Keep sensitive search terms private. Keep draft choices, focus and scroll position local to the visit. Browser Back and the detail page’s return link should recover the applied state and the originating item, including items loaded on later pages. Use native history and scroll restoration where sufficient. If the item has disappeared, restore valid filters and return to the results heading with a short explanation.
+
+For suggestions, make the consequence of selection clear: filling the query, choosing a value, or opening a detail page. Follow the existing combobox keyboard pattern where applicable. With pagination, Load more or an endless feed, keep later results and destinations beyond the list reachable with supported inputs.
+
+**Manual review.** On mobile, apply two facets, remove one, reach zero matches, then recover. Delay an older request until after a newer one returns. Check the results, focus and announcement. Open a later item and try both return routes. Open the shared URL in a fresh session and verify the applied state without the previous visit’s draft or focus.
+
 ### 2.10 Notifications Taxonomy
 
 | Type | Duration | Use when |
@@ -517,6 +531,12 @@ Forms MUST follow these standards (Commerce checkout, Application settings, Auth
 | **Multi-step forms** | Show progress indicator; preserve state between steps; allow back navigation |
 | **Draft persistence** | Auto-save drafts for forms >3 fields or multi-step flows (§2.3) |
 | **Error summary** | On submit failure, focus error summary linking to first invalid field |
+
+#### Reviewing and resuming a task (informative)
+
+In a multi-step application, show the current step and which answers still need work. At review, give each answer an Edit link to its field and a clear route back to review. Keep the other answers intact. When a changed answer invalidates a later step, mark it for review before commitment. On resume, identify the last saved step and any expired answers. Preserve recoverable values within the existing storage and privacy rules.
+
+**Manual review.** Resume an incomplete application, edit one reviewed answer and submit an invalid value. Follow the error summary to that field, correct it and return to review. Check focus, the other answers and the updated completion state. See [partial batch outcomes](#partial-batch-outcomes-informative).
 
 ---
 
@@ -755,6 +775,8 @@ Additional requirements:
 * **HIG-DEN-007:** Operational data requiring URL state SHOULD use pagination over infinite scroll; infinite scroll is permitted for feed/browse patterns.
 * **HIG-DEN-008:** Datasets >100 rows SHOULD use virtual scrolling to maintain performance (Layer 6).
 
+For paged and progressively loaded collections, review [filter and return behavior](#collection-filters-and-return-state-informative).
+
 ---
 
 ## Layer 4: Interaction, State Architecture & Data Protection
@@ -869,6 +891,20 @@ User A updates ──> User B updates ──> Conflict detected ──> Resolve 
 | Destructive actions | MUST NOT auto-retry |
 | Payments | Idempotency key required; no blind retry |
 
+#### Partial batch outcomes (informative)
+
+After a batch update, identify which items succeeded, which failed and which still await confirmation. Offer a retry for unresolved items only when it is safe under the retry rules above. Reconcile unknown outcomes before resubmitting. Test a mixed result and verify that retrying leaves completed items alone.
+
+For a reorderable list, offer labeled Move up and Move down buttons alongside dragging. After a move, keep focus with the item and expose its new position, such as “Delivery, 2 of 5.” Test keyboard operation and a single-pointer tap independently.
+
+#### Variant selection and checkout (informative)
+
+Show the selected variant in text beside its swatch and keep the image, price and availability in sync. Before commitment, show the selected items, quantities, delivery charges, taxes and payable total. Label provisional amounts as estimates. Make guest checkout visible where offered.
+
+Across a payment redirect or embedded checkout, retain eligible cart items and an order reference. Show pending or unknown while reconciling the verified transaction state. Show confirmation only on verified success. On confirmed failure or cancellation, explain how to resume safely. While an earlier attempt is unresolved, offer a status check and avoid initiating a second payment. Apply the existing payment idempotency rules to retries.
+
+**Manual review.** Choose an unavailable variant and check the text feedback. Change delivery and review the revised total. Return from checkout once with confirmation delayed and once after cancellation. Check the retained items, displayed state, and that a safe retry produces a single order and payment.
+
 ### 4.6 Offline & Degraded Mode (Application/Dashboard)
 
 ```
@@ -965,6 +1001,12 @@ Three exceptions apply. A frame with transient user activation can still move fo
 **Integration test.** Add an iframe fixture with the policy denied and run it as a manual or integration test. Open a dialog and a popover from a click and from a timer. Confirm that user-initiated focus (click, Tab, Shift+Tab) works, that every control in the open dialog is keyboard-reachable, that Escape and the close control work, and that focus returns to the trigger. Repeat with focus delegated from the parent. See the [embedded-frame focus fixture](./examples/audit-fixtures/embedded-frame-focus/README.md). This is not a static HTML scanning rule: the header, the `allow` attribute, and the runtime behavior come from different documents. No new rule ID and no change to **HIG-A11Y-008**. See the [20 November research disposition](./docs/research/2026-11-20-brief.md).
 
 For interactive video, annotations, comparison sliders, scrubbers, magnifiers, and lightboxes, see the [interactive media guidance](./rules/accessibility.md#interactive-media-and-inspection-informative). Review keyboard operation and single-pointer alternatives to dragging independently.
+
+#### Interactive data and maps (informative)
+
+For a yield chart, a text summary can answer a trend question. For exact comparisons, provide accessible values with units, time range and relevant uncertainty. For a map of pickup sites, let users find and select a site in a list. Keep the pin and list selection synchronized, label the reset control, and preserve focus in the view being used. Announce a committed selection without announcing every pan or hover. For a calculator, show the inputs, units and assumptions alongside the result and label estimates.
+
+**Manual review.** Look up the same value or place in both views. Select and clear a result using keyboard and touch. Disable the enhanced visual and verify that the underlying question can still be answered. See the [accessibility module](./rules/accessibility.md#interactive-data-and-maps-informative).
 
 ### 5.4 Target Sizes
 
@@ -1490,6 +1532,12 @@ Where a product turns model output into something a person might rely on — esp
 
 This is specification review guidance, not a scanned-site rule and not a new rule ID. See the [27 November research disposition](./docs/research/2026-11-27-brief.md).
 
+#### Selective editing and regeneration (informative)
+
+A plain editable draft can serve a simple or tightly coupled change. When suggestions can be accepted individually, give each one an operable accept and dismiss control. Distinguish proposed text, accepted edits, and saved or verified outcomes. When regeneration overlaps manual edits, preserve the current draft and offer the new version for review before replacement. A side-by-side diff is optional. Use the authority checks in §7.5 before executing a consequential action.
+
+**Manual review.** Accept one suggestion, dismiss another, then type a correction while regeneration is pending. Deliver the older response last. Check that the correction survives, dismissed text stays out of the draft, and the displayed save and execution states reflect what actually happened.
+
 ## Layer 8: Quality Assurance & CI/CD Gates
 
 CI gates are classified by enforcement level:
@@ -1662,6 +1710,8 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 ### 8.1 Version History
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
+
+* **v1.24.0 (2026-12-04):** Adds manual review cases for collection return state, multi-step work, checkout recovery, interactive data and selective AI editing.
 
 * **v1.23.0 (2026-12-04):** Extends §7.5 with enforceable delegation, action-specific approvals and private-session memory isolation.
 * **v1.22.0 (2026-12-02):** Adds informative guidance and manual review cases for 17 optional interaction techniques covering scroll navigation, guided stories, motion, interactive media, and product inspection.

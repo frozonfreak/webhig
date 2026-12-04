@@ -1,9 +1,9 @@
 # The Web HIG — machine-readable rule registry
-# Version: 1.23.0
+# Version: 1.24.0
 # Normative prose: HIG.md · Index: rules/INDEX.md · Tooling: NPM-TOOLING.md
 # Regenerate: node scripts/sync-registry.mjs
 
-version: "1.23.0"
+version: "1.24.0"
 
 rules:
   HIG-SIM-001:

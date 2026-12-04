@@ -1,6 +1,6 @@
 # AI & Agent Enforcement — Level 2 Module
 
-**Version:** v1.23.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
+**Version:** v1.24.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -80,6 +80,12 @@ Check delegated scope at execution, independently of model output and ambient si
 ## 7.6 Generated drafts and records (informative)
 
 Where model output can become a record someone relies on, keep the draft distinct from the verified record, keep source and provenance available where showing them is appropriate, and let a person review and correct the draft before a consequential commitment. Give control over source capture and retention in products that capture a source. Make cancellation stop pending work where possible and show any effects already applied. Apply deletion to the stated content and disclose retention limits. Recording controls from the 25 November 2026 care-work study are not universal requirements for every AI interface. See [HIG.md §7.6](../HIG.md#76-generated-drafts-and-records-informative).
+
+### Selective editing and regeneration (informative)
+
+A plain editable draft can serve a simple or tightly coupled change. When suggestions can be accepted individually, give each one an operable accept and dismiss control. Distinguish proposed text, accepted edits, and saved or verified outcomes. When regeneration overlaps manual edits, preserve the current draft and offer the new version for review before replacement. A side-by-side diff is optional. Use the authority checks in §7.5 before executing a consequential action.
+
+**Manual review.** Accept one suggestion, dismiss another, then type a correction while regeneration is pending. Deliver the older response last. Check that the correction survives, dismissed text stays out of the draft, and the displayed save and execution states reflect what actually happened.
 
 ## Layer 8: CI/CD Gates
 

@@ -4,6 +4,10 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.24.0](./HIG.md) - 2026-12-04
+
+Review what survives a return, retry or delayed response. Exercise the [collection](./rules/search.md), [form](./rules/forms.md), [payment](./rules/archetypes/commerce.md) and [draft editing](./rules/ai-enforcement.md) cases that match your product. For interactive charts and maps, repeat the lookup using the [accessible alternative](./rules/accessibility.md#interactive-data-and-maps-informative). The [Quick Reference](./HIG-QUICK.md) carries the cross-cutting guidance on return state, private search terms, safe retries, late responses and accessible results into its existing 98 imperatives. The contract retains 76 stable rule IDs.
+
 ## [v1.23.0](./HIG.md) - 2026-12-04
 
 Products that delegate browsing tasks should check each action against the user's grant at execution time. Show the target, data or amount, destination and effect before a consequential action. Ask again when those details change. Browser agents that manage private-session memory should isolate it and clear it at session end.
