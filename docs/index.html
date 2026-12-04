@@ -139,7 +139,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="home-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="layout">
     <nav class="sidebar" aria-label="Documentation navigation">
@@ -149,7 +149,7 @@
       <div class="nav-group">
         <div class="nav-label">Documentation</div>
         <ul>
-          <li><a href="index.html" class="nav-page-active">Home</a></li>
+          <li><a href="index.html" class="nav-page-active" aria-current="page">Home</a></li>
           <li><a href="understand.html">Understand</a></li>
           <li><a href="adopt.html">Adopt</a></li>
           <li><a href="ai.html">AI &amp; agents</a></li>
@@ -162,7 +162,7 @@
       <div class="nav-group">
         <div class="nav-label">Quick links</div>
         <ul>
-          <li><a href="#first-time">First-time guide</a></li>
+          <li><a href="#first-time">Getting started</a></li>
           <li><a href="#release-highlights">New in v1.24.0</a></li>
           <li><a href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">Quick Reference</a></li>
           <li><a href="adopt.html#npm-packages">npm packages</a></li>
@@ -175,80 +175,42 @@
     </nav>
 
     <main id="top" tabindex="-1">
-      <header class="hero">
-        <p class="hero-eyebrow">The Web HIG</p>
-        <h1>A practical standard for how web interfaces should behave.</h1>
-        <p class="lead">
-          The Web HIG gives teams a shared set of rules for usable, accessible,
-          responsive, performant, predictable, and safe web applications.
-        </p>
-
-        <div class="hero-proposition">
-          <p class="proposition-line">Design systems define <em>what</em> your UI looks like.</p>
-          <p class="proposition-line proposition-accent">The Web HIG defines <em>how</em> it behaves.</p>
+      <header class="home-hero">
+        <div class="home-hero-copy">
+          <h1>A practical standard for web interface behavior</h1>
+          <p>Use The Web HIG to define how your site handles navigation, errors, loading, and other interactions. Keep your design system and add testable rules for accessibility, responsiveness, performance, and safety.</p>
+          <a class="btn btn-primary" href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">Read the Quick Reference</a>
         </div>
 
-        <p class="hero-sub">
-          It is not a component library, CSS framework, or visual theme. Keep your existing stack and use HIG as a practical behavior and quality contract.
-          <a href="understand.html#why">Why it exists →</a>
-        </p>
-
-        <div class="hero-cta" role="group" aria-label="Primary actions">
-          <a class="btn btn-primary" href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">Read Quick</a>
-          <a class="btn btn-secondary" href="https://webhigaudit.sastha.dev/">Audit my site</a>
-          <a class="btn btn-secondary" href="https://github.com/frozonfreak/webhig">Star on GitHub</a>
-        </div>
-
-        <div class="hero-actions hero-followup">
-          <a class="btn" href="#first-time">Start here</a>
-          <a class="btn" href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">Read the 5-minute Quick Reference</a>
-          <a class="btn" href="adopt.html">Adopt in your repo</a>
-        </div>
+        <figure class="home-rule">
+          <figcaption>Form validation</figcaption>
+          <p>When the server rejects a form, explain which fields need attention and keep everything the user entered.</p>
+          <a href="https://github.com/frozonfreak/webhig/blob/main/rules/forms.md">Read HIG-FRM-001</a>
+        </figure>
       </header>
 
-      <section id="first-time" class="section-block first-time-section" aria-labelledby="first-time-heading">
-        <h2 id="first-time-heading">New to The Web HIG?</h2>
-        <p class="section-intro">
-          Start here if you are seeing the project for the first time. The short version:
-          HIG helps you decide what should happen around your components when real users load,
-          navigate, submit, search, fail, recover, resize, or delete something.
-        </p>
-
-        <div class="explain-grid">
-          <div class="explain-card">
-            <h3>What it is</h3>
-            <p>A vendor-neutral, versioned web interface standard for behavior, interface states, accessibility, performance, security UX, and AI-assisted implementation.</p>
-          </div>
-          <div class="explain-card">
-            <h3>What it is not</h3>
-            <p>Not a component library, Figma kit, CSS framework, brand system, or replacement for WCAG, HTML, CSS, ARIA, or your design system.</p>
-          </div>
-          <div class="explain-card">
-            <h3>When to use it</h3>
-            <p>Use it while building, reviewing, auditing, or asking an AI coding agent to change a web interface consistently.</p>
-          </div>
-        </div>
-
-        <div class="pathway-panel" aria-labelledby="pathway-heading">
-          <h3 id="pathway-heading">Choose your first step</h3>
-          <div class="pathway-grid">
-            <a class="pathway-card" href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">
-              <span class="pathway-label">I just want to understand it</span>
-              <strong>Read HIG-QUICK</strong>
-              <span>About five minutes, with the everyday rules most people need.</span>
+      <section id="first-time" class="section-block home-start" aria-labelledby="first-time-heading">
+        <h2 id="first-time-heading">Find your starting point</h2>
+        <ul class="home-paths">
+          <li>
+            <a href="understand.html">
+              <strong>Understand Web HIG</strong>
+              <span>See what the standard covers and how it fits into your work.</span>
             </a>
-            <a class="pathway-card" href="adopt.html#start-here">
-              <span class="pathway-label">I want to use it in a project</span>
-              <strong>Adopt gradually</strong>
-              <span>Pin the Quick Reference, map routes, then add checks when ready.</span>
+          </li>
+          <li>
+            <a href="adopt.html#start-here">
+              <strong>Adopt it in your repo</strong>
+              <span>Pin a version, map your routes, and add checks as you go.</span>
             </a>
-            <a class="pathway-card" href="https://webhigaudit.sastha.dev/">
-              <span class="pathway-label">I already have a website</span>
-              <strong>Open HIG Audit</strong>
-              <span>Evaluate an existing site against the standard.</span>
+          </li>
+          <li>
+            <a href="https://webhigaudit.sastha.dev/">
+              <strong>Audit an existing site</strong>
+              <span>Evaluate a website against the standard.</span>
             </a>
-          </div>
-        </div>
+          </li>
+        </ul>
       </section>
 
       <section id="release-highlights" class="section-block section-compact" aria-labelledby="release-heading">
@@ -292,36 +254,22 @@
         </p>
       </section>
 
-      <section class="section-compact" aria-labelledby="explore-heading">
-        <h2 id="explore-heading">Explore the documentation</h2>
-        <p class="section-intro">The site is split into focused pages so first-time visitors can start small and go deeper only when they need more detail.</p>
-
-        <div class="hub-grid">
-          <a class="hub-card" href="understand.html">
-            <p class="hub-card-kicker">Step 1</p>
-            <h2>Understand</h2>
-            <p>Plain-language overview: what HIG is, what it is not, why it exists, and where it fits in your stack.</p>
-            <span class="hub-card-cta">Open Understand →</span>
-          </a>
-          <a class="hub-card hub-card-accent" href="adopt.html">
-            <p class="hub-card-kicker">Step 2</p>
-            <h2>Adopt</h2>
-            <p>Start with one file, then pin the standard, run the installer, map routes, and add checks when your team is ready.</p>
-            <span class="hub-card-cta">Start adopting →</span>
-          </a>
-          <a class="hub-card" href="ai.html">
-            <p class="hub-card-kicker">Step 3</p>
-            <h2>AI &amp; agents</h2>
-            <p>Tell Cursor, Copilot, Claude, or another coding agent which HIG layer to follow without loading the full spec every time.</p>
-            <span class="hub-card-cta">Use with AI →</span>
-          </a>
-          <a class="hub-card" href="reference.html">
-            <p class="hub-card-kicker">Lookup</p>
-            <h2>Reference</h2>
-            <p>Archetypes, rule ID prefixes, validation, spec index, glossary, and full FAQ.</p>
-            <span class="hub-card-cta">Browse reference →</span>
-          </a>
-        </div>
+      <section class="section-block section-compact" aria-labelledby="explore-heading">
+        <h2 id="explore-heading">More documentation</h2>
+        <ul class="home-paths">
+          <li>
+            <a href="ai.html">
+              <strong>AI &amp; agents</strong>
+              <span>Give coding agents the rules they need for the task.</span>
+            </a>
+          </li>
+          <li>
+            <a href="reference.html">
+              <strong>Reference</strong>
+              <span>Find rule IDs, archetypes, validation guidance, and the full FAQ.</span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section id="three-levels" class="section-block section-compact">
@@ -361,7 +309,7 @@
         <h2>Common questions</h2>
         <details>
           <summary>Where do I start?</summary>
-          <p>Start with <a href="#first-time">New to The Web HIG?</a>, then read <a href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">HIG-QUICK.md</a>. It is the everyday onboarding path and takes about five minutes.</p>
+          <p>Start with <a href="#first-time">Find your starting point</a>, then read <a href="https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md">HIG-QUICK.md</a>. It is the everyday onboarding path and takes about five minutes.</p>
         </details>
         <details>
           <summary>Is this a component library?</summary>
