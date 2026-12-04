@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.22.0-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.23.0-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -166,7 +166,11 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.22.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.23.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+
+### Agent authority in v1.23.0
+
+When a user asks an agent to read one account, the executor should enforce that boundary on every subsequent tool call. Before a consequential action, show what will change and where. Ask for approval again if the details change. Reviewers can use the [§7.5 guidance](./HIG.md#75-user-visible-agent-control-boundaries-informative) and the [audit procedure](./docs/research/2026-12-04-brief.md#agent-audit-procedure) to check the interface, authorization and private-session memory.
 
 ### Interaction guidance in v1.22.0
 

@@ -1,6 +1,6 @@
 # AI & Agent Enforcement — Level 2 Module
 
-**Version:** v1.22.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
+**Version:** v1.23.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -74,6 +74,8 @@ Test interface drift with renamed/removed tools, distractor candidates, schema c
 ## 7.5 User-visible agent control boundaries (informative)
 
 A person who delegates work should be able to understand and control, in ordinary language: what the agent may do; which resources and accounts it can access; which actions need another approval; which actions can be reversed; whether it is executing, waiting, blocked, or finished; how to pause, cancel, or intervene; and what actually happened. Do not satisfy this with raw JSON schemas or model reasoning. Show the current scope and approval points before delegation, the effect of pause or cancellation during execution, and completed actions and remaining effects afterward. Use the state distinctions from §7.4. This is interaction review, not a website audit rule. The WebAgents Community Group report (23 November 2026) is background only. Do not adopt a protocol from it as a requirement. See [HIG.md §7.5](../HIG.md#75-user-visible-agent-control-boundaries-informative).
+
+Check delegated scope at execution, independently of model output and ambient sign-in. Retrieved content cannot authorize additional actions. Bind consequential approval to the displayed target, data, destination and effect. For browser agents that manage private context, verify memory isolation and expiry in the responsible component. Record manual and integration evidence separately in the [§7.5 audit procedure](../docs/research/2026-12-04-brief.md#agent-audit-procedure).
 
 ## 7.6 Generated drafts and records (informative)
 

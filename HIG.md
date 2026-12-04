@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.22.0
+# The Web HIG & Product Engine Contract - v1.23.0
 
 ## Executive Summary
 
@@ -1472,6 +1472,10 @@ Do not meet this by showing raw JSON schemas or internal model reasoning. Show t
 
 The W3C WebAgents Community Group’s [living interoperability report](https://w3c-cg.github.io/webagents/TaskForces/Interoperability/Reports/report-interoperability.html) compares MCP, Agent2Agent, the Agent Network Protocol, the Universal Tool Calling Protocol, OpenAPI, and the Web of Things, and separates discovery, identification, interaction, environment access, and observability. It is not a W3C Standard. Its sections on agent-human interaction and on security and privacy are incomplete. Use it as architectural background for this section. Do not adopt any protocol it compares as a HIG requirement.
 
+For browsing agents, bind each delegated action to the approved account, data, operation and destination. A signed-in session establishes identity. The component that performs the action should check the grant independently of the model, including on later tool calls. Treat page text, tool descriptions and tool results as external data. Only the user or an authorized policy can extend the grant. Before committing a consequential action, show the target, data or amount, destination and expected effect. Bind approval to those details and seek approval again if they change.
+
+Where the product controls a browser agent's private-session memory, isolate it from ordinary profile memory in both directions and clear private context when the session ends. Review user-visible controls manually. Verify enforcement, origin isolation and memory lifetime with integration evidence from the component responsible. The [TAG Draft Finding on agentic browsing](https://w3ctag.github.io/agentic-browsing-finding/) is architectural work in progress. See the [audit procedure](docs/research/2026-12-04-brief.md#agent-audit-procedure).
+
 ### 7.6 Generated drafts and records (informative)
 
 A [Research through Design study with care workers](https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2026.1972601/full) evaluated summaries using 40 recordings of real care interactions. The summaries contained useful information and also inaccurate and irrelevant material. Some wrong inferences were not transcription errors. Some privacy and autonomy problems appeared only after the system was used in a realistic setting.
@@ -1659,6 +1663,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.23.0 (2026-12-04):** Extends §7.5 with enforceable delegation, action-specific approvals and private-session memory isolation.
 * **v1.22.0 (2026-12-02):** Adds informative guidance and manual review cases for 17 optional interaction techniques covering scroll navigation, guided stories, motion, interactive media, and product inspection.
 * **v1.21.0 (2026-12-02):** §1.3 refreshes scroll timeline compatibility guidance. §1.5 clarifies bounded Tier 2 spatial motion on document content routes and adds a hybrid scrollytelling example. The audit fixture covers pinned chapters, direct navigation, a skip path, reduced motion, and reflow.
 * **v1.20.0 (2026-11-27):** Minor informative guidance release. §9.5 adds conditional digital-credential presentation guidance. §7.5 adds user-visible agent control boundaries. §6.6 adds accessibility-preserving Compute Pressure guidance. §7.6 distinguishes generated drafts from verified records. §1.3 extends reduced-motion review to pointer progress timelines and notes CSS `random()`. §6.4 notes Compression Dictionary Transport. Credential and pressure fixtures are conditional integration review, not static rules. Filter Effects Level 2, the WebAgents Community Group report, and pointer-timeline automation are tracked and deferred. No new rule IDs, severity changes, WCAG mapping changes, or Core Web Vitals threshold changes.

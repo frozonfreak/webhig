@@ -4,6 +4,14 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.23.0](./HIG.md) - 2026-12-04
+
+Products that delegate browsing tasks should check each action against the user's grant at execution time. Show the target, data or amount, destination and effect before a consequential action. Ask again when those details change. Browser agents that manage private-session memory should isolate it and clear it at session end.
+
+Teams adopting this version can review the preview, cancellation and history in the interface, then verify authority and memory boundaries in the component that enforces them. The update extends informative Layer 7 guidance and retains 98 Quick imperatives and 76 stable rule IDs. [Manual and integration review procedure](./docs/research/2026-12-04-brief.md#agent-audit-procedure)
+
+---
+
 ## [v1.22.0](./HIG.md) - 2026-12-02
 
 Web HIG adds guidance and manual review cases for 17 optional interaction techniques.

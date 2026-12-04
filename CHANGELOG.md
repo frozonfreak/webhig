@@ -17,6 +17,12 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
 ---
 
+## [1.23.0] - 2026-12-04
+
+- Extend §7.5 with enforcement of delegated browsing authority, approval of consequential actions and private-session memory boundaries. The [4 December brief](docs/research/2026-12-04-brief.md) includes the manual and integration review procedure.
+
+---
+
 ## [1.22.0] - 2026-12-02
 
 ### Added
