@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="docs-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="layout">
     <nav class="sidebar" aria-label="Documentation navigation">
@@ -32,7 +32,7 @@
           <li><a href="understand.html" class="">Understand</a></li>
           <li><a href="adopt.html" class="">Adopt</a></li>
           <li><a href="ai.html" class="">AI & agents</a></li>
-          <li><a href="reference.html" class="nav-page-active">Reference</a></li>
+          <li><a href="reference.html" class="nav-page-active" aria-current="page">Reference</a></li>
         </ul>
       </div>
       <div class="nav-divider"></div>
@@ -57,18 +57,20 @@
     </nav>
 
     <main id="top" tabindex="-1">
-      <header class="page-header">
-        <p class="hero-eyebrow">The Web HIG</p>
-        <h1>Reference</h1>
-        <p class="lead">Look up archetypes, rule IDs, spec documents, and terminology — keep this page bookmarked.</p>
+      <header class="docs-hero" id="go-deeper">
+        <div class="docs-hero-copy">
+          <h1>Reference</h1>
+          <p>Look up page archetypes, stable rule IDs, validation guidance, and the documents behind the standard.</p>
+        </div>
+
+        <figure class="docs-callout">
+          <figcaption>Current release: v1.24.0</figcaption>
+          <p>The standard has 98 Quick imperatives and 76 stable rule IDs. New review examples cover collections, forms, payments, drafts, charts, and maps.</p>
+          <a href="https://github.com/frozonfreak/webhig/blob/main/RELEASE_NOTES.md">Read the release notes</a>
+        </figure>
       </header>
 
-<div class="journey-landmark" id="go-deeper" aria-label="Section: Go deeper">
-        <span class="journey-num">4</span>
-        <span class="journey-title">Go deeper</span>
-      </div>
-
-<section id="archetypes" class="section-block">
+      <section id="archetypes" class="section-block">
         <h2>Page archetypes</h2>
         <p class="section-intro">
           Identify your page type first. Each archetype pack lists which topic modules to preload.

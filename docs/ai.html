@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="docs-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="layout">
     <nav class="sidebar" aria-label="Documentation navigation">
@@ -31,7 +31,7 @@
           <li><a href="index.html" class="">Home</a></li>
           <li><a href="understand.html" class="">Understand</a></li>
           <li><a href="adopt.html" class="">Adopt</a></li>
-          <li><a href="ai.html" class="nav-page-active">AI & agents</a></li>
+          <li><a href="ai.html" class="nav-page-active" aria-current="page">AI & agents</a></li>
           <li><a href="reference.html" class="">Reference</a></li>
         </ul>
       </div>
@@ -51,18 +51,20 @@
     </nav>
 
     <main id="top" tabindex="-1">
-      <header class="page-header">
-        <p class="hero-eyebrow">The Web HIG</p>
-        <h1>Use it with AI</h1>
-        <p class="lead">Pin HIG-QUICK instead of pasting the full spec. Stable rule IDs, manifest triggers, and agent templates.</p>
+      <header class="docs-hero" id="use-with-ai">
+        <div class="docs-hero-copy">
+          <h1>Use it with AI</h1>
+          <p>Give coding agents a pinned Quick Reference, then load the rule modules that apply to the task.</p>
+        </div>
+
+        <figure class="docs-callout">
+          <figcaption>Generated drafts</figcaption>
+          <p>If regeneration finishes after someone edits a draft, keep their edits and show them the new result separately.</p>
+          <a href="https://github.com/frozonfreak/webhig/blob/main/rules/ai-enforcement.md">Read the AI enforcement guidance</a>
+        </figure>
       </header>
 
-<div class="journey-landmark" id="use-with-ai" aria-label="Section: Use it with AI">
-        <span class="journey-num">3</span>
-        <span class="journey-title">Use it with AI</span>
-      </div>
-
-<section id="ai-workflow" class="section-block">
+      <section id="ai-workflow" class="section-block">
         <h2>Built for humans and AI agents</h2>
         <p class="section-intro">
           Do not paste the entire HIG into every prompt. Pin HIG-QUICK and say:

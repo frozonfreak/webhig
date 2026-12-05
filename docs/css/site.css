@@ -288,26 +288,31 @@ main {
   max-width: calc(var(--content-max) + 5rem);
 }
 
-/* Homepage */
-.home-page {
+/* Documentation pages */
+.docs-page {
   --muted: var(--pr-slate-600);
 }
 
-.home-page main {
+.docs-page ::selection {
+  background: var(--accent-muted);
+  color: var(--text);
+}
+
+.docs-page main {
   width: 100%;
   min-width: 0;
   max-width: calc(var(--content-wide) + 5rem);
   margin-inline: auto;
 }
 
-.home-hero {
+.docs-hero {
   display: grid;
   gap: clamp(1.5rem, 4vw, 3rem);
   align-items: center;
   padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 5vw, 3.5rem);
 }
 
-.home-hero h1 {
+.docs-hero h1 {
   margin: 0;
   max-width: 17ch;
   font-size: clamp(2.125rem, 4.4vw, 3.5rem);
@@ -316,13 +321,13 @@ main {
   text-wrap: balance;
 }
 
-.home-hero-copy > p {
-  max-width: 54ch;
+.docs-hero-copy > p {
+  max-width: 65ch;
   margin: 1.125rem 0 1.5rem;
   color: var(--text-secondary);
 }
 
-.home-rule {
+.docs-callout {
   margin: 0;
   padding: clamp(1.125rem, 3vw, 1.75rem);
   border: 1px solid var(--accent-muted);
@@ -330,13 +335,13 @@ main {
   background: var(--accent-soft);
 }
 
-.home-rule figcaption {
+.docs-callout figcaption {
   color: var(--accent-hover);
   font-size: 0.875rem;
   font-weight: 700;
 }
 
-.home-rule p {
+.docs-callout p {
   margin: 0.75rem 0;
   color: var(--text);
   font-size: 1.125rem;
@@ -344,7 +349,7 @@ main {
   line-height: 1.45;
 }
 
-.home-rule > a {
+.docs-callout > a {
   display: inline-flex;
   align-items: center;
   min-height: var(--target-min);
@@ -352,19 +357,19 @@ main {
   text-underline-offset: 0.18em;
 }
 
-.home-page .home-paths {
+.docs-page .docs-paths {
   margin: 1rem 0 0;
   padding: 0;
   list-style: none;
   border-block-start: 1px solid var(--border-strong);
 }
 
-.home-paths li {
+.docs-paths li {
   margin: 0;
   border-block-end: 1px solid var(--border-strong);
 }
 
-.home-paths a {
+.docs-paths a {
   display: grid;
   gap: 0.25rem 1.25rem;
   align-items: baseline;
@@ -372,26 +377,26 @@ main {
   text-decoration: none;
 }
 
-.home-paths a:hover {
+.docs-paths a:hover {
   background: var(--accent-soft);
   text-decoration: none;
 }
 
-.home-paths strong {
+.docs-paths strong {
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
 
-.home-paths span {
+.docs-paths span {
   color: var(--text-secondary);
 }
 
 @media (min-width: 62rem) {
-  .home-hero {
+  .docs-hero {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
 
-  .home-paths a {
+  .docs-paths a {
     grid-template-columns: minmax(12rem, 1fr) minmax(0, 2fr);
   }
 }
@@ -2552,6 +2557,10 @@ nav.sidebar a.nav-page-active {
 
   .layout.nav-open nav.sidebar {
     transform: translateX(0);
+  }
+
+  .docs-page .layout:not(.nav-open) nav.sidebar {
+    visibility: hidden;
   }
 
   .layout.nav-open::before {

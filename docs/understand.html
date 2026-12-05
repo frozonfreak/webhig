@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="docs-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="layout">
     <nav class="sidebar" aria-label="Documentation navigation">
@@ -29,7 +29,7 @@
         <div class="nav-label">Documentation</div>
         <ul>
           <li><a href="index.html" class="">Home</a></li>
-          <li><a href="understand.html" class="nav-page-active">Understand</a></li>
+          <li><a href="understand.html" class="nav-page-active" aria-current="page">Understand</a></li>
           <li><a href="adopt.html" class="">Adopt</a></li>
           <li><a href="ai.html" class="">AI & agents</a></li>
           <li><a href="reference.html" class="">Reference</a></li>
@@ -54,18 +54,20 @@
     </nav>
 
     <main id="top" tabindex="-1">
-      <header class="page-header">
-        <p class="hero-eyebrow">The Web HIG</p>
-        <h1>Understand the standard</h1>
-        <p class="lead">Why a behavioral contract matters, where it sits in your stack, and how the documentation is layered — read at your own pace.</p>
+      <header class="docs-hero" id="understand">
+        <div class="docs-hero-copy">
+          <h1>Understand the standard</h1>
+          <p>See where Web HIG fits alongside accessibility standards and design systems, then choose the level of detail you need.</p>
+        </div>
+
+        <figure class="docs-callout">
+          <figcaption>Returning to results</figcaption>
+          <p>When someone returns from an item, restore their filters and place in the list so they can continue browsing.</p>
+          <a href="https://github.com/frozonfreak/webhig/blob/main/rules/search.md">Read the search guidance</a>
+        </figure>
       </header>
 
-<div class="journey-landmark" id="understand" aria-label="Section: Understand the standard">
-        <span class="journey-num">1</span>
-        <span class="journey-title">Understand the standard</span>
-      </div>
-
-<section id="why" class="section-block section-prominent">
+      <section id="why" class="section-block section-prominent">
         <h2>Why another standard?</h2>
         <p class="section-intro">
           The web already has HTML standards, WCAG guidelines, CSS conventions, and design systems —

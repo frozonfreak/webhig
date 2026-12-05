@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-<body>
+<body class="docs-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <div class="layout">
     <nav class="sidebar" aria-label="Documentation navigation">
@@ -30,7 +30,7 @@
         <ul>
           <li><a href="index.html" class="">Home</a></li>
           <li><a href="understand.html" class="">Understand</a></li>
-          <li><a href="adopt.html" class="nav-page-active">Adopt</a></li>
+          <li><a href="adopt.html" class="nav-page-active" aria-current="page">Adopt</a></li>
           <li><a href="ai.html" class="">AI & agents</a></li>
           <li><a href="reference.html" class="">Reference</a></li>
         </ul>
@@ -55,18 +55,20 @@
     </nav>
 
     <main id="top" tabindex="-1">
-      <header class="page-header">
-        <p class="hero-eyebrow">The Web HIG</p>
-        <h1>Adopt in your product</h1>
-        <p class="lead">A gentle path from “what is this?” to “our repo follows it.” Start with one short document, then add tooling only when it helps.</p>
+      <header class="docs-hero" id="adopt">
+        <div class="docs-hero-copy">
+          <h1>Adopt in your product</h1>
+          <p>Pin the Quick Reference, map your routes, and add checks as your team adopts the standard.</p>
+        </div>
+
+        <figure class="docs-callout">
+          <figcaption>Review an existing flow</figcaption>
+          <p>Pick a flow with a return, retry, or delayed response. Verify that people keep their work and know what has happened.</p>
+          <a href="https://github.com/frozonfreak/webhig/blob/main/RELEASE_NOTES.md">Read the adoption guidance for v1.24.0</a>
+        </figure>
       </header>
 
-<div class="journey-landmark" id="adopt" aria-label="Section: Adopt it">
-        <span class="journey-num">2</span>
-        <span class="journey-title">Adopt it</span>
-      </div>
-
-<section id="start-here" class="section-block">
+      <section id="start-here" class="section-block">
         <h2>Start here</h2>
         <p class="section-intro">
           You do not need to read the complete specification or change your design system.

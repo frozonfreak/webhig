@@ -22,7 +22,11 @@ function read(rel) {
 }
 
 function writeDocs(name, contents) {
-  fs.writeFileSync(path.join(docs, name), contents.endsWith('\n') ? contents : `${contents}\n`, 'utf8');
+  fs.writeFileSync(
+    path.join(docs, name),
+    contents.endsWith('\n') ? contents : `${contents}\n`,
+    'utf8',
+  );
 }
 
 function fail(msg) {
@@ -34,10 +38,7 @@ const home = `${SITE.origin}/`;
 const sitemapUrl = `${SITE.origin}/sitemap.xml`;
 const stylesheet = `${SITE.origin}/css/site.css`;
 
-writeDocs(
-  'robots.txt',
-  ['User-agent: *', 'Allow: /', '', `Sitemap: ${sitemapUrl}`, ''].join('\n'),
-);
+writeDocs('robots.txt', ['User-agent: *', 'Allow: /', '', `Sitemap: ${sitemapUrl}`, ''].join('\n'));
 
 writeDocs('sitemap.xml', renderSitemapXml(SITE.origin));
 
@@ -54,16 +55,14 @@ writeDocs(
   <link rel="canonical" href="${home}">
   <link rel="stylesheet" href="${stylesheet}">
 </head>
-<body>
+<body class="docs-page">
   <a class="skip-link" href="#top">Skip to main content</a>
   <main id="top" tabindex="-1">
-    <header class="hero">
-      <p class="hero-eyebrow">The Web HIG</p>
-      <h1>Page not found</h1>
-      <p class="lead">That URL is not part of this documentation site.</p>
-      <div class="hero-actions">
+    <header class="docs-hero">
+      <div class="docs-hero-copy">
+        <h1>Page not found</h1>
+        <p>Try the Web HIG homepage to find the documentation you need.</p>
         <a class="btn btn-primary" href="${home}">Back to the documentation home</a>
-        <a class="btn btn-secondary" href="${SITE.github}">View on GitHub</a>
       </div>
     </header>
   </main>
@@ -76,7 +75,10 @@ const index = read('docs/index.html');
 const requiredSnippets = [
   ['canonical URL (HIG-SEO-001)', `rel="canonical" href="${home}"`],
   ['meta description (HIG-SEO-001)', 'name="description"'],
-  ['Open Graph image (HIG-SEO-002)', `property="og:image" content="${SITE.origin}/social/og-image.png"`],
+  [
+    'Open Graph image (HIG-SEO-002)',
+    `property="og:image" content="${SITE.origin}/social/og-image.png"`,
+  ],
   ['Twitter large image card (HIG-SEO-002)', 'name="twitter:card" content="summary_large_image"'],
   ['JSON-LD structured data (HIG-SEO-003)', 'type="application/ld+json"'],
   ['JSON-LD version stamp', `"version": "${version}"`],
@@ -99,6 +101,15 @@ if (!fs.existsSync(path.join(docs, '.nojekyll'))) {
 for (const page of PUBLIC_DOC_PAGES) {
   if (!fs.existsSync(path.join(docs, page))) {
     fail(`docs/${page} is missing (linked from docs/index.html navigation)`);
+    continue;
+  }
+  const contents = read(`docs/${page}`);
+  const releaseLabel = `v${version}`;
+  if (!contents.includes(`class="version-badge">${releaseLabel}</span>`)) {
+    fail(`docs/${page} must show ${releaseLabel} in its version badge`);
+  }
+  if (!contents.includes(`The Web HIG ${releaseLabel} —`)) {
+    fail(`docs/${page} must show ${releaseLabel} in its footer`);
   }
 }
 
