@@ -1,6 +1,6 @@
 # Archetype Pack — Content / Marketing
 
-**Version:** v1.24.0 · **Archetype:** `content` · **Matrix:** [applicability.md](../applicability.md)
+**Version:** v1.25.0 · **Archetype:** `content` · **Matrix:** [applicability.md](../applicability.md)
 
 Landing pages, blogs, docs, campaigns, portfolios, and studio sites. Read-mostly, SEO-critical; may be document-dominant or expressive (resolve **surface** in scope).
 
@@ -48,7 +48,7 @@ HIG-TOK-001, HIG-TOK-002, HIG-CQ-001, HIG-CQ-002, HIG-MOT-001, HIG-MOT-004, HIG-
 
 ## Applied content examples (informative)
 
-Use the [content review guide](https://github.com/frozonfreak/webhig/blob/v1.24.0/examples/content-marketing/README.md) for optional landing-page examples, a scoped [manual worksheet](https://github.com/frozonfreak/webhig/blob/v1.24.0/examples/content-marketing/review-worksheet.md), and [document/hybrid fixtures](https://github.com/frozonfreak/webhig/blob/v1.24.0/examples/audit-fixtures/content-marketing/README.md). These examples are pinned to v1.24.0 so they remain available when the pack is installed without `examples/`. In the source checkout, use the same paths under `examples/`.
+Use the [content review guide](https://github.com/frozonfreak/webhig/blob/v1.25.0/examples/content-marketing/README.md) for optional landing-page examples, a scoped [manual worksheet](https://github.com/frozonfreak/webhig/blob/v1.25.0/examples/content-marketing/review-worksheet.md), and [document/hybrid fixtures](https://github.com/frozonfreak/webhig/blob/v1.25.0/examples/audit-fixtures/content-marketing/README.md). These examples are pinned to v1.25.0 so they remain available when the pack is installed without `examples/`. In the source checkout, use the same paths under `examples/`.
 
 These examples do not prescribe a hero, screenshot, CTA, section count, palette, or conversion goal. A heading and supporting explanation can establish context; navigation and actions, where present, use native semantics and meaningful labels. Meaningful imagery can explain a product, with appropriate alternatives and measured delivery cost. Text-only pages are valid.
 

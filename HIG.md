@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.24.0
+# The Web HIG & Product Engine Contract - v1.25.0
 
 ## Executive Summary
 
@@ -682,6 +682,8 @@ Tokens follow a **true three-tier structure**: **Global (Raw) → Semantic → C
 :root[data-theme="dark"] { /* same dark overrides */ }
 :root[data-theme="light"] { /* light overrides */ }
 ```
+
+**Corner shape (informative).** Use the existing radius token in `border-radius` (for example, `border-radius: var(--card-radius)`) to provide rounded corners. Where a squircle suits the component, optionally add `corner-shape: squircle` alongside it. Browser support is limited, so browsers that ignore the enhancement will render the rounded corners from `border-radius`. See [MDN browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape#browser_compatibility).
 
 Applications SHOULD support system preference by default, while allowing application-level theme selection (`system` / `light` / `dark`) where appropriate.
 
@@ -1711,6 +1713,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.25.0 (2026-12-07):** Adds informative guidance for optional squircle corners with a token-based border-radius fallback.
 * **v1.24.0 (2026-12-04):** Adds manual review cases for collection return state, multi-step work, checkout recovery, interactive data and selective AI editing.
 
 * **v1.23.0 (2026-12-04):** Extends §7.5 with enforceable delegation, action-specific approvals and private-session memory isolation.
