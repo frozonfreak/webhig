@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.25.0-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.26.0-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -166,9 +166,13 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.25.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.26.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
 
-### Interaction continuity in v1.25.0
+### Compositional integrity in v1.26.0
+
+Review what happens when features share the same user journey. The [worked review](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) covers combined focus obstruction, motion, decision details, interruptions and performance evidence.
+
+### Interaction continuity in v1.24.0
 
 The [release notes](./RELEASE_NOTES.md) link to manual checks for returning to filtered results, correcting reviewed answers, recovering checkout, reading interactive data and preserving edits during AI regeneration.
 

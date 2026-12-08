@@ -39,6 +39,23 @@ Every row starts **not tested**. Use **pass**, **fail**, **not tested**, or **no
 | Third-party scripts are inventoried, privacy-safe and do not block rendering | HIG.md §9.6; relevant HIG-PERF-* | Scripts present; use section reference for obligations without a stable ID | not tested | — |
 | Performance evidence preserves lab/field distinction and applicable targets/budgets | HIG-PERF-001–004 | Record measurement method and applicable project policy | not tested | — |
 
+## Review a representative journey
+
+Record the user’s task, starting state, decision-critical information and relevant states that can coexist. Run the journey in the default configuration and in the alternate states that change the result. Record exact steps, observed behavior and a screenshot, trace or other reproducible evidence where useful.
+
+**Worked content example.** A reader opens the workflow from a direct link, reviews the fictional publication condition, and returns to the illustration. Repeat with the notice present, then dismissed. Try forward and reverse keyboard navigation, touch, reduced motion, and delayed or unavailable enhancement where relevant. Test 200% text resize separately from reflow at the applicable equivalent viewport size. The [document and hybrid fixtures](../audit-fixtures/content-marketing/README.md#combined-journey) provide the local rehearsal.
+
+| Check when present | What to observe |
+| --- | --- |
+| Motion, persistent navigation and overlays | Follow direct links and keyboard focus with all relevant elements visible. Check required skip or pause controls for the actual motion class. For WCAG 2.4.11, determine whether author-created content entirely hides the focused component, subject to the criterion’s notes. Inspect focus indicator visibility separately. |
+| Responsive information, disclosure and alternate representations | Find the material condition before the relevant action at narrow and wide widths and with applicable media or enhancement unavailable. Check that the disclosure is operable and its visible and exposed states agree. Use the actual WCAG or scoped expressive criterion when reporting a violation. |
+| Demonstrations and interruptions | Compare a sample completion message with the effect it actually caused. Exercise retry, reset and dismissal if offered. Check applicable modal focus and ordinary task recovery when prompts or notices overlap. Record unclear simulation copy as advisory where no applicable requirement was violated. |
+| Performance through the task | Record loading and interaction phases with device, browser and network conditions, project baseline and budgets. Report trace diagnostics, lab values and field measurements using their respective methods. |
+
+For commerce, select a variant, find the material term and continue with the purchase controls and notices present. For an application, resume an edit after a panel or alert opens and check that input and focus survive as applicable. For authentication, retry after an error while a security notice is visible and check accessible recovery and required next steps. For an AI workspace, edit a draft while a suggestion arrives and verify that the interface identifies the actual saved or executed outcome where relevant. Resolve the existing archetype and surface permissions for each route.
+
+A geometry or DOM check can help locate a problem. For audit tooling, useful evidence includes scripted keyboard navigation, overlap inspection, responsive and reduced-motion comparisons, media failure simulation and journey traces. Review clarity and simulation status against the actual effect. Use keyboard and assistive-technology evidence where the outcome depends on them. A full evaluator report follows [EVALUATOR.md](../../EVALUATOR.md).
+
 ## Findings (repeat as needed)
 
 - Requirement ID or exact normative section:

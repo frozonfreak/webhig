@@ -37,7 +37,7 @@ Use HIG-MOT-* for applicable control/page motion and HIG-A11Y-001 for reduced mo
 
 ## Evidence workflow
 
-1. Copy the [manual worksheet](./review-worksheet.md), record scope and features, and choose applicable checks.
+1. Copy the [manual worksheet](./review-worksheet.md), record scope and features, and choose applicable checks. Use its [journey procedure](./review-worksheet.md#review-a-representative-journey) when features can interact or compete for the same space or attention.
 2. Use the [fixtures and test procedures](../audit-fixtures/content-marketing/README.md) to rehearse document and hybrid cases.
 3. Record pass/fail/not tested/not applicable per check, with evidence and a reason for N/A. Untested is never a pass.
 4. Report failures against an exact stable ID, or an exact normative section if no matching ID exists. Keep advisory content judgments distinct.

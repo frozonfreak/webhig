@@ -1,6 +1,6 @@
 # The Web HIG — Quick Reference
 
-**Layer 1** · ~5 minutes · **Version:** v1.25.0
+**Layer 1** · ~5 minutes · **Version:** v1.26.0
 
 **Pin this file — that is the whole onboarding path.** You do not need the rest of the repository to start.
 
@@ -178,6 +178,8 @@ Route/feature chunk failures are error states too: keep meaningful error text an
 ---
 
 ## When you need more
+
+For reviews involving persistent controls, disclosures, motion or interruptions used together, see [Compositional integrity](./HIG.md#compositional-integrity-informative) for an informative journey check.
 
 | Need | Open |
 | --- | --- |

@@ -16,3 +16,26 @@ if (illustration && replay && enhancement) {
   });
   enhancement.hidden = false;
 }
+
+const header = document.getElementById('fixture-header');
+const notice = document.getElementById('fixture-notice');
+const dismiss = document.getElementById('dismiss-notice');
+const workflowLink = document.getElementById('workflow-nav');
+
+notice.hidden = false;
+dismiss.addEventListener('click', () => {
+  notice.hidden = true;
+  workflowLink.focus();
+});
+
+if (typeof ResizeObserver === 'function') {
+  const root = document.documentElement;
+  const updateHeaderSize = () => {
+    const size = header.getBoundingClientRect().height;
+    root.style.setProperty('--fixture-header-size', `${size}px`);
+  };
+
+  root.dataset.persistentHeader = '';
+  updateHeaderSize();
+  new ResizeObserver(updateHeaderSize).observe(header);
+}

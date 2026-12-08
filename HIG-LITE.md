@@ -1,6 +1,6 @@
 # The Web HIG — Practical Guide (Layer 2)
 
-**Version:** v1.25.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
+**Version:** v1.26.0 · **Quick Reference:** [HIG-QUICK.md](./HIG-QUICK.md) · **Core:** [HIG-CORE.md](./HIG-CORE.md) · **Full spec:** [HIG.md](./HIG.md) · **Topic index:** [rules/INDEX.md](./rules/INDEX.md)
 
 Practical documentation with rule IDs and checklists. Start with [HIG-QUICK.md](./HIG-QUICK.md) (Layer 1, ~5 min); open this file when you need rule ID links and archetype guidance. Load [rules/manifest.yaml](./rules/manifest.yaml) topic modules when the task requires depth beyond this summary.
 
@@ -195,6 +195,7 @@ After resolving archetype, preload the default module set:
 | Animation, view transitions | [rules/animation.md](./rules/animation.md) |
 | Scale or zoom transitions, animated charts | [Scale and chart transitions](./rules/animation.md#scale-and-chart-transitions-informative) |
 | Loading, empty, error states | [rules/states.md](./rules/states.md) |
+| Multiple interface elements affect the same task | [Compositional integrity (informative)](./HIG.md#compositional-integrity-informative) |
 | Edge case or spec conflict | [HIG.md](./HIG.md) (Level 3) |
 
 See [rules/manifest.yaml](./rules/manifest.yaml) for machine-readable triggers and [rules/INDEX.md](./rules/INDEX.md) for the full module registry.

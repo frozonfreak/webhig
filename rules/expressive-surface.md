@@ -1,6 +1,6 @@
 # Expressive Surface Baseline — Level 2 Module
 
-**Version:** v1.25.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
+**Version:** v1.26.0 · **Canonical spec:** [HIG.md §0.3, §1.5](../HIG.md#15-expressive-surface-baseline) · **Rule IDs:** HIG-EXP-001–014 · **Registry:** [motion-tiers.yaml](./motion-tiers.yaml)
 
 > Standalone extract for progressive loading. Covers fluid, scroll-driven, and motion-forward **content** surfaces (~60–70% of public marketing and portfolio web). Not a visual pattern library — behavioral obligations only.
 
@@ -147,6 +147,8 @@ These patterns are covered by the baseline above; optional future extensions may
 | Case study / campaign | **HIG-EXP-002**, **HIG-EXP-006**, **HIG-EXP-003** |
 | Conversion landing (document surface) | **HIG-MOT-003**; use **forms** module when forms exist |
 | Reel-first / cinematic home | **HIG-EXP-006**, **HIG-EXP-008**, **HIG-EXP-012** |
+
+When page-level effects overlap navigation, notices or other controls, use the [compositional integrity review](../HIG.md#compositional-integrity-informative) to exercise the combined state under the route’s existing surface permissions.
 
 ### Scrollytelling (informative)
 

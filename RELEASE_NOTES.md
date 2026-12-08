@@ -4,6 +4,10 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.26.0](./HIG.md) - 2026-12-08
+
+Walk a representative task with motion, notices, persistent controls and disclosures in the states where they interact. The [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) includes content, commerce, application, authentication and AI workspace examples. The [fixture](./examples/audit-fixtures/content-marketing/README.md#combined-journey) provides local procedures and records their verification status. This backward-compatible guidance retains 98 Quick imperatives, 76 stable rule IDs, and the existing applicability, motion, accessibility, performance and evaluation contract.
+
 ## [v1.25.0](./HIG.md) - 2026-12-07
 
 Components can use `corner-shape: squircle` where browser support allows. Keep the existing radius token in `border-radius` so browsers without support still render rounded corners. [Design Token Architecture](./HIG.md#31-design-token-architecture)

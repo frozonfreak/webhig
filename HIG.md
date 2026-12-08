@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.25.0
+# The Web HIG & Product Engine Contract - v1.26.0
 
 ## Executive Summary
 
@@ -1593,6 +1593,16 @@ CI gates are classified by enforcement level:
                └── 8. All Blocking Gates Passed ──────────────────> ✅ BUILD APPROVED
 ```
 
+### Compositional integrity (informative)
+
+Follow a representative user journey with the interface elements that can appear or change together. A header and a notice may each leave a control reachable in isolation, while their combined state hides it during keyboard navigation. Check the actual route, surface, user task and relevant simultaneous states, including return or recovery where it matters.
+
+- **Navigation and control.** Exercise persistent controls, interruptions and page-level motion together. Check direct destinations, focus and the control paths appropriate to the surface and motion class.
+- **Information and effects.** At the decision point, check that the relevant information and actions survive reflow, disclosures and applicable media or enhancement alternatives. Verify that a demonstration makes the effect of a simulated action clear.
+- **Performance.** Observe initial rendering and the interactions that follow under representative conditions. Use the existing [lab and field methods](./rules/performance.md); browser traces can help diagnose the interaction.
+
+Cite a specific applicable requirement when the combined behavior violates it. Record other observed difficulties as advisory. This review introduces no requirement, severity, evaluator score or gate. See the [worked procedure and cross-archetype examples](./examples/content-marketing/review-worksheet.md#review-a-representative-journey).
+
 ### 8.2 Multidimensional evaluator reports (informative)
 
 HIG conformance tools MUST NOT emit a single headline score alone (e.g. `HIG Score: 83/100`). Reports MUST surface Layer 8 severity buckets and fixed **dimensions** so results are actionable against `HIG-*` rule IDs — not a Lighthouse-style composite.
@@ -1713,6 +1723,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.26.0 (2026-12-08):** Adds informative compositional integrity guidance and a representative-journey review procedure.
 * **v1.25.0 (2026-12-07):** Adds informative guidance for optional squircle corners with a token-based border-radius fallback.
 * **v1.24.0 (2026-12-04):** Adds manual review cases for collection return state, multi-step work, checkout recovery, interactive data and selective AI editing.
 

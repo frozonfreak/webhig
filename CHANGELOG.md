@@ -15,6 +15,10 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 - Make Quick installation usable by the CLI, generate initial project configuration, preserve user settings, reject incompatible pins and malformed merge blocks before writes, and resolve `init` through its declared installer dependency.
 - Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./READINESS.md).
 
+## [1.26.0] - 2026-12-08
+
+- Add informative [compositional integrity guidance](./HIG.md#compositional-integrity-informative), a representative-journey worksheet, and a combined header, notice and disclosure fixture. The release retains 98 Quick imperatives and 76 stable rule IDs.
+
 ## [1.25.0] - 2026-12-07
 
 - Adds informative guidance for optional squircle corners with a token-based border-radius fallback.

@@ -1,6 +1,6 @@
 # Performance & Web Vitals — Level 2 Module
 
-**Version:** v1.25.0 · **Canonical spec:** [HIG.md §6](../HIG.md#layer-6-performance--web-vitals) · **Rule IDs:** HIG-PERF-001–004 · **Archetypes:** Universal
+**Version:** v1.26.0 · **Canonical spec:** [HIG.md §6](../HIG.md#layer-6-performance--web-vitals) · **Rule IDs:** HIG-PERF-001–004 · **Archetypes:** Universal
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -30,6 +30,10 @@ Projects MUST protect Core Web Vitals thresholds for applicable routes (**HIG-PE
 | Synthetic interaction latency | ≤ 100 ms | ≤ 200 ms | Lab / CI |
 
 TTFB is **not** a Core Web Vital.
+
+### Representative journey checks (informative)
+
+After initial load, use the same route and representative conditions to exercise the actions likely to combine rendering, script and media costs. For example, follow a chapter link, scroll through a pinned illustration and open a disclosure while a notice is present. Record the route, browser, device class, network profile, interaction steps, applicable budgets and evidence source. Compare to the relevant project baseline. Keep local trace diagnostics, lab measurements and field observations distinct. See [Compositional integrity](../HIG.md#compositional-integrity-informative).
 
 ## 6.2 Lab Performance (CI)
 

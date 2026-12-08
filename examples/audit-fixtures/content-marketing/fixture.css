@@ -40,7 +40,29 @@ button {
   padding: var(--space-3);
   background: var(--surface-base);
 }
-.skip-link:focus { transform: none; }
+.skip-link:focus {
+  transform: none;
+  z-index: 2;
+}
+#fixture-notice {
+  padding-block-end: var(--space-3);
+}
+summary {
+  padding-block: var(--space-3);
+  cursor: pointer;
+}
+@media (min-width: 44rem) and (min-height: 40rem) {
+  :root[data-persistent-header] {
+    scroll-padding-block-start: calc(var(--fixture-header-size) + var(--space-3));
+  }
+  [data-persistent-header] #fixture-header {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    display: flow-root;
+    background: var(--surface-base);
+  }
+}
 figure { margin: var(--space-6) 0; }
 img { display: block; inline-size: 100%; block-size: auto; }
 figcaption, footer { color: var(--text-secondary); }

@@ -12,9 +12,13 @@
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
-    <header>
+    <header id="fixture-header">
       <p>Illustrative fixture · content / hybrid</p>
-      <nav aria-label="Fixture navigation"><a href="document.html">Document comparison</a> <a href="#workflow">Workflow</a></nav>
+      <nav aria-label="Fixture navigation"><a href="document.html">Document comparison</a> <a id="workflow-nav" href="#workflow">Workflow</a></nav>
+      <aside id="fixture-notice" aria-label="Sample notice" hidden>
+        <p>Sample notebook. Use fictional observations for this exercise.</p>
+        <button id="dismiss-notice" type="button">Dismiss sample notice</button>
+      </aside>
     </header>
     <main id="main" tabindex="-1">
       <h1>Keep field notes easy to review</h1>
@@ -35,6 +39,10 @@
           <li>Ask a colleague to review the observation.</li>
           <li>Check permissions and sensitive details before publication.</li>
         </ol>
+        <details>
+          <summary id="publication-details">Sample publication condition</summary>
+          <p>Review a fictional observation and remove private field locations before sharing it.</p>
+        </details>
         <p>The example includes no signup, price, purchase flow or third-party analytics.</p>
       </section>
     </main>
