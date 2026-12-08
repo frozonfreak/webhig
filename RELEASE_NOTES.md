@@ -4,6 +4,10 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.26.1](./HIG.md) - 2026-12-08
+
+The README and [documentation site](https://frozonfreak.github.io/webhig/) now give reviewers direct routes to the [compositional integrity guidance](./HIG.md#compositional-integrity-informative), [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) and [fixture evidence](./examples/audit-fixtures/content-marketing/README.md#execution-record). This documentation patch retains the existing rules, applicability, severities, and evaluator contract.
+
 ## [v1.26.0](./HIG.md) - 2026-12-08
 
 Walk a representative task with motion, notices, persistent controls and disclosures in the states where they interact. The [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) includes content, commerce, application, authentication and AI workspace examples. The [fixture](./examples/audit-fixtures/content-marketing/README.md#combined-journey) provides local procedures and records their verification status. This backward-compatible guidance retains 98 Quick imperatives, 76 stable rule IDs, and the existing applicability, motion, accessibility, performance and evaluation contract.

@@ -1,10 +1,10 @@
 # The Web HIG — agent consumption metadata
-# Version: 1.26.0
+# Version: 1.26.1
 # Packaging for agents and auditors. Not a conformance score.
 # Intentional differences from Modern Web Guidance 1.0: docs/research/2026-11-13-brief.md
 # Regenerate is manual. npm run validate checks this file.
 
-version: "1.26.0"
+version: "1.26.1"
 reviewed: "2026-11-27"
 
 rules:

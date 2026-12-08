@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.26.0-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.26.1-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -166,11 +166,17 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.26.0](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.26.1](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
 
-### Compositional integrity in v1.26.0
+### Compositional integrity in v1.26.1
 
-Review what happens when features share the same user journey. The [worked review](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) covers combined focus obstruction, motion, decision details, interruptions and performance evidence.
+A sticky header and a notice may each leave keyboard focus visible on their own. Review them together to see whether someone can still reach the workflow and read the information they need before acting.
+
+1. Start with the [compositional integrity guidance](./HIG.md#compositional-integrity-informative) and choose a representative task.
+2. Use the [review worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) to capture the steps, evidence and any applicable rule. It includes examples for content, commerce, applications, authentication and AI workspaces.
+3. Rehearse the interaction with the [document and hybrid fixtures](./examples/audit-fixtures/content-marketing/README.md#combined-journey) and check which cases have been verified.
+
+This informative guidance uses the existing 98 Quick imperatives and 76 stable rule IDs.
 
 ### Interaction continuity in v1.24.0
 
