@@ -1723,7 +1723,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
-* **v1.26.1 (2026-12-08):** Clarifies how to find and use the compositional integrity guidance in the README and documentation site.
+* **v1.26.1 (2026-12-08):** Surfaces the compositional integrity review across documentation and agent profiles and adds a combined-content browser regression.
 * **v1.26.0 (2026-12-08):** Adds informative compositional integrity guidance and a representative-journey review procedure.
 * **v1.25.0 (2026-12-07):** Adds informative guidance for optional squircle corners with a token-based border-radius fallback.
 * **v1.24.0 (2026-12-04):** Adds manual review cases for collection return state, multi-step work, checkout recovery, interactive data and selective AI editing.

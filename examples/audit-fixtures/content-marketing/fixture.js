@@ -17,6 +17,15 @@ if (illustration && replay && enhancement) {
   enhancement.hidden = false;
 }
 
+const preview = document.getElementById('publication-preview');
+const previewButton = document.getElementById('preview-publication');
+const previewResult = document.getElementById('preview-result');
+
+previewButton.addEventListener('click', () => {
+  previewResult.textContent = 'Preview complete. No observation was published.';
+});
+preview.hidden = false;
+
 const header = document.getElementById('fixture-header');
 const notice = document.getElementById('fixture-notice');
 const dismiss = document.getElementById('dismiss-notice');

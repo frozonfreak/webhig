@@ -13,7 +13,7 @@ Map: produced — one fictional notebook with an observation, review comment and
 
 Audience: maintainers rehearsing content checks, occasional use on keyboard/pointer and narrow/wide viewports. Errors could teach incorrect applicability, so the scope is explicit. Purpose: reading and comparison. Presentation: a single editorial column using local semantic/component tokens, system fonts, two heading levels and conventional underlined links. No theme or conversion pattern is prescribed. The labeled SVG is an illustration, not fabricated product evidence; as a vector it scales without raster resolution variants. No web fonts, third-party media, forms or async content are present.
 
-Focus uses the project-style visible outline. The hybrid comparison keeps its header and sample notice in one persistent region on wider, taller viewports. Narrow or short viewports use ordinary flow. Read-only workflow text needs no disabled/error states. The enhancement control stays hidden if initialization fails, while essential text and navigation are already in HTML. The 600ms movement is a page-level spatial effect, not control micro-feedback; its purpose is to make parity testable. It never hides content, blocks an action, loops or scroll-captures. Under reduced motion it is static. Use native HTML and the existing HIG requirements; Design Decision Method 2.1.0 informed this small fixture record.
+Focus uses the project-style visible outline. The hybrid comparison keeps its header and sample notice in one persistent region on wider, taller viewports. Narrow or short viewports use ordinary flow. The optional publication preview uses sample data and reports its local outcome. It sends no data and exposes no real publication, loading, retry or reset action. The enhancement control stays hidden if initialization fails, while essential text and navigation are already in HTML. The 600ms movement is a page-level spatial effect, not control micro-feedback; its purpose is to make parity testable. It never hides content, blocks an action, loops or scroll-captures. Under reduced motion it is static. Use native HTML and the existing HIG requirements; Design Decision Method 2.1.0 informed this small fixture record.
 
 These local fixtures are non-shareable/noindex test routes, with no duplication/canonical or warranted structured-data scenario. Their metadata is not a complete production SEO example. SVG text may become small at narrow widths: the independent HTML explanation/workflow retains the meaning.
 
@@ -43,15 +43,32 @@ For negative rehearsal, in a disposable copy remove `alt`, remove the focus styl
 4. Replay the spatial effect with the notice present, then repeat under reduced motion. Disable or block the enhancement script and verify the workflow, disclosure and primary navigation remain available. For a separate Tier 3 case, use the [scroll-driven story](../scroll-driven-motion/README.md) for chapter navigation, skip and parity. Check pause if invoked by the current permission matrix.
 5. For a negative rehearsal at 1024×660, open `hybrid.html#main` and check that main begins beneath the header and notice. In a disposable copy, remove the root scroll padding and reload the fragment to compare where it lands. To test the WCAG mapping, deliberately cover a keyboard-focused component completely with author-created content and check the criterion’s exceptions. A missed fragment, focus indicator obstruction and a completely hidden focused component are distinct observations.
 
-Use the [journey worksheet](../../content-marketing/review-worksheet.md#review-a-representative-journey) for sample completion, competing interruption and performance cases beyond this fixture’s implemented capabilities.
+Use the [journey worksheet](../../content-marketing/review-worksheet.md#review-a-representative-journey) for the cross-archetype review and for interruptions and performance on a real product journey.
+
+## Acceptance scenarios and evidence
+
+Run the automated subset with `node examples/audit-fixtures/content-marketing/composition.spec.mjs` from the repository root, or as part of `npm test`.
+
+| Scenario | Evidence and scope |
+| --- | --- |
+| Combined motion | Chromium checks the hybrid replay, workflow link and reduced-motion path. Narrative skip, directly addressed chapters and reduced motion are rehearsed separately in the [Tier 3 story](../scroll-driven-motion/README.md). Check pause if the matrix invokes it. |
+| Document applicability | Chromium opens the document example at the workflow fragment. Repeat with scripts disabled as a comparison and resolve the actual rule scope. |
+| Responsive information | Chromium checks 320 CSS px layout and the disclosed sample publication condition. Check real text resize, supported locale variants and the timing of a product’s material information manually. |
+| Persistent obstruction | Chromium checks keyboard focus and direct fragment visibility with the notice present and reproduces fragment obstruction by removing the offset in one disposable page. Full obstruction of a focused component is a separate WCAG 2.4.11 check. |
+| Demo integrity | Chromium activates the labelled sample preview by keyboard and verifies that the status reports that nothing was published. Compare a deliberately misleading label or status in a disposable copy. Record advisory evidence unless an exact existing requirement applies. |
+| Progressive disclosure | Chromium checks keyboard expansion and forward and reverse focus order around the sample condition. Verify announced states with assistive technology on the supported matrix. |
+| Representation continuity | Chromium verifies essential HTML and workflow links with scripts disabled. Block the illustration separately and inspect the alternative and static explanation. |
+| Interruption coordination | Chromium checks dismissal and focus return for the sample notice. Use the worksheet for simultaneous dialogs, required notices, and task input recovery on applicable routes. |
+| Journey performance | Record a browser trace through initial load, replay, disclosure and preview with the conditions and method in the worksheet. Run the expensive-effect rehearsal in a disposable copy as a diagnostic. Apply project budgets to the relevant product evidence. A local trace supplies no field INP result or production CWV verdict. |
+| Cross-archetype scope | Use the worksheet’s application, commerce and authentication cases with their existing document surface rules. The document fixture supplies a reading-only route with no transaction action. Compare the registry, Quick map and motion matrix against the baseline for contract regressions. |
 
 ## Execution record
 
-Manual browser/keyboard/assistive-technology execution: **not tested** at authoring. Automated repository checks, if run, validate repository integrity and existing tests; they do not execute this matrix. Record executed rows and environments here or in an attached worksheet before claiming a result. Production performance, media controls, third-party scripts, forms, other surfaces and business outcomes are outside this fixture's verified coverage.
+Manual browser/keyboard/assistive-technology execution: **not tested** at authoring. The repository suite executes the Chromium subset above. Each remaining procedure requires its own evidence. Record executed rows and environments here or in an attached worksheet before claiming a result. Production performance, media controls, third-party scripts, forms, other surfaces and business outcomes are outside this fixture's verified coverage.
 
 ### Compositional integrity verification — 2026-12-08
 
-Automated Chrome 158 on Windows checked workflow link and focused disclosure visibility at 1280×900, keyboard activation and notice dismissal with focus return, a direct main fragment at 1024×660, and the obstruction reproduced when scroll padding was removed. It also checked reduced-motion replay, absence of horizontal overflow at 320 CSS px, and access to the workflow heading with scripting disabled. Manual and assistive-technology testing, actual browser zoom, touch, other engines and production performance are untested.
+Automated Chrome 158 on Windows checked workflow link and focused disclosure visibility at 1280×900, keyboard activation and notice dismissal with focus return, a direct main fragment at 1024×660, and the obstruction reproduced when scroll padding was removed. The maintained Chromium regression also covers the keyboard-activated sample preview and its status content, reverse navigation, reduced-motion replay, 320 CSS px reflow and script-disabled fallback. Manual and assistive-technology testing, actual browser zoom, touch, other engines and production performance are untested.
 
 ### Implementation verification — 2026-10-24
 

@@ -17,7 +17,7 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
 ## [1.26.1] - 2026-12-08
 
-- Surface the [compositional integrity review](./HIG.md#compositional-integrity-informative), worksheet and fixture evidence in the README and GitHub Pages. Make the journey procedure available in Quick installations and link it from Core, Lite, editor skills and agent instructions. Synchronize current revision references across the repository.
+- Surface the [compositional integrity review](./HIG.md#compositional-integrity-informative), worksheet and fixture evidence in the README and GitHub Pages. Make the journey procedure available in Quick installations and link it from Core, Lite, editor skills and agent instructions. Synchronize current revision references across the repository. Run the combined content fixture in the browser regression suite, including a labelled publication preview and a deliberate fragment obstruction rehearsal.
 
 ## [1.26.0] - 2026-12-08
 
