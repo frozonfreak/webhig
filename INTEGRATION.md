@@ -16,6 +16,8 @@ This guide shows an **efficient** way to adopt The Web HIG in a product repo: pr
 
 **Preamble:** [HIG-CORE.md](./HIG-CORE.md) — session start (philosophy, vocabulary, archetypes).
 
+For reviews of multiple elements in one task, use the [informative journey procedure](./HIG-QUICK.md#compositional-integrity-informative). The agent templates and editor skill route to this section in all three profiles.
+
 **Do not** dump all of `HIG.md` into every system prompt. Agents work better with:
 
 1. [HIG-QUICK.md](./HIG-QUICK.md) as default context (Layer 1) — *"Follow The Web HIG Quick Reference."*

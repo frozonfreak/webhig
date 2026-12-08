@@ -19,6 +19,8 @@ Follow The Web HIG v1.26.1 on UI and front-end files.
 4. Match task keywords against manifest.yaml → open referenced `rules/*.md` module.
 5. For accessibility, forms, motion, or performance, read `rules/agent-consumption.yaml` with the rule. A modern API is not a pass.
 
+**Combined-behavior reviews (informative).** When controls, notices, disclosures or motion can affect the same task, use the `docs/hig/HIG-QUICK.md#compositional-integrity-informative` procedure. Record violations against applicable requirements and other usability concerns as advisory.
+
 ## Essential rules (from HIG-LITE)
 
 - Use design tokens only (no raw hex outside token files) — HIG-TOK-001

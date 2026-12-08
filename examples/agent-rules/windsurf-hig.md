@@ -21,6 +21,8 @@ Before writing or changing UI, CSS, or front-end architecture:
 12. Cite rule IDs when declining conflicting requests (e.g. `HIG-A11Y-003`).
 13. For accessibility, forms, motion, or performance, read `rules/agent-consumption.yaml` with the rule. Follow its maturity, browser target, fallback, and checks. A modern API is not a pass.
 
+**Combined-behavior reviews (informative).** When controls, notices, disclosures or motion can affect the same task, use the `docs/hig/HIG-QUICK.md#compositional-integrity-informative` procedure. Record violations against applicable requirements and other usability concerns as advisory.
+
 ```yaml
 agent_enforcement_rules:
   scope:

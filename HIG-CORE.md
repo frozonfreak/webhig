@@ -42,6 +42,10 @@ Application, commerce checkout, and auth MUST use **document** surface.
 
 Apply only the mandatory and conditional rules for that archetype ([HIG.md §0.2](./HIG.md#02-applicability-matrix)). Accessibility, tokens, and performance are **universal** — never optional.
 
+## Review combined behavior (informative)
+
+Resolve the route scope, then use the [Quick journey procedure](./HIG-QUICK.md#compositional-integrity-informative) when several interface elements can affect the same user task. Attribute violations to an applicable requirement and record other concerns as advisory.
+
 ## Simplicity rule
 
 **HIG-SIM-001:** The simplest implementation that satisfies applicable HIG requirements MUST be preferred. Do not satisfy a rule by introducing unnecessary complexity (extra Suspense boundaries, containers, animations, ARIA, or client components).

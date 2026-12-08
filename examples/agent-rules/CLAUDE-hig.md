@@ -20,6 +20,8 @@ This project follows The Web HIG v1.26.1.
 9. Cite rule IDs when declining conflicting requests.
 10. For accessibility, forms, motion, or performance, read `rules/agent-consumption.yaml` with the rule. A modern API is not a pass.
 
+**Combined-behavior reviews (informative).** When controls, notices, disclosures or motion can affect the same task, use the `docs/hig/HIG-QUICK.md#compositional-integrity-informative` procedure. Record violations against applicable requirements and other usability concerns as advisory.
+
 ```yaml
 agent_enforcement_rules:
   scope:

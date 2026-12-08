@@ -3,8 +3,9 @@ name: web-hig
 description: >-
   Enforces The Web HIG on UI, CSS, and front-end work: archetype resolution,
   HIG-QUICK progressive loading, and Layer 7 guardrails (tokens, motion, a11y, SSR).
-  Use when writing or changing interface code, components, styles, forms, or when
-  the user mentions The Web HIG, HIG-QUICK, accessibility, or design tokens.
+  Use when writing, changing, or reviewing interface code, components, styles,
+  forms, or a user journey affected by multiple UI elements. Also use when the
+  user mentions The Web HIG, HIG-QUICK, accessibility, or design tokens.
 ---
 
 # The Web HIG
@@ -20,7 +21,7 @@ Read `docs/hig/HIG-QUICK.md` (or repo `HIG-QUICK.md`) — do not paste the Quick
 
 ## When to apply
 
-Any UI, CSS, layout, component, form, or front-end architecture change.
+Any UI, CSS, layout, component, form, or front-end architecture change or review.
 
 ## Workflow
 
@@ -37,6 +38,8 @@ Any UI, CSS, layout, component, form, or front-end architecture change.
 11. Prefer the simplest implementation that satisfies applicable HIG requirements (HIG-SIM-001).
 12. Cite rule IDs when declining conflicting requests (e.g. `HIG-A11Y-003`).
 13. For accessibility, forms, motion, or performance, read `docs/hig/rules/agent-consumption.yaml` (or repo `rules/agent-consumption.yaml`) with the rule. Follow its maturity, browser target, fallback, and checks. A modern API is not a pass.
+
+**Combined-behavior reviews (informative).** When controls, notices, disclosures or motion can affect the same task, use the `docs/hig/HIG-QUICK.md#compositional-integrity-informative` procedure. Record violations against applicable requirements and other usability concerns as advisory.
 
 ```yaml
 agent_enforcement_rules:

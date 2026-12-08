@@ -17,4 +17,4 @@ Canonical file: [web-hig/SKILL.md](./web-hig/SKILL.md)
 
 Always-on templates live in [examples/agent-rules/](../examples/agent-rules/).
 
-The skill tells agents to **read** the pinned Quick Reference (`docs/hig/HIG-QUICK.md`). Pin that file (or run the installer) so the path exists.
+The skill tells agents to **read** the pinned Quick Reference (`docs/hig/HIG-QUICK.md`). Pin that file (or run the installer) so the path exists. Quick includes the [informative journey procedure](../HIG-QUICK.md#compositional-integrity-informative), so the skill can review combined behavior with the Quick profile installed.

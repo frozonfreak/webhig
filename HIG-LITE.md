@@ -195,7 +195,7 @@ After resolving archetype, preload the default module set:
 | Animation, view transitions | [rules/animation.md](./rules/animation.md) |
 | Scale or zoom transitions, animated charts | [Scale and chart transitions](./rules/animation.md#scale-and-chart-transitions-informative) |
 | Loading, empty, error states | [rules/states.md](./rules/states.md) |
-| Multiple interface elements affect the same task | [Compositional integrity (informative)](./HIG.md#compositional-integrity-informative) |
+| Multiple interface elements affect the same task | [Compositional integrity (informative)](./HIG-QUICK.md#compositional-integrity-informative) |
 | Edge case or spec conflict | [HIG.md](./HIG.md) (Level 3) |
 
 See [rules/manifest.yaml](./rules/manifest.yaml) for machine-readable triggers and [rules/INDEX.md](./rules/INDEX.md) for the full module registry.

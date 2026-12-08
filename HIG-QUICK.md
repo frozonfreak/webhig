@@ -177,9 +177,18 @@ Route/feature chunk failures are error states too: keep meaningful error text an
 
 ---
 
-## When you need more
+## Compositional integrity (informative)
 
-For reviews involving persistent controls, disclosures, motion or interruptions used together, see [Compositional integrity](./HIG.md#compositional-integrity-informative) for an informative journey check.
+Review one representative task when persistent controls, notices, disclosures or motion can affect the same step. Record the archetype, surface, user action and interface states that can occur together.
+
+- Follow the task with the relevant elements present. Check whether people can reach and see focus, follow direct links, find decision-critical information and continue after an interruption. Repeat with relevant reflow, reduced-motion or fallback states.
+- Record the observed behavior, steps and evidence. Cite the applicable rule or normative section for a violation. Record other usability concerns as advisory and identify any untested states.
+
+If an exact requirement is unclear, consult the applicable topic guidance at the same version as the product pin.
+
+---
+
+## When you need more
 
 | Need | Open |
 | --- | --- |

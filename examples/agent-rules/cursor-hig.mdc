@@ -23,6 +23,8 @@ Before writing or changing UI, CSS, or front-end architecture:
 
 **Quick counts:** 98 numbered imperatives in HIG-QUICK (Layer 1) ≠ 76 canonical `HIG-*` IDs in `rules/registry.yaml`. Bullets without inline **`HIG-*`** are Quick-only heuristics — not missing coverage. Map: `rules/quick-rule-map.yaml`.
 
+**Combined-behavior reviews (informative).** When controls, notices, disclosures or motion can affect the same task, use the `docs/hig/HIG-QUICK.md#compositional-integrity-informative` procedure. Record violations against applicable requirements and other usability concerns as advisory.
+
 ```yaml
 agent_enforcement_rules:
   scope:

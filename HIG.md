@@ -1601,7 +1601,7 @@ Follow a representative user journey with the interface elements that can appear
 - **Information and effects.** At the decision point, check that the relevant information and actions survive reflow, disclosures and applicable media or enhancement alternatives. Verify that a demonstration makes the effect of a simulated action clear.
 - **Performance.** Observe initial rendering and the interactions that follow under representative conditions. Use the existing [lab and field methods](./rules/performance.md); browser traces can help diagnose the interaction.
 
-Cite a specific applicable requirement when the combined behavior violates it. Record other observed difficulties as advisory. This review introduces no requirement, severity, evaluator score or gate. See the [worked procedure and cross-archetype examples](./examples/content-marketing/review-worksheet.md#review-a-representative-journey).
+Cite a specific applicable requirement when the combined behavior violates it. Record other observed difficulties as advisory. This review introduces no requirement, severity, evaluator score or gate. See the [worked procedure and cross-archetype examples](https://github.com/frozonfreak/webhig/blob/v1.26.1/examples/content-marketing/review-worksheet.md#review-a-representative-journey).
 
 ### 8.2 Multidimensional evaluator reports (informative)
 

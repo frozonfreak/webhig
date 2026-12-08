@@ -6,4 +6,8 @@ This fixture pins a minimal Quick Reference for agents. In a real product repo, 
 
 **Prompt:** *"Follow The Web HIG Quick Reference."*
 
+## Compositional integrity (informative)
+
+For a task affected by several interface elements, use the [journey procedure in the pinned Quick Reference](https://github.com/frozonfreak/webhig/blob/v1.26.1/HIG-QUICK.md#compositional-integrity-informative).
+
 See the monorepo root for the complete 98-rule Quick Reference and [rules/quick-rule-map.yaml](https://github.com/frozonfreak/webhig/blob/main/rules/quick-rule-map.yaml).

@@ -6,7 +6,7 @@ Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
 ## [v1.26.1](./HIG.md) - 2026-12-08
 
-The README and [documentation site](https://frozonfreak.github.io/webhig/) now give reviewers direct routes to the [compositional integrity guidance](./HIG.md#compositional-integrity-informative), [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) and [fixture evidence](./examples/audit-fixtures/content-marketing/README.md#execution-record). This documentation patch retains the existing rules, applicability, severities, and evaluator contract.
+The README and [documentation site](https://frozonfreak.github.io/webhig/) now give reviewers direct routes to the [compositional integrity guidance](./HIG.md#compositional-integrity-informative), [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) and [fixture evidence](./examples/audit-fixtures/content-marketing/README.md#execution-record). The [Quick Reference](./HIG-QUICK.md#compositional-integrity-informative) includes the journey procedure directly. Core, Lite, editor skills and agent-ready files point to the same procedure in every installation profile. This documentation patch retains the existing rules, applicability, severities, and evaluator contract.
 
 ## [v1.26.0](./HIG.md) - 2026-12-08
 
