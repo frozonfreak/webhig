@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { runCheck } from '../lib/commands/check.mjs';
 
 const repoRoot = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const version = fs.readFileSync(path.join(repoRoot, 'VERSION'), 'utf8').trim();
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'web-hig-check-'));
 const srcDir = path.join(tmp, 'src');
@@ -17,7 +18,7 @@ fs.writeFileSync(
 );
 fs.writeFileSync(
   path.join(tmp, 'web-hig.yaml'),
-  `version: "1.14.0"\nprofile: practical\narchetype: application\n`,
+  `version: "${version}"\nprofile: practical\narchetype: application\n`,
   'utf8',
 );
 
@@ -25,7 +26,7 @@ process.env.WEB_HIG_ROOT = repoRoot;
 const prevCwd = process.cwd();
 process.chdir(tmp);
 try {
-  const code = await runCheck([]);
+  const code = await runCheck(['--strict']);
   assert.equal(code, 1, 'expected blocking finding to fail check');
 } finally {
   process.chdir(prevCwd);
