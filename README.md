@@ -166,7 +166,9 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.26.1](./VERSION) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.26.1](https://github.com/frozonfreak/webhig/tree/v1.26.1) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+
+The installer bundles the contract published on npm. Check its version with `npx @web-hig/install --version`. To pin the current tagged contract when npm trails the tag, copy the files from the tag using the [integration guide](./INTEGRATION.md#step-1--pin-the-contract-in-your-product-repo).
 
 ### Compositional integrity in v1.26.1
 

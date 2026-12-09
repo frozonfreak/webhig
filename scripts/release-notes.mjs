@@ -3,7 +3,7 @@
  * Build a changelog summary + release notes draft from CHANGELOG.md and RELEASE_NOTES.md.
  * Usage:
  *   node scripts/release-notes.mjs
- *   node scripts/release-notes.mjs --version 1.10.1 --write release-body.md
+ *   node scripts/release-notes.mjs --write release-body.md
  */
 import fs from 'node:fs';
 import path from 'node:path';

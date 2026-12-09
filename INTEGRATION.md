@@ -49,6 +49,8 @@ npx @web-hig/install
 
 Installs the Quick Reference profile: `docs/hig/VERSION`, `HIG-QUICK.md`, `HIG-CORE.md`, example `docs/hig-scope.md` if missing, always-on agent rules, and skills for Cursor, Claude Code, GitHub Copilot, and Windsurf.
 
+Run `npx @web-hig/install --version` to check the contract bundled with the npm installer. If it differs from the tag you want, use the tagged files in [Step 1](#step-1--pin-the-contract-in-your-product-repo).
+
 ```bash
 npx @web-hig/install --profile practical   # also HIG-LITE.md, rules/, framework/
 npx @web-hig/install --editors cursor      # one editor

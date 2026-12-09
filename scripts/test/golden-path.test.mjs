@@ -15,7 +15,7 @@ const prevRoot = process.env.WEB_HIG_ROOT;
 process.env.WEB_HIG_ROOT = root;
 process.chdir(goldenDir);
 try {
-  const code = await runCheck([]);
+  const code = await runCheck(['--strict']);
   assert.equal(code, 1, 'golden-path must fail check on planted HIG-MOT-001');
 } finally {
   process.chdir(prevCwd);
