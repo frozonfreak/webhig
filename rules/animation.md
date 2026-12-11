@@ -1,6 +1,6 @@
 # Animation & Motion — Level 2 Module
 
-**Version:** v1.26.1 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
+**Version:** v1.27.0 · **Canonical spec:** [HIG.md §1](../HIG.md#layer-1-universal-ux-principles) · **Rule IDs:** HIG-MOT-001–005, HIG-VT-001, HIG-A11Y-001
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -14,7 +14,9 @@
 
 ## 1.2 Native View Transitions API
 
-For SPA route navigation and MPA document transitions, use the native View Transitions API (`document.startViewTransition`) rather than mounting heavy JS wrapper libraries:
+When enhancing navigation with motion, use `document.startViewTransition()` for updates within the current document. For eligible navigation between same-origin documents, opt in with `@view-transition { navigation: auto; }` in both documents. Firefox 162, Chrome 126, and Safari 18.2 are the first stable versions in their respective engines with cross-document support. [Browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition)
+
+Keep ordinary links and normal navigation behavior when the transition is skipped or unavailable. Respect reduced motion, preserve logical reading order and expected focus, scroll and history behavior, and let users interact before animation completes. Review rapid navigation, duplicate names, and Back and Forward with and without back/forward-cache restoration. The same pseudo-elements can style either kind of transition:
 
 ```css
 ::view-transition-old(root),

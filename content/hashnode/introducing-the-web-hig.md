@@ -13,7 +13,7 @@ You ask a coding agent to add “delete project.” It ships a modal that remove
 
 Your design system already decided the button radius. WCAG already decided the contrast ratio. Neither of them decided that flow.
 
-That missing layer is [The Web HIG](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) (v1.26.1): an open, MIT-licensed standard for how a modern web interface should behave. You keep your components, your framework, and your visual language. You pin one version of the same rules, and you cite them with stable IDs such as `HIG-MUT-001` and `HIG-A11Y-003`. People, reviewers, CI, and agents are reading the same contract.
+That missing layer is [The Web HIG](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) (v1.27.0): an open, MIT-licensed standard for how a modern web interface should behave. You keep your components, your framework, and your visual language. You pin one version of the same rules, and you cite them with stable IDs such as `HIG-MUT-001` and `HIG-A11Y-003`. People, reviewers, CI, and agents are reading the same contract.
 
 > Design systems define what the interface looks like. The Web HIG defines how it behaves.
 
@@ -61,7 +61,7 @@ These are the rules that show up constantly in generated UI. Citing the ID in a 
 | Animates | Honor `prefers-reduced-motion`. | `HIG-A11Y-001`, `HIG-MOT-*` |
 | Opens a dialog | Focus stays inside until it closes. An icon-only button has an accessible name. | `HIG-A11Y-008`, `HIG-A11Y-004` |
 
-v1.26.1 is **98** Quick imperatives, **76** rule IDs, **17** topic modules, and **4** archetypes, across layers 0–9 (applicability, UX, information architecture, tokens, server-driven UI, accessibility, performance, agent guardrails, CI gates, and security UX). The index is [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/SPECIFICATION.md). Notes for React, Next, Vue, Nuxt, and Astro live under [`framework/`](https://github.com/frozonfreak/webhig/tree/main/framework). None of them are required.
+v1.27.0 is **98** Quick imperatives, **76** rule IDs, **17** topic modules, and **4** archetypes, across layers 0–9 (applicability, UX, information architecture, tokens, server-driven UI, accessibility, performance, agent guardrails, CI gates, and security UX). The index is [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/SPECIFICATION.md). Notes for React, Next, Vue, Nuxt, and Astro live under [`framework/`](https://github.com/frozonfreak/webhig/tree/main/framework). None of them are required.
 
 ## Wire it up this afternoon
 

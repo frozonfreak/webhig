@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.26.1-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.27.0-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -166,9 +166,13 @@ Most people only need **HIG-QUICK**.
 | I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.26.1](https://github.com/frozonfreak/webhig/tree/v1.26.1) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.27.0](https://github.com/frozonfreak/webhig/tree/v1.27.0) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
 
 The installer bundles the contract published on npm. Check its version with `npx @web-hig/install --version`. To pin the current tagged contract when npm trails the tag, copy the files from the tag using the [integration guide](./INTEGRATION.md#step-1--pin-the-contract-in-your-product-repo).
+
+### Trusted confirmation and document transitions in v1.27.0
+
+Use [trusted confirmation](./HIG.md#75-user-visible-agent-control-boundaries-informative) before consequential agent actions that need human approval. For [native View Transitions](./HIG.md#12-native-view-transitions-api), use same-origin opt-in and verify ordinary navigation, reduced motion, and history restoration.
 
 ### Compositional integrity in v1.26.1
 

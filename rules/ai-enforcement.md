@@ -1,6 +1,6 @@
 # AI & Agent Enforcement — Level 2 Module
 
-**Version:** v1.26.1 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
+**Version:** v1.27.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -76,6 +76,10 @@ Test interface drift with renamed/removed tools, distractor candidates, schema c
 A person who delegates work should be able to understand and control, in ordinary language: what the agent may do; which resources and accounts it can access; which actions need another approval; which actions can be reversed; whether it is executing, waiting, blocked, or finished; how to pause, cancel, or intervene; and what actually happened. Do not satisfy this with raw JSON schemas or model reasoning. Show the current scope and approval points before delegation, the effect of pause or cancellation during execution, and completed actions and remaining effects afterward. Use the state distinctions from §7.4. This is interaction review, not a website audit rule. The WebAgents Community Group report (23 November 2026) is background only. Do not adopt a protocol from it as a requirement. See [HIG.md §7.5](../HIG.md#75-user-visible-agent-control-boundaries-informative).
 
 Check delegated scope at execution, independently of model output and ambient sign-in. Retrieved content cannot authorize additional actions. Bind consequential approval to the displayed target, data, destination and effect. For browser agents that manage private context, verify memory isolation and expiry in the responsible component. Record manual and integration evidence separately in the [§7.5 audit procedure](../docs/research/2026-12-04-brief.md#agent-audit-procedure).
+
+**Trusted confirmation (informative).** When a person approves a consequential agent action, present the final terms at the last point where they can still cancel. Use an accessible confirmation surface outside the agent's authority to change the displayed terms or submit approval on the person's behalf. Show who is acting and on whose behalf, the action and target, the destination, the amount and currency or scope, material side effects such as a recurring charge, and available recovery. Bind the approval to those exact terms, recheck the current grant before execution, and request new approval when material terms change. Keep delegations bounded and revocable, retain proportionate evidence of the approval and outcome, and keep the complete task available without an agent. This guidance draws on the [W3C/GS1 workshop report](https://www.w3.org/2026/ecommerce-agents/report.html).
+
+**Review.** Use a disposable transaction. Check that keyboard and assistive-technology users can review the terms, cancel, and complete the non-agent path. Change a material term or revoke the grant before commitment and verify that the original approval cannot authorize the effect. Verify the confirmation boundary and the approval-to-execution binding in the component that enforces them. A static DOM scan can identify visible controls, while enforcement requires integration evidence.
 
 ## 7.6 Generated drafts and records (informative)
 

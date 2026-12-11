@@ -4,6 +4,14 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.27.0](./HIG.md) - 2026-12-11
+
+For a consequential agent action that needs human approval, show the final terms in an accessible confirmation controlled outside the agent's authority. Bind the decision to the terms and recheck the grant before committing. See the [trusted confirmation guidance and review steps](./HIG.md#75-user-visible-agent-control-boundaries-informative).
+
+Firefox 162 joins Chrome and Safari in supporting native same-origin document transitions. Use CSS opt-in on both documents and verify ordinary navigation, reduced motion, input, and history restoration. See [native View Transitions](./HIG.md#12-native-view-transitions-api).
+
+This release retains the 98 Quick imperatives, 76 stable rule IDs, WCAG mappings, and Core Web Vitals thresholds.
+
 ## [v1.26.1](./HIG.md) - 2026-12-08
 
 The README and [documentation site](https://frozonfreak.github.io/webhig/) now give reviewers direct routes to the [compositional integrity guidance](./HIG.md#compositional-integrity-informative), [worksheet](./examples/content-marketing/review-worksheet.md#review-a-representative-journey) and [fixture evidence](./examples/audit-fixtures/content-marketing/README.md#execution-record). The [Quick Reference](./HIG-QUICK.md#compositional-integrity-informative) includes the journey procedure directly. Core, Lite, editor skills and agent-ready files point to the same procedure in every installation profile. The repository test suite now checks the [combined fixture](./examples/audit-fixtures/content-marketing/README.md#acceptance-scenarios-and-evidence) in Chromium, including focus, fragment navigation, sample-preview status, reflow and fallback. This release retains the existing rules, applicability, severities, and evaluator contract.

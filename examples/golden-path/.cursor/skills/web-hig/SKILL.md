@@ -10,7 +10,7 @@ description: >-
 
 # The Web HIG
 
-Pinned contract: The Web HIG v1.26.1
+Pinned contract: The Web HIG v1.27.0
 Read `docs/hig/HIG-QUICK.md` (or repo `HIG-QUICK.md`) — do not paste the Quick Reference into replies.
 
 ### How Quick counts relate to rule IDs

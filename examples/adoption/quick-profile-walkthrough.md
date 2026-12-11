@@ -14,7 +14,7 @@ That writes:
 
 ```
 docs/hig/
-  VERSION                 # 1.26.1
+  VERSION                 # 1.27.0
   HIG-CORE.md
   HIG-QUICK.md
 docs/hig-scope.md

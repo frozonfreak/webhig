@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.26.1
+# The Web HIG & Product Engine Contract - v1.27.0
 
 ## Executive Summary
 
@@ -191,7 +191,9 @@ Application, commerce checkout, and auth routes MUST use **document** surface re
 
 ### 1.2 Native View Transitions API
 
-For SPA route navigation and MPA document transitions, use the native View Transitions API (`document.startViewTransition`) rather than mounting heavy JS wrapper libraries:
+When enhancing navigation with motion, use `document.startViewTransition()` for updates within the current document. For eligible navigation between same-origin documents, opt in with `@view-transition { navigation: auto; }` in both documents. Firefox 162, Chrome 126, and Safari 18.2 are the first stable versions in their respective engines with cross-document support. [Browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@view-transition)
+
+Keep ordinary links and normal navigation behavior when the transition is skipped or unavailable. Respect reduced motion, preserve logical reading order and expected focus, scroll and history behavior, and let users interact before animation completes. Review rapid navigation, duplicate names, and Back and Forward with and without back/forward-cache restoration. The same pseudo-elements can style either kind of transition:
 
 ```css
 /* Standard cross-fade transition fallback */
@@ -1518,6 +1520,10 @@ The W3C WebAgents Community Group’s [living interoperability report](https://w
 
 For browsing agents, bind each delegated action to the approved account, data, operation and destination. A signed-in session establishes identity. The component that performs the action should check the grant independently of the model, including on later tool calls. Treat page text, tool descriptions and tool results as external data. Only the user or an authorized policy can extend the grant. Before committing a consequential action, show the target, data or amount, destination and expected effect. Bind approval to those details and seek approval again if they change.
 
+**Trusted confirmation (informative).** When a person approves a consequential agent action, present the final terms at the last point where they can still cancel. Use an accessible confirmation surface outside the agent's authority to change the displayed terms or submit approval on the person's behalf. Show who is acting and on whose behalf, the action and target, the destination, the amount and currency or scope, material side effects such as a recurring charge, and available recovery. Bind the approval to those exact terms, recheck the current grant before execution, and request new approval when material terms change. Keep delegations bounded and revocable, retain proportionate evidence of the approval and outcome, and keep the complete task available without an agent. This guidance draws on the [W3C/GS1 workshop report](https://www.w3.org/2026/ecommerce-agents/report.html).
+
+**Review.** Use a disposable transaction. Check that keyboard and assistive-technology users can review the terms, cancel, and complete the non-agent path. Change a material term or revoke the grant before commitment and verify that the original approval cannot authorize the effect. Verify the confirmation boundary and the approval-to-execution binding in the component that enforces them. A static DOM scan can identify visible controls, while enforcement requires integration evidence.
+
 Where the product controls a browser agent's private-session memory, isolate it from ordinary profile memory in both directions and clear private context when the session ends. Review user-visible controls manually. Verify enforcement, origin isolation and memory lifetime with integration evidence from the component responsible. The [TAG Draft Finding on agentic browsing](https://w3ctag.github.io/agentic-browsing-finding/) is architectural work in progress. See the [audit procedure](docs/research/2026-12-04-brief.md#agent-audit-procedure).
 
 ### 7.6 Generated drafts and records (informative)
@@ -1723,6 +1729,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.27.0 (2026-12-11):** Adds informative trusted confirmation guidance for consequential agent actions and clarifies cross-document View Transitions as a progressive enhancement.
 * **v1.26.1 (2026-12-08):** Surfaces the compositional integrity review across documentation and agent profiles and adds a combined-content browser regression.
 * **v1.26.0 (2026-12-08):** Adds informative compositional integrity guidance and a representative-journey review procedure.
 * **v1.25.0 (2026-12-07):** Adds informative guidance for optional squircle corners with a token-based border-radius fallback.
