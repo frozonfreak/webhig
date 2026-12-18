@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Native overlays and decorative corners</title>
+  <link rel="stylesheet" href="fixture.css">
+  <script src="fixture.js" defer></script>
+</head>
+<body>
+  <a href="#main">Skip to main content</a>
+  <main id="main">
+    <h1>Native overlays and decorative corners</h1>
+    <section aria-labelledby="dialogs">
+      <h2 id="dialogs">Dialog dismissal</h2>
+      <label><input id="ignore-closedby" type="checkbox"> Simulate an ignored closedby attribute</label>
+      <p><button id="open-preview" type="button">Open preview</button>
+        <button id="open-draft" type="button">Edit draft</button></p>
+      <dialog id="preview" closedby="any" aria-labelledby="preview-title">
+        <h3 id="preview-title">Preview</h3>
+        <p>Closing this preview has no effect on the draft.</p>
+        <form method="dialog"><button autofocus>Close preview</button></form>
+      </dialog>
+      <dialog id="draft" closedby="closerequest" aria-labelledby="draft-title">
+        <h3 id="draft-title">Draft</h3>
+        <label for="draft-text">Draft text</label>
+        <input id="draft-text" autofocus>
+        <p id="draft-status" role="status"></p>
+        <button id="close-draft" type="button">Close editor</button>
+        <button id="discard-draft" type="button" hidden>Discard changes</button>
+      </dialog>
+    </section>
+
+    <section aria-labelledby="overlays">
+      <h2 id="overlays">Help inside an open tools panel</h2>
+      <label><input id="inline-help" type="checkbox"> Use inline help</label>
+      <p><button type="button" popovertarget="tools">Filter tools</button></p>
+      <div id="tools" popover="auto">
+        <p>Enter a project name to filter the list.</p>
+        <label for="filter">Project name</label>
+        <input id="filter" aria-describedby="filter-hint">
+        <p id="filter-hint">For example, Studio Archive.</p>
+        <button type="button" popovertarget="tools" popovertargetaction="hide">Close filter tools</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="corners">
+      <h2 id="corners">Decorative corners</h2>
+      <div class="cards">
+        <article class="card squircle" lang="de">
+          <h3>Native Eckform</h3>
+          <p>Status: Entwurf</p>
+          <details>
+            <summary>Bearbeitungshinweise zum Projektfreigabeverfahren anzeigen</summary>
+            <p>Die Freigabe erfolgt nach der Prüfung aller Projektunterlagen.</p>
+          </details>
+        </article>
+        <article class="card" lang="de">
+          <h3>Abgerundete Ecken</h3>
+          <p>Status: Entwurf</p>
+          <details>
+            <summary>Bearbeitungshinweise zum Projektfreigabeverfahren anzeigen</summary>
+            <p>Die Freigabe erfolgt nach der Prüfung aller Projektunterlagen.</p>
+          </details>
+        </article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

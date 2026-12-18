@@ -22,6 +22,9 @@ Sourced from the **2026-10-09**, **2026-10-16**, [**2026-10-23**](../../docs/res
 | Safari 27.2 VoiceOver (2026-10-26) | [Stable-release matrix](./safari-27-2-voiceover.md): streamed append vs re-render, complex `aria-labelledby` / `aria-describedby` targets, and iOS date/time/color. Execution pending. Not a universal AT pass. |
 | Safari 27.3 Adaptive Dark Mode (2026-11-03) | [Screenshot matrix](./safari-27-3-adaptive-dark-mode.md): declared `light dark`, an undeclared light page, text, focus, hover, SVG, transparent bitmap, and canvas. Execution pending. Computed style is not the displayed color. |
 
+| Native dialog dismissal, hint popovers and decorative corners (2026-12-18) | [Runtime fixtures](./native-overlays-and-corners/README.md) for focus, platform dismissal, fallback paths, zoom, forced colors and localized content. |
+| Safari 27.3 accessibility fixes (2026-12-14) | [Stable-release regression matrix](./safari-27-3-voiceover.md) for accessible names and descriptions, markers, nested frames, activation and menu selection. Safari and VoiceOver execution pending. |
+
 ## How to use
 
 For landing-page semantics, responsive review and scoped enhancement/reduced-motion parity, use the [Content / Marketing fixtures](./content-marketing/README.md). These are a separate informative guidance addition; their execution status is recorded in that folder.

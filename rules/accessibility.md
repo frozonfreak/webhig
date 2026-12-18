@@ -1,6 +1,6 @@
 # Accessibility — Level 2 Module
 
-**Version:** v1.27.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
+**Version:** v1.28.0 · **Canonical spec:** [HIG.md §5](../HIG.md#layer-5-accessibility-a11y--keyboard-navigation) · **Rule IDs:** HIG-A11Y-001–008
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -27,7 +27,7 @@ Native semantic HTML MUST be preferred over ARIA when equivalent semantics exist
 
 Watch divergence for shadow roots/slots, CSS-generated content, hidden ID references, embedded controls, and roles that prohibit naming. Prefer the browser accessibility tree in audits.
 
-Essential meaning still does not belong only in CSS-generated content. A frame that contains needed content still keeps its semantics. Safari Technology Preview 256 does not change those expectations until the fixes reach stable Safari ([6 November brief](../docs/research/2026-11-06-brief.md)).
+Keep essential meaning in the document and preserve the semantics of frames people need to reach. Safari 27.3 ships accessibility fixes for generated markers, nested frames and accessible names. See the [Safari 27.3 regression matrix](../examples/audit-fixtures/safari-27-3-voiceover.md).
 
 ### HTML in canvas (informative)
 
@@ -58,6 +58,8 @@ Icon buttons MUST have accessible names (**HIG-A11Y-004**). Images MUST have `al
 | Accordion / disclosure | Enter/Space toggles; arrow keys between headers |
 | Sortable table | Keyboard-accessible sort controls |
 | Drag/drop | Keyboard alternative MUST exist |
+
+**Native dialog dismissal and hints (informative).** Use `closedby="any"` when outside dismissal is safe. Keep a visible close control and support Escape or the platform close action. Intercept close requests that would discard edits or bypass a consequential decision, including in browsers that ignore `closedby`. Use `popover="hint"` for brief hover and focus help that can coexist with an auto popover. Keep essential instructions visible and provide inline help where hints are unsupported. Check dialog focus placement and restoration and ensure hints leave focus on the trigger. See [HIG.md §5.3](../HIG.md#native-dialog-dismissal-and-hint-popovers-informative).
 
 **Embedded content and programmatic focus (informative).** Chrome 158 and Edge 158 add the opt-in `focus-without-user-activation` Permissions Policy. When it is denied for the initiating frame, `element.focus()`, `window.focus()`, `autofocus`, and the focusing steps of dialogs and popovers are blocked, unless the frame has transient user activation or focus is already inside it. A focused parent can delegate focus to a child. Clicking and tabbing are never blocked. **A dialog or popover can still open with its focus step blocked**, so a cross-origin authentication, payment, or application widget can leave keyboard focus outside an open dialog. Open dialogs from the user-activation handler where practical. After a programmatic open, check where focus landed. Keep the dialog keyboard-reachable and dismissible if it did not move. Embedders that deny the policy deliver focus by delegation or leave it allowed for frames that need it. Test with an iframe fixture (policy denied): dialog and popover opening, user-initiated focus, keyboard reachability, and focus return. Manual or integration test, not a static scan. No change to **HIG-A11Y-008**. See [HIG.md §5.3](../HIG.md#embedded-content-and-programmatic-focus-informative) and the [fixture](../examples/audit-fixtures/embedded-frame-focus/README.md).
 

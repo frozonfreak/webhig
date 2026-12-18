@@ -1,0 +1,55 @@
+:root {
+  color-scheme: light dark;
+  --card-radius: 1.5rem;
+  --focus-ring: Highlight;
+}
+
+body {
+  font: 1rem/1.5 system-ui, sans-serif;
+  max-inline-size: 48rem;
+  margin: 1rem auto;
+  padding-inline: 1rem;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+button, input {
+  font: inherit;
+  max-inline-size: 100%;
+  box-sizing: border-box;
+}
+
+dialog, [popover] {
+  box-sizing: border-box;
+  max-inline-size: min(26rem, calc(100% - 2rem));
+  padding: 1rem;
+  color: CanvasText;
+  background: Canvas;
+  border: 1px solid CanvasText;
+}
+
+#filter-hint[popover] {
+  inset: auto 1rem 1rem auto;
+  margin: 0;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 1rem;
+}
+
+.card {
+  min-inline-size: 0;
+  border: 1px solid CanvasText;
+  border-radius: var(--card-radius);
+  padding: 1.25rem;
+}
+
+.squircle {
+  corner-shape: squircle;
+}

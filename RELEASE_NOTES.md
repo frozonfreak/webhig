@@ -4,6 +4,14 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.28.0](./HIG.md) - 2026-12-18
+
+Use [native dialog dismissal and hint popovers](./HIG.md#native-dialog-dismissal-and-hint-popovers-informative) where they fit the interaction. For dialogs that can discard work, guard dismissal and verify keyboard and platform close requests. Decorative squircles can use native corner shaping with a token-backed rounded fallback.
+
+Use the [overlay and corner fixtures](./examples/audit-fixtures/native-overlays-and-corners/README.md) and the [Safari accessibility regression matrix](./examples/audit-fixtures/safari-27-3-voiceover.md) to plan manual and runtime checks. The release retains 98 Quick imperatives and 76 stable rule IDs.
+
+---
+
 ## [v1.27.0](./HIG.md) - 2026-12-11
 
 For a consequential agent action that needs human approval, show the final terms in an accessible confirmation controlled outside the agent's authority. Bind the decision to the terms and recheck the grant before committing. See the [trusted confirmation guidance and review steps](./HIG.md#75-user-visible-agent-control-boundaries-informative).

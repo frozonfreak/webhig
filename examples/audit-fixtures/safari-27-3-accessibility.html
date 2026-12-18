@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safari accessible names, markers and frames</title>
+  <style>
+    .label { display: contents; }
+    .steps li::marker { content: "Step " counter(list-item) ". "; }
+    .steps { padding-inline-start: 4rem; }
+    iframe { max-inline-size: 100%; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Accessible names, markers and frames</h1>
+    <h2>Name from a flattened element</h2>
+    <p>
+      <span id="draft-label" class="label">Review draft</span>
+      <span>Draft expires tomorrow.</span>
+      <button type="button" aria-labelledby="draft-label">Review draft</button>
+    </p>
+    <h2>Custom marker with block content</h2>
+    <ol class="steps">
+      <li><p>Confirm the draft title.</p><button type="button">View title</button></li>
+      <li><p>Confirm the intended recipient.</p></li>
+    </ol>
+    <h2>Nested frame navigation</h2>
+    <iframe title="Outer regression frame" role="presentation"
+      srcdoc="<!doctype html><html lang='en'><title>Outer regression frame</title><iframe title='Inner regression frame' srcdoc='&lt;!doctype html&gt;&lt;html lang=&quot;en&quot;&gt;&lt;title&gt;Inner regression frame&lt;/title&gt;&lt;button&gt;Review in inner frame&lt;/button&gt;'></iframe>">
+    </iframe>
+  </main>
+</body>
+</html>

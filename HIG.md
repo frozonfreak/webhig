@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.27.0
+# The Web HIG & Product Engine Contract - v1.28.0
 
 ## Executive Summary
 
@@ -685,7 +685,7 @@ Tokens follow a **true three-tier structure**: **Global (Raw) → Semantic → C
 :root[data-theme="light"] { /* light overrides */ }
 ```
 
-**Corner shape (informative).** Use the existing radius token in `border-radius` (for example, `border-radius: var(--card-radius)`) to provide rounded corners. Where a squircle suits the component, optionally add `corner-shape: squircle` alongside it. Browser support is limited, so browsers that ignore the enhancement will render the rounded corners from `border-radius`. See [MDN browser compatibility](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/corner-shape#browser_compatibility).
+**Corner shape (informative).** Prefer native `corner-shape: squircle` for decorative squircles. Pair it with the component’s `border-radius` token so browsers without support render ordinary rounded corners. Chrome and Safari ship the property, with Firefox support limited to preview builds as of December 2026. The rounded fallback is acceptable without reproducing the squircle through SVG, masks, or extra markup. Allow padding for the shaped corners, keep focus indicators visible, and communicate any state or meaning through another cue such as visible text. Verify both shapes at high zoom and in forced colors, including with long localized text. See the [compatibility table](https://caniuse.com/mdn-css_properties_corner-shape) and [audit fixture](./examples/audit-fixtures/native-overlays-and-corners/README.md#decorative-corners).
 
 Applications SHOULD support system preference by default, while allowing application-level theme selection (`system` / `light` / `dark`) where appropriate.
 
@@ -946,7 +946,7 @@ Pay special attention when light-DOM or attribute heuristics diverge from browse
 
 Avoid unnecessary ARIA.
 
-Essential meaning still does not belong only in CSS-generated content, and a frame that contains content a person needs to reach still keeps its semantics. Safari Technology Preview 256 fixes generated list-marker text missing from the accessibility tree, and VoiceOver failing to enter an iframe nested inside a frame with `role="none"` or `role="presentation"`. It also fixes text zoom being applied twice to font-relative sizes. Those are Technology Preview notes, not stable Safari behavior. Do not change compatibility expectations until the fixes ship in stable Safari. See the [6 November research disposition](./docs/research/2026-11-06-brief.md).
+Keep essential meaning in the document and preserve the semantics of frames people need to reach. Safari 27.3 ships accessibility fixes for generated list markers, nested-frame navigation, and accessible names and descriptions. Recheck any compatibility workaround in the supported browser and assistive-technology matrix before retiring it. See the [Safari 27.3 regression matrix](./examples/audit-fixtures/safari-27-3-voiceover.md).
 
 #### HTML in canvas (informative)
 
@@ -985,6 +985,12 @@ Do not add an audit rule until another engine implements HTML-in-Canvas and inde
 | Accordion / disclosure | Enter/Space toggles; arrow keys between headers |
 | Sortable table | Keyboard-accessible sort controls |
 | Drag/drop | Keyboard alternative MUST exist |
+
+#### Native dialog dismissal and hint popovers (informative)
+
+Prefer `<dialog closedby="any">` when an outside press can safely dismiss the dialog. Keep a visible close control and test Escape and supported platform close gestures. Where dismissing would discard edits or bypass a destructive-action decision, route dismissal through an explicit guard. For example, intercept the dialog’s cancelable `cancel` event and route close controls through the same decision before calling `close()`. Use `closedby="none"` only when the interface provides the appropriate dismissal path. Test that the guard still works when the browser ignores `closedby`. For custom overlays, use `CloseWatcher` where supported to receive platform close requests and provide a keyboard and visible-control path across the supported browser matrix.
+
+Use `popover="hint"` for brief, noninteractive help that can appear while an auto popover is open. Open the hint on keyboard focus as well as pointer hover, keep it available when the pointer moves onto it, and support Escape without moving focus away from the trigger. Keep essential instructions visible outside the hint. Inline help is a fallback when a browser does not support hint popovers. Verify initial focus and focus restoration for dialogs and popovers that move focus. See [WCAG 2.2 SC 1.4.13](https://www.w3.org/WAI/WCAG22/Understanding/content-on-hover-or-focus.html) and the [audit fixture](./examples/audit-fixtures/native-overlays-and-corners/README.md).
 
 #### Embedded content and programmatic focus (informative)
 
@@ -1729,6 +1735,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
 
+* **v1.28.0 (2026-12-18):** Updates informative guidance for native dialog dismissal, hint popovers, and decorative corner shapes. Adds Safari accessibility regression coverage.
 * **v1.27.0 (2026-12-11):** Adds informative trusted confirmation guidance for consequential agent actions and clarifies cross-document View Transitions as a progressive enhancement.
 * **v1.26.1 (2026-12-08):** Surfaces the compositional integrity review across documentation and agent profiles and adds a combined-content browser regression.
 * **v1.26.0 (2026-12-08):** Adds informative compositional integrity guidance and a representative-journey review procedure.

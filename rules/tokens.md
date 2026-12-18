@@ -1,6 +1,6 @@
 # Design Tokens — Level 2 Module
 
-**Version:** v1.27.0 · **Canonical spec:** [HIG.md §3.1](../HIG.md#31-design-token-architecture) · **Rule IDs:** HIG-TOK-001, HIG-TOK-002, HIG-MOT-002
+**Version:** v1.28.0 · **Canonical spec:** [HIG.md §3.1](../HIG.md#31-design-token-architecture) · **Rule IDs:** HIG-TOK-001, HIG-TOK-002, HIG-MOT-002
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -45,6 +45,8 @@ Tokens follow a **true three-tier structure**: **Global (Raw) → Semantic → C
 ```
 
 Motion tokens (**HIG-MOT-002**): reference `--duration-*` and `--ease-out-momentum` — do not invent per-component millisecond values.
+
+**Decorative corners (informative).** Prefer `corner-shape: squircle` with a token-backed `border-radius` for the rounded fallback. Allow room for content and focus outlines in both versions and use another cue for state or meaning. See the [corner fixture and review checks](../examples/audit-fixtures/native-overlays-and-corners/README.md#decorative-corners).
 
 Applications SHOULD support system preference by default, with application-level theme selection (`system` / `light` / `dark`) where appropriate. See [HIG.md §3.1](../HIG.md#31-design-token-architecture) for the full token reference including dark mode overrides.
 

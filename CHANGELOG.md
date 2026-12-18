@@ -15,6 +15,12 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 - Make Quick installation usable by the CLI, generate initial project configuration, preserve user settings, reject incompatible pins and malformed merge blocks before writes, and resolve `init` through its declared installer dependency.
 - Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./READINESS.md).
 
+## [1.28.0] - 2026-12-18
+
+- Prefer native dialog dismissal and hint popovers when their behavior fits the interaction. Cover keyboard focus, dismissal guards, and older browser fallbacks in the audit fixtures.
+- Prefer native decorative corner shaping with a rounded fallback and add a stable Safari accessibility regression matrix.
+- Record the disposition of Paint Timing and the proposed Agentic Web Working Group in the [18 December research brief](./docs/research/2026-12-18-brief.md).
+
 ## [1.27.0] - 2026-12-11
 
 - Extend [agent control guidance](./HIG.md#75-user-visible-agent-control-boundaries-informative) with trusted confirmation, revocable delegation, authorization evidence, and a complete non-agent path.
