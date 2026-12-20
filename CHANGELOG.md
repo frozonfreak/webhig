@@ -2,9 +2,9 @@
 
 All notable changes to **The Web HIG contract** are documented here.
 
-Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).  
-Versioning policy: [VERSIONING.md](./VERSIONING.md).  
-Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
+Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+Versioning policy: [VERSIONING.md](./docs/governance/VERSIONING.md).
+Expanded adoption notes: [RELEASE_NOTES.md](./docs/governance/RELEASE_NOTES.md).
 
 ## Unreleased
 
@@ -13,7 +13,15 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 - Add `doctor`, scoped verification coverage, strict check preconditions, and a shared versioned evidence schema. Partial static checks never imply verified passes.
 - Validate YAML settings and registry metadata; fix glob scope selection, automatic vendored-registry discovery, and configured severity gates.
 - Make Quick installation usable by the CLI, generate initial project configuration, preserve user settings, reject incompatible pins and malformed merge blocks before writes, and resolve `init` through its declared installer dependency.
-- Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./READINESS.md).
+- Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./docs/governance/READINESS.md).
+
+## [1.29.0]
+
+- Add starter ESLint and Stylelint plugins, CLI SARIF output, and read-only MCP lookups.
+- Deploy Pages on tags and validate package, site, and skill versions.
+- Exercise browser fixtures in Chromium and WebKit and require manual AT sign-off.
+- Add AI product guidance, SvelteKit and server-rendered HTML adapters, and tall-script and offline recovery guidance.
+- Move governance documents and generate release bodies on demand.
 
 ## [1.28.0] - 2026-12-18
 
@@ -241,7 +249,7 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 
 - Contract validation expanded (Quick map, registry ↔ INDEX ↔ manifest drift).
 - Documentation site split into a hub home page plus **Understand**, **Adopt**, **AI & agents**, and **Reference** pages (mobile nav, share UI on Adopt).
-- [ROADMAP.md](./ROADMAP.md) and [README.md](./README.md) **Tooling today** table — shipped vs deferred (`eslint-plugin-hig`, full evaluator, runtime audit).
+- [ROADMAP.md](./docs/governance/ROADMAP.md) and [README.md](./README.md) **Tooling today** table — shipped vs deferred (`eslint-plugin-hig`, full evaluator, runtime audit).
 
 ---
 
@@ -287,7 +295,7 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 ### Added
 
 - Machine-readable [rules/registry.yaml](./rules/registry.yaml) (76 rules) with `npm run sync:registry` and CI validation against INDEX and manifest.
-- Initial [@web-hig/core](./packages/core/) and [@web-hig/cli](./packages/cli/) packages: `web-hig check`, `web-hig explain`, `web-hig init` (install wrapper); static checks for **HIG-MOT-001** and **HIG-A11Y-001**; [NPM-TOOLING.md](./NPM-TOOLING.md) architecture doc.
+- Initial [@web-hig/core](./packages/core/) and [@web-hig/cli](./packages/cli/) packages: `web-hig check`, `web-hig explain`, `web-hig init` (install wrapper); static checks for **HIG-MOT-001** and **HIG-A11Y-001**; [NPM-TOOLING.md](./docs/governance/NPM-TOOLING.md) architecture doc.
 - GitHub Actions workflow to publish `@web-hig/core`, `@web-hig/cli`, and `@web-hig/install` to the npm registry when a GitHub Release is published.
 
 ---
@@ -306,7 +314,7 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 ### Added
 
 - Agent-ready distribution: canonical [`skills/web-hig`](./skills/web-hig/SKILL.md) skill, Windsurf and Copilot path-specific templates, and `npx @web-hig/install`.
-- Discovery polish: benefit-focused description, GitHub topics, social preview image, README badges (version, license, CI, Pin me), and an empty [ADOPTERS.md](./ADOPTERS.md) community table ready for PRs.
+- Discovery polish: benefit-focused description, GitHub topics, social preview image, README badges (version, license, CI, Pin me), and an empty [ADOPTERS.md](./docs/governance/ADOPTERS.md) community table ready for PRs.
 - Quality gates on every push/PR: Markdown link checks, rule ID consistency, version bump rules, and `npm run validate`. Version tags draft GitHub Release notes from CHANGELOG + RELEASE_NOTES.
 - Share badge and copy-paste markdown (`SHARE.md`, documentation site `#share`) with UTM parameters so inbound links can be attributed by source.
 - Documentation site share metadata (canonical URL, Open Graph image, JSON-LD), generated sitemap/robots/404 artifacts, and a weekly GitHub Action that reports broken external links as issues.
@@ -334,7 +342,7 @@ Expanded adoption notes: [RELEASE_NOTES.md](./RELEASE_NOTES.md).
 ### Added
 
 - **Expressive Surface Baseline** — **HIG-EXP-001** through **HIG-EXP-012** for content routes with `surface: hybrid` or `surface: experience` ([rules/expressive-surface.md](./rules/expressive-surface.md), HIG.md §0.3, §1.5).
-- **Evaluator report contract** — multidimensional output (BLOCKING/WARNINGS/OBSERVATIONS + 8 dimensions); [EVALUATOR.md](./EVALUATOR.md), [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json), [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml).
+- **Evaluator report contract** — multidimensional output (BLOCKING/WARNINGS/OBSERVATIONS + 8 dimensions); [EVALUATOR.md](./docs/governance/EVALUATOR.md), [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json), [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml).
 - Motion tier **HIG-EXP-006** — surface × `motion_class` permission matrix; **HIG-EXP-013** / **HIG-EXP-014** taxonomy and classification; [rules/motion-tiers.yaml](./rules/motion-tiers.yaml) machine-readable registry.
 
 ### Changed

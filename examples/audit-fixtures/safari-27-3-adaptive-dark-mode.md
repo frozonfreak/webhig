@@ -11,3 +11,7 @@ Normative rule: [HIG.md §3.1](../../HIG.md#supported-color-schemes). Record the
 | `light only` opt-out | Either page, only in a build that honors `only` | Do not use this as the product default. If the build supports it, set `color-scheme: light only` on a copy and reload. | Whether the page stays light. Safari 27.3 beta 1 did not support `only`. A failure there is a browser limit, not a reason to make `light only` the default. |
 
 Compare the declared page with one other browser that does not implement Adaptive Dark Mode. Do not encode a beta repaint as an author failure on a page that already declares `light dark` and ships an authored dark appearance.
+
+### Cross-engine automation
+
+The Playwright suite passed on Windows with bundled Chromium 141 and WebKit 26.0 for the declared fixture with JavaScript disabled. It checked the head declaration and actual light and dark screenshot pixels. Native Safari Adaptive Dark Mode and the undeclared comparison remain pending.

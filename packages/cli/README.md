@@ -54,7 +54,7 @@ $env:WEB_HIG_ROOT = "docs/hig"
 The installer creates this file only when absent, choosing `src/**`, `resources/**`, `app/**`, or `**/*` based on existing directories. Review the scope and archetype; existing configuration is always preserved. Alternatively, start from [web-hig.example.yaml](https://github.com/frozonfreak/webhig/blob/main/examples/web-hig.example.yaml):
 
 ```yaml
-version: "1.28.0"
+version: "1.29.0"
 profile: practical
 archetype: application
 framework:
@@ -128,7 +128,7 @@ JSON preserves the existing finding fields and adds `schema_version`, `assessmen
 **Example output:**
 
 ```text
-Web HIG v1.28.0
+Web HIG v1.29.0
 
 Profile: Practical
 Archetype: Application
@@ -160,7 +160,7 @@ Shows requirement, severity, profiles, archetypes, evaluation methods, autofix p
 
 **Archetypes:** `content` · `commerce` · `application` · `auth` — resolve from [hig-scope](https://github.com/frozonfreak/webhig/blob/main/examples/hig-scope.example.md).
 
-Details: [PROFILES.md](https://github.com/frozonfreak/webhig/blob/main/PROFILES.md)
+Details: [PROFILES.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/PROFILES.md)
 
 ---
 
@@ -218,10 +218,27 @@ node bin/cli.mjs explain HIG-MOT-001
 | [`@web-hig/core`](../core/) | Registry, config, report APIs |
 | [`@web-hig/install`](../install/) | Low-level pin installer |
 
-Design: [NPM-TOOLING.md](https://github.com/frozonfreak/webhig/blob/main/NPM-TOOLING.md) · Evaluator: [EVALUATOR.md](https://github.com/frozonfreak/webhig/blob/main/EVALUATOR.md)
+Design: [NPM-TOOLING.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/NPM-TOOLING.md) · Evaluator: [EVALUATOR.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/EVALUATOR.md)
 
 ---
 
 ## License
 
 MIT · [The Web HIG](https://github.com/frozonfreak/webhig)
+
+## GitHub code scanning
+
+Add these steps after checkout and installation of the pinned CLI and contract. Use a runner with GitHub code scanning enabled and grant the job contents read and security-events write permissions.
+
+```yaml
+- name: Check Web HIG
+  run: web-hig check --strict --sarif > web-hig.sarif
+- name: Upload Web HIG findings
+  if: ${{ !cancelled() && hashFiles('web-hig.sarif') != '' }}
+  uses: github/codeql-action/upload-sarif@v4
+  with:
+    sarif_file: web-hig.sarif
+    category: web-hig
+```
+
+For starter lint integrations, see the [ESLint plugin](../eslint-plugin/README.md) and [Stylelint plugin](../stylelint-plugin/README.md).

@@ -11,10 +11,10 @@ if (!from || !to) {
   process.exit(1);
 }
 
-const skipDir = new Set(['.git', 'node_modules', 'vendor']);
+const skipDir = new Set(['.git', 'node_modules', 'vendor', 'dist']);
 const skipFiles = new Set([
   'CHANGELOG.md',
-  'RELEASE_NOTES.md',
+  'docs/governance/RELEASE_NOTES.md',
   'HIG.md',
   'content/devto/introducing-the-web-hig.md',
 ]);

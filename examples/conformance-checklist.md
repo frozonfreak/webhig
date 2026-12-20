@@ -20,4 +20,4 @@ Informative checklist for **Quick Reference** and **Practical** profiles. Adjust
 
 **Badge text (README / site):** *This project pins The Web HIG vX.Y.Z · Practical profile · Application + Auth archetypes.*
 
-See [PROFILES.md](../PROFILES.md) for profile definitions and public conformance claims.
+See [PROFILES.md](../docs/governance/PROFILES.md) for profile definitions and public conformance claims.

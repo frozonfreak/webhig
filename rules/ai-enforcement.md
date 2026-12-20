@@ -1,6 +1,6 @@
 # AI & Agent Enforcement — Level 2 Module
 
-**Version:** v1.28.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
+**Version:** v1.29.0 · **Canonical spec:** [HIG.md §7–8](../HIG.md#layer-7-ai--agent-enforcement-contract) · **Rule ID:** HIG-SIM-001 + all Layer 7 IDs
 
 > Standalone extract for progressive loading. The complete normative contract remains in [HIG.md](../HIG.md).
 
@@ -110,4 +110,4 @@ Field INP is an SLO — not a deterministic CI gate from synthetic tests. Experi
 
 See [HIG.md §8](../HIG.md#layer-8-quality-assurance--cicd-gates) for the full CI pipeline diagram.
 
-**Evaluator output:** Tools MUST emit multidimensional reports (severity buckets + dimensions + findings), not a single score alone — [EVALUATOR.md](../EVALUATOR.md), [evaluator-dimensions.yaml](./evaluator-dimensions.yaml).
+**Evaluator output:** Tools MUST emit multidimensional reports (severity buckets + dimensions + findings), not a single score alone — [EVALUATOR.md](../docs/governance/EVALUATOR.md), [evaluator-dimensions.yaml](./evaluator-dimensions.yaml).

@@ -1,21 +1,21 @@
 # The Web HIG — npm Tooling and Conformance CLI Design
 
-**Status:** Phase 1–3 started in this repository (v1.28.0).
+**Status:** Phase 1–3 started in this repository (v1.29.0).
 **Related:** [MACHINE_READABLE.md](./MACHINE_READABLE.md) · [PROFILES.md](./PROFILES.md) · [EVALUATOR.md](./EVALUATOR.md)
 
 ## Implementation map (this repo)
 
 | Design phase | Artifact | Status |
 | --- | --- | --- |
-| 1 — Rule registry | [rules/registry.yaml](./rules/registry.yaml), [scripts/sync-registry.mjs](./scripts/sync-registry.mjs), CI validation in [scripts/validate-hig.mjs](./scripts/validate-hig.mjs) | **Shipped (initial)** |
-| 2 — Core engine | [@web-hig/core](./packages/core/) — config, registry, report model | **Initial** |
-| 3 — Unified CLI | [@web-hig/cli](./packages/cli/) — `init`, `check`, `explain`, `upgrade` (pin report); `audit` experimental | **Initial** |
+| 1 — Rule registry | [rules/registry.yaml](../../rules/registry.yaml), [scripts/sync-registry.mjs](../../scripts/sync-registry.mjs), CI validation in [scripts/validate-hig.mjs](../../scripts/validate-hig.mjs) | **Shipped (initial)** |
+| 2 — Core engine | [@web-hig/core](../../packages/core) — config, registry, report model | **Initial** |
+| 3 — Unified CLI | [@web-hig/cli](../../packages/cli) — `init`, `check`, `explain`, `upgrade` (pin report); `audit` experimental | **Initial** |
 | 4 — Static rules | Built-in checks in CLI; ESLint/Stylelint plugins | **Partial** (2 CSS checks) |
 | 5 — Runtime audit | Playwright + axe orchestration | Planned |
 | 6 — CI reporting | JSON via `web-hig check --json` | **Initial** |
 | 7 — Agent integration | Registry metadata + evaluator JSON | **Initial** |
 
-Example project contract: [examples/web-hig.example.yaml](./examples/web-hig.example.yaml).
+Example project contract: [examples/web-hig.example.yaml](../../examples/web-hig.example.yaml).
 
 ---
 
@@ -51,10 +51,10 @@ See [PROFILES.md](./PROFILES.md) for documentation profiles; CLI profile names a
 
 ## 3. Project configuration
 
-Recommended file: **`web-hig.yaml`** at the repository root ([example](./examples/web-hig.example.yaml)).
+Recommended file: **`web-hig.yaml`** at the repository root ([example](../../examples/web-hig.example.yaml)).
 
 ```yaml
-version: "1.28.0"
+version: "1.29.0"
 profile: practical
 archetype: application
 framework:
@@ -86,7 +86,7 @@ Package: **`@web-hig/cli`** · Executable: **`web-hig`**
 | `web-hig init` | Onboard project (wraps `@web-hig/install` today) |
 | `web-hig check` | Static analysis |
 | `web-hig audit` | Runtime analysis (**experimental** — not shipped) |
-| `web-hig explain <rule-id>` | Rule documentation from [registry.yaml](./rules/registry.yaml) |
+| `web-hig explain <rule-id>` | Rule documentation from [registry.yaml](../../rules/registry.yaml) |
 | `web-hig upgrade` | Outdated pin report + `--dry-run` upgrade checklist |
 
 **Developer workflow (target):**
@@ -123,7 +123,7 @@ Check and audit are **evaluation methods**, not profiles. Any profile may use ei
 
 ## 6. Rule registry
 
-Canonical machine-readable catalog: **[rules/registry.yaml](./rules/registry.yaml)**.
+Canonical machine-readable catalog: **[rules/registry.yaml](../../rules/registry.yaml)**.
 
 Each rule includes: `severity`, `requirement`, `profiles`, `archetypes`, `evaluation` (`static` | `runtime` | `manual` | `observation`), `autofix`, `module`, `hig_section`, and optional `eslint_rule`.
 
@@ -133,7 +133,7 @@ Regenerate after INDEX or Layer 7 guardrail changes:
 npm run sync:registry
 ```
 
-CI ensures registry ↔ [rules/INDEX.md](./rules/INDEX.md) ↔ [rules/manifest.yaml](./rules/manifest.yaml) ↔ HIG.md stay aligned.
+CI ensures registry ↔ [rules/INDEX.md](../../rules/INDEX.md) ↔ [rules/manifest.yaml](../../rules/manifest.yaml) ↔ HIG.md stay aligned.
 
 ---
 
@@ -150,7 +150,7 @@ CI ensures registry ↔ [rules/INDEX.md](./rules/INDEX.md) ↔ [rules/manifest.y
 
 **Compatibility:** `npx @web-hig/install` remains supported; long term `web-hig init` is the primary onboarding path.
 
-**npm publish (404 on CI):** Scoped packages need org **`@web-hig`** on npmjs.com plus GitHub secret **`NPM_TOKEN`**. See [packages/PUBLISHING.md](./packages/PUBLISHING.md).
+**npm publish (404 on CI):** Scoped packages need org **`@web-hig`** on npmjs.com plus GitHub secret **`NPM_TOKEN`**. See [packages/PUBLISHING.md](../../packages/PUBLISHING.md).
 
 ---
 
@@ -180,13 +180,13 @@ Concrete expression:
 1. `web-hig check` against a versioned `web-hig.yaml` contract.  
 2. `web-hig audit` for runtime behavioural verification (next major tooling milestone).
 
-This document is the architecture contract for npm tooling evolution; normative behaviour remains in [HIG.md](./HIG.md).
+This document is the architecture contract for npm tooling evolution; normative behaviour remains in [HIG.md](../../HIG.md).
 
 ---
 
 ## 11. Publishing `@web-hig/*` (maintainers)
 
-Happy path (automated in [`.github/workflows/npm-publish-github-packages.yml`](./.github/workflows/npm-publish-github-packages.yml)):
+Happy path (automated in [`.github/workflows/npm-publish-github-packages.yml`](../../.github/workflows/npm-publish-github-packages.yml)):
 
 1. Tag release `vX.Y.Z` with `VERSION` and all package.json files aligned (`npm run validate`).
 2. Publish GitHub Release (triggers workflow).
@@ -194,4 +194,4 @@ Happy path (automated in [`.github/workflows/npm-publish-github-packages.yml`](.
 4. Publish `@web-hig/core`, then `@web-hig/cli` with `dependencies.@web-hig/core` set to the release version (replacing monorepo `file:../core`).
 5. Publish `@web-hig/install`.
 
-Token, scope, and first-publish 404 troubleshooting: [packages/PUBLISHING.md](./packages/PUBLISHING.md). Consumer install path: [INTEGRATION.md](./INTEGRATION.md#npm-packages-consumer-vs-maintainer).
+Token, scope, and first-publish 404 troubleshooting: [packages/PUBLISHING.md](../../packages/PUBLISHING.md). Consumer install path: [INTEGRATION.md](./INTEGRATION.md#npm-packages-consumer-vs-maintainer).

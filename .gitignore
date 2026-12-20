@@ -23,6 +23,7 @@ dist/
 build/
 .cache/
 packages/install/vendor/
+packages/mcp/vendor/
 
 # Generated release draft (scripts/release-notes.mjs)
 release-body.md

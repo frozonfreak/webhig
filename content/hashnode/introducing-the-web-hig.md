@@ -13,7 +13,7 @@ You ask a coding agent to add “delete project.” It ships a modal that remove
 
 Your design system already decided the button radius. WCAG already decided the contrast ratio. Neither of them decided that flow.
 
-That missing layer is [The Web HIG](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) (v1.28.0): an open, MIT-licensed standard for how a modern web interface should behave. You keep your components, your framework, and your visual language. You pin one version of the same rules, and you cite them with stable IDs such as `HIG-MUT-001` and `HIG-A11Y-003`. People, reviewers, CI, and agents are reading the same contract.
+That missing layer is [The Web HIG](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) (v1.29.0): an open, MIT-licensed standard for how a modern web interface should behave. You keep your components, your framework, and your visual language. You pin one version of the same rules, and you cite them with stable IDs such as `HIG-MUT-001` and `HIG-A11Y-003`. People, reviewers, CI, and agents are reading the same contract.
 
 > Design systems define what the interface looks like. The Web HIG defines how it behaves.
 
@@ -29,7 +29,7 @@ Each layer you already have still has a job. The Web HIG does not take any of th
 | **Behavior** | **The Web HIG** | States, mutations, tokens-in-use, motion, agent enforcement |
 | Product | Your application | Routes, data, business logic |
 
-A checklist can cover the behavior row once. It cannot tell two repositories which version is in force, it cannot map a rule to block / warn / observe in CI, and it cannot fit in an agent’s context window. The full spec uses RFC 2119 language. Layer 8 assigns gate classes. [`rules/manifest.yaml`](https://github.com/frozonfreak/webhig/blob/main/rules/manifest.yaml) tells a tool to load forms, mutations, or accessibility instead of the entire standard. The reasoning is in [RATIONALE.md](https://github.com/frozonfreak/webhig/blob/main/RATIONALE.md). The rendered docs are at [frozonfreak.github.io/webhig](https://frozonfreak.github.io/webhig/).
+A checklist can cover the behavior row once. It cannot tell two repositories which version is in force, it cannot map a rule to block / warn / observe in CI, and it cannot fit in an agent’s context window. The full spec uses RFC 2119 language. Layer 8 assigns gate classes. [`rules/manifest.yaml`](https://github.com/frozonfreak/webhig/blob/main/rules/manifest.yaml) tells a tool to load forms, mutations, or accessibility instead of the entire standard. The reasoning is in [RATIONALE.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/RATIONALE.md). The rendered docs are at [frozonfreak.github.io/webhig](https://frozonfreak.github.io/webhig/).
 
 ## How to read it
 
@@ -61,7 +61,7 @@ These are the rules that show up constantly in generated UI. Citing the ID in a 
 | Animates | Honor `prefers-reduced-motion`. | `HIG-A11Y-001`, `HIG-MOT-*` |
 | Opens a dialog | Focus stays inside until it closes. An icon-only button has an accessible name. | `HIG-A11Y-008`, `HIG-A11Y-004` |
 
-v1.28.0 is **98** Quick imperatives, **76** rule IDs, **17** topic modules, and **4** archetypes, across layers 0–9 (applicability, UX, information architecture, tokens, server-driven UI, accessibility, performance, agent guardrails, CI gates, and security UX). The index is [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/SPECIFICATION.md). Notes for React, Next, Vue, Nuxt, and Astro live under [`framework/`](https://github.com/frozonfreak/webhig/tree/main/framework). None of them are required.
+v1.29.0 is **98** Quick imperatives, **76** rule IDs, **17** topic modules, and **4** archetypes, across layers 0–9 (applicability, UX, information architecture, tokens, server-driven UI, accessibility, performance, agent guardrails, CI gates, and security UX). The index is [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/SPECIFICATION.md). Notes for React, Next, Vue, Nuxt, and Astro live under [`framework/`](https://github.com/frozonfreak/webhig/tree/main/framework). None of them are required.
 
 ## Wire it up this afternoon
 
@@ -99,13 +99,13 @@ You are looking for `HIG-MUT-001` on the delete, `HIG-A11Y-008` on focus inside 
 - [ ] Destructive actions wait for the server
 - [ ] Interactive controls show a visible focus style
 
-The longer path is the [quick-profile walkthrough](https://github.com/frozonfreak/webhig/blob/main/examples/adoption/quick-profile-walkthrough.md), then [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/INTEGRATION.md) for a team rollout. A copyable consumer layout is [`examples/golden-path`](https://github.com/frozonfreak/webhig/tree/main/examples/golden-path).
+The longer path is the [quick-profile walkthrough](https://github.com/frozonfreak/webhig/blob/main/examples/adoption/quick-profile-walkthrough.md), then [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/INTEGRATION.md) for a team rollout. A copyable consumer layout is [`examples/golden-path`](https://github.com/frozonfreak/webhig/tree/main/examples/golden-path).
 
-If the site already exists, [HIG Audit](https://webhigaudit.sastha.dev/) reads an implementation against the standard. The repository defines the rules. The auditor applies them. `web-hig check` can validate a pin today. A broader evaluator and lint rules are on the [roadmap](https://github.com/frozonfreak/webhig/blob/main/ROADMAP.md). They are not implied by the version number.
+If the site already exists, [HIG Audit](https://webhigaudit.sastha.dev/) reads an implementation against the standard. The repository defines the rules. The auditor applies them. `web-hig check` can validate a pin today. A broader evaluator and lint rules are on the [roadmap](https://github.com/frozonfreak/webhig/blob/main/docs/governance/ROADMAP.md). They are not implied by the version number.
 
 ## Adopt it without a rewrite
 
-Pin the contract. Wire the agent. Add CI when a rule is worth gating. If that is the shared UX contract you want, star [frozonfreak/webhig](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) and add the project to [ADOPTERS.md](https://github.com/frozonfreak/webhig/blob/main/ADOPTERS.md). Specification changes go through [CONTRIBUTING.md](https://github.com/frozonfreak/webhig/blob/main/CONTRIBUTING.md).
+Pin the contract. Wire the agent. Add CI when a rule is worth gating. If that is the shared UX contract you want, star [frozonfreak/webhig](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=article&utm_campaign=share) and add the project to [ADOPTERS.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/ADOPTERS.md). Specification changes go through [CONTRIBUTING.md](https://github.com/frozonfreak/webhig/blob/main/CONTRIBUTING.md).
 
 [![The Web HIG](https://frozonfreak.github.io/webhig/badge.svg)](https://github.com/frozonfreak/webhig?utm_source=hashnode&utm_medium=badge&utm_campaign=share)
 

@@ -56,7 +56,7 @@ assert.deepEqual(
   'Quick #29 citation expands to HIG-SEO-001–003',
 );
 
-const mapYaml = read('rules/quick-rule-map.yaml');
+const mapYaml = read('rules/quick-rule-map.yaml').replace(/\r\n/g, '\n');
 const { entries } = parseQuickRuleMapYaml(mapYaml);
 const byNumber = new Map(entries.map((entry) => [entry.number, entry]));
 

@@ -12,10 +12,10 @@ This is an implementation plan and evidence ledger, not a readiness score or del
 - `doctor`: diagnose configuration, pin disagreements, basic manifest structure, stale agent pin references, broken managed blocks, skill frontmatter, and missing referenced files. Full manifest JSON Schema validation remains in the repository validation suite.
 - `check --strict`: require configuration, matching contract versions, and at least one scoped source file. All configured severity gates are honored. Strict mode does not establish full conformance.
 - `coverage --format json`: list all rules applicable to the selected profile/archetype, their declared modes, and implemented detector coverage. All loaded registry entries must declare valid verification modes.
-- Shared, versioned [evidence schema](./packages/core/lib/verification-report.schema.json) for CLI and independent integrations. Retain the existing JSON fields while adding explicit assessments. No silent pass for an unimplemented or partial detector.
+- Shared, versioned [evidence schema](../../packages/core/lib/verification-report.schema.json) for CLI and independent integrations. Retain the existing JSON fields while adding explicit assessments. No silent pass for an unimplemented or partial detector.
 - `upgrade --dry-run`: compare available old/new registry metadata and disclose added, removed, and changed rules without writing. Missing prior metadata means unknown impact; prose changes require release-note review.
 - Clean-project installer smoke tests for React/TypeScript, Vue, Next.js, Laravel/Livewire source layouts and plain HTML. These do not install/build those frameworks or verify runtime interactions.
-- A [compatibility workflow](./.github/workflows/tooling.yml) runs tooling tests on Windows, Linux and macOS with Node 20 and 22. Adding the workflow does not establish that remote runs have passed.
+- A [compatibility workflow](../../.github/workflows/tooling.yml) runs tooling tests on Windows, Linux and macOS with Node 20 and 22. Adding the workflow does not establish that remote runs have passed.
 
 ## Evidence semantics
 
@@ -41,7 +41,7 @@ The sequence below follows the proposed twelve-week outline. Weeks group depende
 | Weeks 4–6: browser behavior | P0 | Reusable Playwright helpers using application-supplied selectors and controlled states | Submission/validation, loading/error/empty, dialog focus, keyboard navigation, failed/repeated mutation fixtures |
 | Weeks 4–6: agents | P0 | Controlled generation and review scenarios with compact progressive loading | Archetype selection, relevant rule loading, implemented states, verification disclosure, context/token cost; reproducible runs for supported agents |
 | Weeks 4–6: shared evidence | P1 | HIG Audit adapter and round-trip schema fixtures | Same rule/version/result/evidence meaning across independent tools; unknown evidence never becomes passed |
-| Weeks 7–9: CI | P1 | Versioned baseline, GitHub annotations and optional SARIF | Only new configured blocking violations fail; existing debt remains visible; stale baselines and scope/version differences are rejected |
+| Weeks 7–9: CI | P1 | Versioned baseline and PR reporting with the existing SARIF export | Only new configured blocking violations fail; existing debt remains visible; stale baselines and scope/version differences are rejected |
 | Weeks 7–9: examples | P1 | At least three complete reference apps, expanding to five stacks | Deliberately broken and corrected variants, behavior tests, exact rule references, commands to reproduce |
 | Weeks 7–9: onboarding | P1 | Editor detection, profile recommendations, validated skill activation, richer migration impact | New-user timed installation sessions without manual troubleshooting; user choices preserved |
 | Weeks 10–12: validation | P1 | Five independent pilots and reproducible case studies | Completed adoption, disclosed failures and limitations; results independently rerunnable |
@@ -50,6 +50,12 @@ The sequence below follows the proposed twelve-week outline. Weeks group depende
 For behavioral helpers, Web HIG defines expected outcomes while applications supply routes, selectors, fixtures and failure injection. Reuse Playwright rather than introducing a custom browser engine. Do not infer dialog or mutation correctness from static HTML.
 
 For reference apps, prioritize React dashboards, Vue administration, Next.js commerce, Laravel/Livewire CRUD, and plain HTML content. Each needs before/after behavior and tests; source-layout smoke fixtures do not count as reference applications.
+
+## Manual assistive-technology release gate
+
+Run the [Content/Marketing review](../../examples/audit-fixtures/content-marketing/README.md) and the [Safari 27.3 VoiceOver](../../examples/audit-fixtures/safari-27-3-voiceover.md) and [Adaptive Dark Mode](../../examples/audit-fixtures/safari-27-3-adaptive-dark-mode.md) matrices on the relevant native browser and OS. Record outcomes, tested builds, and evidence in the fixture execution records. Playwright Chromium and WebKit runs provide separate evidence.
+
+Before tagging, a maintainer records the reviewed results in [at-signoff.json](./at-signoff.json), keyed by the exact value in VERSION. Each version needs passing entries for content-marketing and safari-27-3. For each suite provide result set to "passed", a date in YYYY-MM-DD, and reviewer, browser, assistiveTechnology, and evidence fields. Leave pending or failed suites unsigned. Run node scripts/check-at-signoff.mjs before creating the tag.
 
 ## Readiness gates
 

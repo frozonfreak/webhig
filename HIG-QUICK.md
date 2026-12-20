@@ -1,6 +1,6 @@
 # The Web HIG — Quick Reference
 
-**Layer 1** · ~5 minutes · **Version:** v1.28.0
+**Layer 1** · ~5 minutes · **Version:** v1.29.0
 
 **Pin this file — that is the whole onboarding path.** You do not need the rest of the repository to start.
 
@@ -8,7 +8,7 @@
 - **Prompt:** *"Follow The Web HIG Quick Reference."*
 - **Escalate only if needed:** [HIG-LITE.md](./HIG-LITE.md) for rule IDs · [HIG.md](./HIG.md) for edge cases.
 
-Agent templates: [examples/agent-rules/](./examples/agent-rules/). Full walkthrough: [INTEGRATION.md](./INTEGRATION.md).
+Agent templates: [examples/agent-rules/](./examples/agent-rules/). Full walkthrough: [INTEGRATION.md](./docs/governance/INTEGRATION.md).
 
 Ninety-eight imperative rules. For practical detail, open [HIG-LITE.md](./HIG-LITE.md) (Layer 2). For edge cases and normative depth, open [HIG.md](./HIG.md) (Layer 3).
 
@@ -196,6 +196,6 @@ If an exact requirement is unclear, consult the applicable topic guidance at the
 | Topic deep-dives (forms, a11y, SSR, security…) | [rules/INDEX.md](./rules/INDEX.md) |
 | Archetype-specific module sets | [rules/archetypes/](./rules/archetypes/) |
 | Edge cases, normative detail, CI gates | [HIG.md](./HIG.md) — **Layer 3** |
-| Agent integration | [INTEGRATION.md](./INTEGRATION.md) |
+| Agent integration | [INTEGRATION.md](./docs/governance/INTEGRATION.md) |
 
 **Agent one-liner:** *Follow [The Web HIG Quick Reference](HIG-QUICK.md). Escalate to HIG-LITE for practical detail and HIG.md only for edge cases.*

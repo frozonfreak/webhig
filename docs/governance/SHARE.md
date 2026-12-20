@@ -2,9 +2,9 @@
 
 Copy a badge into your README, blog, or docs. Every link points at [the GitHub repo](https://github.com/frozonfreak/webhig) with **UTM parameters** so inbound clicks can be attributed by source.
 
-**Badge image:** [docs/badge.svg](./docs/badge.svg) · served at `https://frozonfreak.github.io/webhig/badge.svg`
+**Badge image:** [docs/badge.svg](../badge.svg) · served at `https://frozonfreak.github.io/webhig/badge.svg`
 
-This is a **share** badge (spread the standard). For a **conformance** claim after you pin a semver, see [PROFILES.md](./PROFILES.md). To adopt the contract in a product repo, use the **Pin me** badge on [README.md](./README.md) and start with [HIG-QUICK.md](./HIG-QUICK.md).
+This is a **share** badge (spread the standard). For a **conformance** claim after you pin a semver, see [PROFILES.md](./PROFILES.md). To adopt the contract in a product repo, use the **Pin me** badge on [README.md](../../README.md) and start with [HIG-QUICK.md](../../HIG-QUICK.md).
 
 ---
 

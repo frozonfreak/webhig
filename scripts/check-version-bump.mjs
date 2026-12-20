@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * The Web HIG — version bump rules (see VERSIONING.md)
+ * The Web HIG — version bump rules (see docs/governance/VERSIONING.md)
  * Run: node scripts/check-version-bump.mjs
  */
 import { execSync } from 'node:child_process';
@@ -21,7 +21,12 @@ function parseSemver(value) {
     .replace(/^v/, '')
     .match(/^(\d+)\.(\d+)\.(\d+)$/);
   if (!match) return null;
-  return { major: Number(match[1]), minor: Number(match[2]), patch: Number(match[3]), raw: `${match[1]}.${match[2]}.${match[3]}` };
+  return {
+    major: Number(match[1]),
+    minor: Number(match[2]),
+    patch: Number(match[3]),
+    raw: `${match[1]}.${match[2]}.${match[3]}`,
+  };
 }
 
 function compare(a, b) {
@@ -48,7 +53,7 @@ function isAlwaysContract(file) {
     rel === 'HIG.md' ||
     rel === 'HIG-CORE.md' ||
     rel === 'HIG-LITE.md' ||
-    rel === 'EVALUATOR.md' ||
+    ['EVALUATOR.md', 'docs/governance/EVALUATOR.md'].includes(rel) ||
     rel.startsWith('rules/') ||
     rel.startsWith('framework/') ||
     rel.startsWith('schema/')
@@ -100,10 +105,7 @@ if (headSha === baseSha) {
   process.exit(0);
 }
 
-const changed = git(`diff --name-only ${baseSha}`)
-  .split(/\r?\n/)
-  .map(posix)
-  .filter(Boolean);
+const changed = git(`diff --name-only ${baseSha}`).split(/\r?\n/).map(posix).filter(Boolean);
 
 const contractChanged = changed.filter((file) => {
   if (isAlwaysContract(file)) return true;
@@ -131,7 +133,7 @@ if (headVersion && baseVersion) {
   if (contractChanged.length && delta === 0) {
     errors.push(
       [
-        `Contract files changed without a VERSION bump (${headVersion.raw}). See VERSIONING.md.`,
+        `Contract files changed without a VERSION bump (${headVersion.raw}). See docs/governance/VERSIONING.md.`,
         ...contractChanged.map((file) => `  - ${file}`),
       ].join('\n'),
     );
@@ -148,9 +150,11 @@ if (headVersion && baseVersion) {
     }
     const kind = bumpKind(baseVersion, headVersion);
     if (kind === 'minor' || kind === 'major') {
-      const notes = fs.readFileSync(path.join(root, 'RELEASE_NOTES.md'), 'utf8');
+      const notes = fs.readFileSync(path.join(root, 'docs/governance/RELEASE_NOTES.md'), 'utf8');
       if (!notes.includes(`v${headVersion.raw}`)) {
-        errors.push(`${kind} bump to ${headVersion.raw} requires a RELEASE_NOTES.md entry`);
+        errors.push(
+          `${kind} bump to ${headVersion.raw} requires a docs/governance/RELEASE_NOTES.md entry`,
+        );
       }
     }
   }

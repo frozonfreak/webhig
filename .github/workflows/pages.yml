@@ -3,6 +3,7 @@ name: Deploy GitHub Pages
 on:
   push:
     branches: [main]
+    tags: ['v*.*.*']
   workflow_dispatch:
 
 permissions:
@@ -26,10 +27,10 @@ jobs:
         with:
           node-version: '20'
       - name: Generate documentation site
-        run: node scripts/build-docs.mjs
+        run: node scripts/build-docs.mjs --publish
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: dist/pages
       - id: deployment
         uses: actions/deploy-pages@v4

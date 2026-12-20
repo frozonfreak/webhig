@@ -1,8 +1,8 @@
 # Rationale — The Web HIG
 
-**Status:** Informative (non-normative) · **Spec version:** see [VERSION](./VERSION)
+**Status:** Informative (non-normative) · **Spec version:** see [VERSION](../../VERSION)
 
-This document explains *why* The Web HIG exists, what problems it optimizes for, and what it deliberately is not. Normative requirements live in [HIG.md](./HIG.md).
+This document explains *why* The Web HIG exists, what problems it optimizes for, and what it deliberately is not. Normative requirements live in [HIG.md](../../HIG.md).
 
 ---
 
@@ -27,10 +27,10 @@ Checklists and blog posts fill the gap informally. They do not pin semver, do no
 | Goal | How the standard addresses it |
 | --- | --- |
 | **Testable behavior** | RFC 2119 vocabulary, stable rule IDs (`HIG-*`), Layer 8 CI gate classes |
-| **Progressive disclosure** | Three consumption layers — [HIG-QUICK.md](./HIG-QUICK.md), [HIG-LITE.md](./HIG-LITE.md) + [rules/](./rules/), [HIG.md](./HIG.md) |
+| **Progressive disclosure** | Three consumption layers — [HIG-QUICK.md](../../HIG-QUICK.md), [HIG-LITE.md](../../HIG-LITE.md) + [rules/](../../rules), [HIG.md](../../HIG.md) |
 | **Scope before rules** | Layer 0 page archetypes (content, commerce, application, auth) reduce over-application |
-| **Stack neutrality** | Framework adapters under [framework/](./framework/); Layer 4 reference architecture is not vendor-locked |
-| **Human + machine** | [rules/manifest.yaml](./rules/manifest.yaml) for topic loading; Layer 7 guardrails; path to full rule registry ([MACHINE_READABLE.md](./MACHINE_READABLE.md)) |
+| **Stack neutrality** | Framework adapters under [framework/](../../framework); Layer 4 reference architecture is not vendor-locked |
+| **Human + machine** | [rules/manifest.yaml](../../rules/manifest.yaml) for topic loading; Layer 7 guardrails; path to full rule registry ([MACHINE_READABLE.md](./MACHINE_READABLE.md)) |
 | **Adopt without rewrite** | Pin the contract in `docs/hig/`; keep your components and design tokens |
 
 ---
@@ -86,7 +86,7 @@ The Web HIG sits **between** design system and application code — same role as
 └─────────────────────────────────────────────────────────┘
 ```
 
-Where WCAG and HIG overlap (e.g. focus visibility), HIG rule IDs point to the same bar — WCAG 2.2 Level AA is the accessibility target ([HIG-A11Y-002](./rules/accessibility.md)).
+Where WCAG and HIG overlap (e.g. focus visibility), HIG rule IDs point to the same bar — WCAG 2.2 Level AA is the accessibility target ([HIG-A11Y-002](../../rules/accessibility.md)).
 
 ---
 
@@ -96,7 +96,7 @@ There is no single direct competitor. The Web HIG sits in the **gap** between ac
 
 | System | Main responsibility | Where HIG differs |
 | --- | --- | --- |
-| **W3C / WCAG** | Accessibility conformance | HIG covers whole-product behaviour; WCAG remains the a11y target ([HIG-A11Y-002](./rules/accessibility.md)). HIG is not a WCAG wrapper ([Non-goals](#non-goals)). |
+| **W3C / WCAG** | Accessibility conformance | HIG covers whole-product behaviour; WCAG remains the a11y target ([HIG-A11Y-002](../../rules/accessibility.md)). HIG is not a WCAG wrapper ([Non-goals](#non-goals)). |
 | **WAI-ARIA APG** | Accessible widget interaction | Closest *philosophical* relative: it turns specs into practical patterns. Scope is accessibility and interaction semantics, not complete product behaviour (mutations, loading taxonomies, SSR defaults, CI severity). |
 | **Open UI** | Standardizing browser UI primitives | HIG governs application behaviour *above* the browser. Open UI proposes work to standards bodies rather than defining the final platform standards itself. |
 | **Material Design** | Google’s design system | Visual/component system, not a vendor-neutral behavioral contract. Switching from MUI to Tailwind/shadcn changes that layer; HIG rules still apply. |
@@ -118,8 +118,8 @@ HIG does not need to replace either one. Explicit non-goals include replacing WC
 Three things are rarely one normative, versioned contract elsewhere:
 
 1. **Behaviour rather than appearance.** Design systems define *what* UI looks like. A rule such as **HIG-MUT-001** (destructive mutations MUST NOT use conventional optimistic confirmation) does not care whether the control came from MUI, Radix, Bootstrap, or hand-written HTML.
-2. **Application state as UX.** Loading, error, empty, stale, offline, destructive mutation, and recovery are first-class ([rules/states.md](./rules/states.md), [rules/mutations.md](./rules/mutations.md)) — not optional polish bolted onto a component kit.
-3. **AI coding-agent consumption.** Stable rule IDs, Quick/Practical/Full profiles ([PROFILES.md](./PROFILES.md)), machine-readable [rules/manifest.yaml](./rules/manifest.yaml) with topic triggers, explicit severity, exception mechanics, and agent templates. **Policy-as-code** for agents is planned ([ROADMAP.md](./ROADMAP.md)), not yet shipped.
+2. **Application state as UX.** Loading, error, empty, stale, offline, destructive mutation, and recovery are first-class ([rules/states.md](../../rules/states.md), [rules/mutations.md](../../rules/mutations.md)) — not optional polish bolted onto a component kit.
+3. **AI coding-agent consumption.** Stable rule IDs, Quick/Practical/Full profiles ([PROFILES.md](./PROFILES.md)), machine-readable [rules/manifest.yaml](../../rules/manifest.yaml) with topic triggers, explicit severity, exception mechanics, and agent templates. **Policy-as-code** for agents is planned ([ROADMAP.md](./ROADMAP.md)), not yet shipped.
 
 ---
 
@@ -135,6 +135,6 @@ Not every product needs the full specification in daily work. See [PROFILES.md](
 
 ## Evolution
 
-Changes are governed by [Semantic Versioning](./VERSIONING.md) and [CONTRIBUTING.md](./CONTRIBUTING.md). User-facing narrative per release: [RELEASE_NOTES.md](./RELEASE_NOTES.md). Machine-oriented history: [CHANGELOG.md](./CHANGELOG.md) and [HIG.md §8.1](./HIG.md#81-version-history).
+Changes are governed by [Semantic Versioning](./VERSIONING.md) and [CONTRIBUTING.md](../../CONTRIBUTING.md). User-facing narrative per release: [RELEASE_NOTES.md](./RELEASE_NOTES.md). Machine-oriented history: [CHANGELOG.md](../../CHANGELOG.md) and [HIG.md §8.1](../../HIG.md#81-version-history).
 
 Planned work: [ROADMAP.md](./ROADMAP.md).

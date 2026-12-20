@@ -29,7 +29,7 @@ jobs:
         id: version
         shell: bash
         run: |
-          TAG="${{ github.event.release.tag_name }}"
+          TAG="$GITHUB_REF_NAME"
           VERSION="${TAG#v}"
 
           if ! echo "$VERSION" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
@@ -91,6 +91,8 @@ jobs:
       - name: Validate repository
         run: npm run validate
 
+      - name: Require manual assistive-technology sign-off
+        run: node scripts/check-at-signoff.mjs
       - name: Pre-publish checklist (dry-run)
         run: |
           echo "Publish order: @web-hig/core → @web-hig/install → @web-hig/cli (dependencies rewritten)"
@@ -122,3 +124,21 @@ jobs:
             "dependencies[@web-hig/install]=${{ steps.version.outputs.version }}"
           npm install --omit=dev
           npm publish --access public
+
+      - name: Publish @web-hig/eslint-plugin
+        working-directory: packages/eslint-plugin
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+      - name: Publish @web-hig/stylelint-plugin
+        working-directory: packages/stylelint-plugin
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public
+
+      - name: Publish @web-hig/mcp
+        working-directory: packages/mcp
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: npm publish --access public

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Build a changelog summary + release notes draft from CHANGELOG.md and RELEASE_NOTES.md.
+ * Build a changelog summary + release notes draft from CHANGELOG.md and docs/governance/RELEASE_NOTES.md.
  * Usage:
  *   node scripts/release-notes.mjs
  *   node scripts/release-notes.mjs --write release-body.md
@@ -52,21 +52,34 @@ if (!/^\d+\.\d+\.\d+$/.test(requested)) {
 }
 
 const changelog = extractSection(read('CHANGELOG.md'), new RegExp(`^## \\[${requested}\\]`));
-const releaseNotes = extractSection(read('RELEASE_NOTES.md'), new RegExp(`^## \\[v?${requested}\\]`));
+const releaseNotes = extractSection(
+  read('docs/governance/RELEASE_NOTES.md'),
+  new RegExp(`^## \\[v?${requested}\\]`),
+);
 
 if (!changelog) {
   console.error(`CHANGELOG.md has no ## [${requested}] section`);
   process.exit(1);
 }
 
+const taggedBase = 'https://github.com/frozonfreak/webhig/blob/v' + requested + '/';
+function tagRelativeLinks(markdown, directory) {
+  return markdown.replace(
+    /\]\(((?:\.\/|\.\.\/)[^)\s]+)\)/g,
+    (_, target) =>
+      '](' + taggedBase + path.posix.normalize(path.posix.join(directory, target)) + ')',
+  );
+}
+
 const body = [
   `## Changelog summary`,
   '',
-  changelog,
+  tagRelativeLinks(changelog, '.'),
   '',
   `## Release notes`,
   '',
-  releaseNotes || `_No adoption notes in RELEASE_NOTES.md for v${requested}. Use the changelog summary above._`,
+  tagRelativeLinks(releaseNotes, 'docs/governance') ||
+    `_No adoption notes in docs/governance/RELEASE_NOTES.md for v${requested}. Use the changelog summary above._`,
   '',
   '---',
   '',

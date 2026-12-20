@@ -20,6 +20,10 @@ export default [
     },
   },
   {
+    files: ['examples/audit-fixtures/browser/*.mjs'],
+    languageOptions: { globals: { ...globals.browser } },
+  },
+  {
     files: ['examples/audit-fixtures/**/*.js'],
     languageOptions: {
       ecmaVersion: 2024,
@@ -33,6 +37,7 @@ export default [
     ignores: [
       '**/node_modules/**',
       'docs/**',
+      'dist/**',
       'packages/install/vendor/**',
       'packages/cli/package-lock.json',
     ],

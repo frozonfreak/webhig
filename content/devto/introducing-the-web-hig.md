@@ -25,7 +25,7 @@ You keep MUI, shadcn, Tailwind, or a home-grown token file. You keep React, Vue,
 
 > **Design systems define *what* it looks like.** **The Web HIG defines *how* it behaves.**
 
-Current release: **v1.28.0**. [Quick Reference](https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md) · [Live demo](https://webhigaudit.sastha.dev/) · [Documentation site](https://frozonfreak.github.io/webhig/)
+Current release: **v1.29.0**. [Quick Reference](https://github.com/frozonfreak/webhig/blob/main/HIG-QUICK.md) · [Live demo](https://webhigaudit.sastha.dev/) · [Documentation site](https://frozonfreak.github.io/webhig/)
 
 ## Why “just use a checklist” fails at scale
 
@@ -106,7 +106,7 @@ When you push back on a shortcut, citing `HIG-MUT-001` or `HIG-A11Y-003` is clea
 └──────────────────────────────────────┘
 ```
 
-More background: [RATIONALE.md](https://github.com/frozonfreak/webhig/blob/main/RATIONALE.md).
+More background: [RATIONALE.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/RATIONALE.md).
 
 ## Built for the AI-assisted workflow
 
@@ -135,36 +135,36 @@ You should see citations like `HIG-MUT-001`, `HIG-A11Y-008`, and `HIG-A11Y-004` 
 
 ## Try it in one afternoon
 
-1. **Pin** — copy `VERSION`, `HIG-QUICK.md`, and optional `HIG-CORE.md` to `docs/hig/` ([profiles guide](https://github.com/frozonfreak/webhig/blob/main/PROFILES.md)).
+1. **Pin** — copy `VERSION`, `HIG-QUICK.md`, and optional `HIG-CORE.md` to `docs/hig/` ([profiles guide](https://github.com/frozonfreak/webhig/blob/main/docs/governance/PROFILES.md)).
 2. **Scope** — adapt [`examples/hig-scope.example.md`](https://github.com/frozonfreak/webhig/blob/main/examples/hig-scope.example.md) to `docs/hig-scope.md`.
 3. **Agents** — one file from [`examples/agent-rules/`](https://github.com/frozonfreak/webhig/tree/main/examples/agent-rules).
 4. **Upgrade safely** — vendor the repo and run `npm run validate` when you bump the pinned version.
 
-Walkthrough: [quick-profile walkthrough](https://github.com/frozonfreak/webhig/blob/main/examples/adoption/quick-profile-walkthrough.md).  
-Team adoption: [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/INTEGRATION.md).
+Walkthrough: [quick-profile walkthrough](https://github.com/frozonfreak/webhig/blob/main/examples/adoption/quick-profile-walkthrough.md).
+Team adoption: [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/INTEGRATION.md).
 
 Minimal PR checklist once the HIG is pinned:
 
-- [ ] Archetype noted in the PR description  
-- [ ] No raw hex in component CSS  
-- [ ] Destructive actions use proportional confirmation, not optimistic delete  
-- [ ] Visible focus on interactive controls  
+- [ ] Archetype noted in the PR description
+- [ ] No raw hex in component CSS
+- [ ] Destructive actions use proportional confirmation, not optimistic delete
+- [ ] Visible focus on interactive controls
 
 ## What’s inside (v1.28.0)
 
-- **98** quick rules  
-- **17** topic modules (forms, mutations, performance, security UX, …)  
-- **4** page archetypes  
-- Layers covering applicability, UX, IA, tokens, server-driven UI, a11y, perf, CI gates, and security UX  
+- **98** quick rules
+- **17** topic modules (forms, mutations, performance, security UX, …)
+- **4** page archetypes
+- Layers covering applicability, UX, IA, tokens, server-driven UI, a11y, perf, CI gates, and security UX
 
-Index: [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/SPECIFICATION.md).  
-Roadmap for machine-readable registries and linters: [MACHINE_READABLE.md](https://github.com/frozonfreak/webhig/blob/main/MACHINE_READABLE.md).
+Index: [SPECIFICATION.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/SPECIFICATION.md).
+Roadmap for machine-readable registries and linters: [MACHINE_READABLE.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/MACHINE_READABLE.md).
 
 ## Open standard, your stack
 
 The Web HIG is deliberately **adopt, don’t rewrite**: pin the contract, wire your agents, optionally gate CI later. Framework notes live under [`framework/`](https://github.com/frozonfreak/webhig/tree/main/framework) (React, Next, Vue, Nuxt, Astro) without mandating any of them.
 
-If you are standardizing how your team — and your coding agents — handle loading states, destructive flows, and token discipline, **[star or pin the repo](https://github.com/frozonfreak/webhig)** and tell us what you are building in [ADOPTERS.md](https://github.com/frozonfreak/webhig/blob/main/ADOPTERS.md) or a GitHub issue.
+If you are standardizing how your team — and your coding agents — handle loading states, destructive flows, and token discipline, **[star or pin the repo](https://github.com/frozonfreak/webhig)** and tell us what you are building in [ADOPTERS.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/ADOPTERS.md) or a GitHub issue.
 
 Contributions welcome: [CONTRIBUTING.md](https://github.com/frozonfreak/webhig/blob/main/CONTRIBUTING.md).
 

@@ -1,6 +1,6 @@
 # Manual content-route review worksheet
 
-**Informative evidence template.** Copy and edit for a product route. This is a selected review, not a full HIG evaluator report or comprehensive WCAG audit. See the [guide](./README.md) for scope and [EVALUATOR.md](../../EVALUATOR.md) for reporting requirements.
+**Informative evidence template.** Copy and edit for a product route. This is a selected review, not a full HIG evaluator report or comprehensive WCAG audit. See the [guide](./README.md) for scope and [EVALUATOR.md](../../docs/governance/EVALUATOR.md) for reporting requirements.
 
 ## Route and execution record
 
@@ -54,7 +54,7 @@ Record the user’s task, starting state, decision-critical information and rele
 
 For commerce, select a variant, find the material term and continue with the purchase controls and notices present. For an application, resume an edit after a panel or alert opens and check that input and focus survive as applicable. For authentication, retry after an error while a security notice is visible and check accessible recovery and required next steps. For an AI workspace, edit a draft while a suggestion arrives and verify that the interface identifies the actual saved or executed outcome where relevant. Resolve the existing archetype and surface permissions for each route.
 
-A geometry or DOM check can help locate a problem. For audit tooling, useful evidence includes scripted keyboard navigation, overlap inspection, responsive and reduced-motion comparisons, media failure simulation and journey traces. Review clarity and simulation status against the actual effect. Use keyboard and assistive-technology evidence where the outcome depends on them. A full evaluator report follows [EVALUATOR.md](../../EVALUATOR.md).
+A geometry or DOM check can help locate a problem. For audit tooling, useful evidence includes scripted keyboard navigation, overlap inspection, responsive and reduced-motion comparisons, media failure simulation and journey traces. Review clarity and simulation status against the actual effect. Use keyboard and assistive-technology evidence where the outcome depends on them. A full evaluator report follows [EVALUATOR.md](../../docs/governance/EVALUATOR.md).
 
 ## Findings (repeat as needed)
 

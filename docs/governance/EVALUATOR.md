@@ -1,7 +1,7 @@
 # HIG Evaluator Report Contract
 
-**Status:** Informative (tooling contract) · **Spec version:** see [VERSION](./VERSION)  
-**Layer 8 basis:** [HIG.md §8](./HIG.md#layer-8-quality-assurance--cicd-gates) · **Machine-readable:** [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json)
+**Status:** Informative (tooling contract) · **Spec version:** see [VERSION](../../VERSION)  
+**Layer 8 basis:** [HIG.md §8](../../HIG.md#layer-8-quality-assurance--cicd-gates) · **Machine-readable:** [schema/evaluator-report.schema.json](../../schema/evaluator-report.schema.json)
 
 The Web HIG is **multidimensional**. Evaluators (CI, PR bots, local CLI, agent audits) MUST NOT reduce conformance to a single headline number such as `HIG Score: 83/100` without the full report structure below.
 
@@ -31,13 +31,13 @@ OBSERVATIONS  19
 
 ### 2. Dimension block (required)
 
-Fixed dimensions (bucket rule IDs via [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml)):
+Fixed dimensions (bucket rule IDs via [rules/evaluator-dimensions.yaml](../../rules/evaluator-dimensions.yaml)):
 
 | Key | Label | Typical rule prefixes / modules |
 | --- | --- | --- |
 | `accessibility` | Accessibility | `HIG-A11Y-*` |
 | `ux` | UX | `HIG-UX-*`, `HIG-SIM-*`, states, forms, notifications |
-| `performance` | Performance | Layer 6, [performance.md](./rules/performance.md) |
+| `performance` | Performance | Layer 6, [performance.md](../../rules/performance.md) |
 | `security` | Security | `HIG-SEC-*` |
 | `architecture` | Architecture | `HIG-SSR-*`, `HIG-MUT-*`, architecture module |
 | `responsive` | Responsive | `HIG-CQ-*`, `HIG-I18N-*` |
@@ -107,7 +107,7 @@ Scores are **secondary** to counts and rule IDs. Recommended default per dimensi
 
 where a check fails if it produced a finding in that dimension at blocking or warning severity (observations may optionally be excluded from the numerator).
 
-Tools MUST document any alternate weighting. See `scoring` in [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml).
+Tools MUST document any alternate weighting. See `scoring` in [rules/evaluator-dimensions.yaml](../../rules/evaluator-dimensions.yaml).
 
 ---
 
@@ -115,12 +115,12 @@ Tools MUST document any alternate weighting. See `scoring` in [rules/evaluator-d
 
 Reports MUST include:
 
-- `hig_version` — pinned contract ([VERSION](./VERSION))  
+- `hig_version` — pinned contract ([VERSION](../../VERSION))  
 - `scope.archetype` — Layer 0  
 - `scope.surface` — when `content` (`document` \| `hybrid` \| `experience`)  
 - `evaluator.name` / `evaluator.version` — which tool produced the report  
 
-Only rules **applicable** to that archetype/surface (see [applicability.md](./rules/applicability.md)) SHOULD count toward denominators.
+Only rules **applicable** to that archetype/surface (see [applicability.md](../../rules/applicability.md)) SHOULD count toward denominators.
 
 ---
 
@@ -128,16 +128,16 @@ Only rules **applicable** to that archetype/surface (see [applicability.md](./ru
 
 | Artifact | Purpose |
 | --- | --- |
-| [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json) | Validate machine output |
-| [examples/evaluator-report.example.json](./examples/evaluator-report.example.json) | Reference payload |
-| [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml) | Dimension ↔ rule prefix map |
+| [schema/evaluator-report.schema.json](../../schema/evaluator-report.schema.json) | Validate machine output |
+| [examples/evaluator-report.example.json](../../examples/evaluator-report.example.json) | Reference payload |
+| [rules/evaluator-dimensions.yaml](../../rules/evaluator-dimensions.yaml) | Dimension ↔ rule prefix map |
 
 ---
 
 ## Implementation status
 
 - **`web-hig check --json`** emits a **minimal** report (`hig_version`, `severity_counts`, `findings`) for static checks today — validate consumer pipelines against this subset first.
-- The **full** multidimensional shape in [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json) is the Layer 8 target (see [examples/evaluator-report.example.json](./examples/evaluator-report.example.json)). CI template: [examples/github/workflows/web-hig-check.yml](./examples/github/workflows/web-hig-check.yml).
+- The **full** multidimensional shape in [schema/evaluator-report.schema.json](../../schema/evaluator-report.schema.json) is the Layer 8 target (see [examples/evaluator-report.example.json](../../examples/evaluator-report.example.json)). CI template: [examples/github/workflows/web-hig-check.yml](../../examples/github/workflows/web-hig-check.yml).
 - **`eslint-plugin-hig`** is deferred ([MACHINE_READABLE.md](./MACHINE_READABLE.md)); runtime **`web-hig audit`** is experimental / not shipped.
 
 ---

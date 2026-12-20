@@ -87,14 +87,14 @@ npx @web-hig/install --dry-run
 1. **Customize scope** — Edit `docs/hig-scope.md` (archetypes per route/product area).
 2. **Tell agents** — e.g. *“Follow The Web HIG Quick Reference; pin is in docs/hig/.”*
 3. **Optional conformance CLI** — Install [`@web-hig/cli`](../cli/) and run `web-hig doctor`, `web-hig check --strict`, and `web-hig coverage --format json`. The default pin directory is discovered automatically.
-4. **Upgrade** — Preview the target installer with `--dry-run --force` after reviewing [RELEASE_NOTES.md](https://github.com/frozonfreak/webhig/blob/main/RELEASE_NOTES.md). An existing configuration or VERSION pin that differs from the payload stops installation before writes unless `--force` is explicit. Existing `web-hig.yaml` is preserved even with `--force`; update its version after reviewing changes.
+4. **Upgrade** — Preview the target installer with `--dry-run --force` after reviewing [RELEASE_NOTES.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/RELEASE_NOTES.md). An existing configuration or VERSION pin that differs from the payload stops installation before writes unless `--force` is explicit. Existing `web-hig.yaml` is preserved even with `--force`; update its version after reviewing changes.
 
 Repeated installation preserves user instructions outside the managed HIG block. Broken or duplicate merge markers stop the entire plan before writes. Dedicated files remain unchanged without `--force`. Review generated scope and archetype before enforcement; source-layout detection is not a framework build or behavior check. With `--docs-dir`, also set `WEB_HIG_ROOT` to that directory and review agent references, which use the default layout.
 
 Example agent contract line:
 
 ```text
-Pinned contract: The Web HIG v1.28.0 · Practical profile · Application archetype
+Pinned contract: The Web HIG v1.29.0 · Practical profile · Application archetype
 ```
 
 ---
@@ -106,7 +106,7 @@ Pinned contract: The Web HIG v1.28.0 · Practical profile · Application archety
 | **Install profile** (`quick` / `practical` / `full`) | How much documentation is **copied** into `docs/hig/` |
 | **CLI profile** (in `web-hig.yaml`) | How much of the contract **`web-hig check`** evaluates |
 
-See [PROFILES.md](https://github.com/frozonfreak/webhig/blob/main/PROFILES.md).
+See [PROFILES.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/PROFILES.md).
 
 ---
 
@@ -123,7 +123,7 @@ The installer keeps pins aligned with the published npm version’s bundled payl
 
 ## Integration guide
 
-Full adoption path: [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/INTEGRATION.md)
+Full adoption path: [INTEGRATION.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/INTEGRATION.md)
 
 ---
 

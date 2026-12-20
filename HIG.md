@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.28.0
+# The Web HIG & Product Engine Contract - v1.29.0
 
 ## Executive Summary
 
@@ -1177,7 +1177,7 @@ Exercise each resource-adaptation feature that the application implements, inclu
 
 Deterministic, machine-readable rules for system prompts, AI coding workflows (Cursor, Claude Code, GitHub Copilot), and automated analysis.
 
-**Product-repo adoption:** see [INTEGRATION.md](./INTEGRATION.md) for an efficient workflow (pin the contract → archetype map → **HIG-QUICK default context** → **HIG-LITE + rules/*.md on feature work** → thin agent rules → PR checklist → CI). Copy-paste templates live in [examples/agent-rules/](./examples/agent-rules/). Agents should load [HIG-QUICK.md](./HIG-QUICK.md) by default, then [HIG-LITE.md](./HIG-LITE.md) and [rules/manifest.yaml](./rules/manifest.yaml) modules — not the full HIG on every task.
+**Product-repo adoption:** see [INTEGRATION.md](./docs/governance/INTEGRATION.md) for an efficient workflow (pin the contract → archetype map → **HIG-QUICK default context** → **HIG-LITE + rules/*.md on feature work** → thin agent rules → PR checklist → CI). Copy-paste templates live in [examples/agent-rules/](./examples/agent-rules/). Agents should load [HIG-QUICK.md](./HIG-QUICK.md) by default, then [HIG-LITE.md](./HIG-LITE.md) and [rules/manifest.yaml](./rules/manifest.yaml) modules — not the full HIG on every task.
 
 ### 7.1 Rule Schema
 
@@ -1626,7 +1626,7 @@ Required output (human or JSON):
 3. **Findings** — rule ID, dimension, severity bucket, message, location.  
 4. **Overall score** — optional; MUST NOT be the only published metric. Build pass/fail MUST follow BLOCKING policy, not overall score.
 
-Machine-readable contract: [EVALUATOR.md](./EVALUATOR.md) · [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json) · [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml).
+Machine-readable contract: [EVALUATOR.md](./docs/governance/EVALUATOR.md) · [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json) · [rules/evaluator-dimensions.yaml](./rules/evaluator-dimensions.yaml).
 
 **Supported browser policy:** Projects MUST define a supported browser matrix. At minimum, test representative viewports: mobile, tablet, desktop, wide desktop. Do not use viewport breakpoints as the primary adaptation mechanism for multi-context reusable components — use container queries when **HIG-CQ-002** applies (§3.2).
 
@@ -1733,8 +1733,9 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 ### 8.1 Version History
 
-**Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./VERSIONING.md) (semver policy).
+**Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./docs/governance/RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./docs/governance/VERSIONING.md) (semver policy).
 
+* **v1.29.0:** Adds informative AI product, tall-script, and offline recovery guidance plus SvelteKit and server-rendered HTML adapters. Ships starter lint plugins, CLI SARIF, and pinned MCP lookups.
 * **v1.28.0 (2026-12-18):** Updates informative guidance for native dialog dismissal, hint popovers, and decorative corner shapes. Adds Safari accessibility regression coverage.
 * **v1.27.0 (2026-12-11):** Adds informative trusted confirmation guidance for consequential agent actions and clarifies cross-document View Transitions as a progressive enhancement.
 * **v1.26.1 (2026-12-08):** Surfaces the compositional integrity review across documentation and agent profiles and adds a combined-content browser regression.
@@ -1760,11 +1761,11 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 * **v1.12.3 (2026-09-20):** Patch release. Detailed npm package READMEs for `@web-hig/core`, `@web-hig/cli`, and `@web-hig/install`. No normative rule IDs added, removed, or retightened.
 * **v1.12.2 (2026-09-20):** Patch release. Documented npm **`EOTP`** failures in CI and required **Automation / granular bypass** tokens for `NPM_TOKEN`. No normative rule IDs added, removed, or retightened.
 * **v1.12.1 (2026-09-20):** Patch release. npm publish documentation ([packages/PUBLISHING.md](./packages/PUBLISHING.md)), CI preflight for `@web-hig` scope, CLI test `pretest`, and current-release version validation. No normative rule IDs added, removed, or retightened.
-* **v1.12.0 (2026-09-20):** Tooling release. Added machine-readable [rules/registry.yaml](./rules/registry.yaml), initial [@web-hig/core](./packages/core/) and [@web-hig/cli](./packages/cli/) (`web-hig check`, `explain`, `init`), [NPM-TOOLING.md](./NPM-TOOLING.md), and npm publish on GitHub Release. No normative rule IDs added, removed, or retightened.
+* **v1.12.0 (2026-09-20):** Tooling release. Added machine-readable [rules/registry.yaml](./rules/registry.yaml), initial [@web-hig/core](./packages/core/) and [@web-hig/cli](./packages/cli/) (`web-hig check`, `explain`, `init`), [NPM-TOOLING.md](./docs/governance/NPM-TOOLING.md), and npm publish on GitHub Release. No normative rule IDs added, removed, or retightened.
 * **v1.11.1 (2026-09-19):** Patch release. Repaired the `lychee.toml` link-check configuration (renamed `exclude_mail` to `include_mail`, integer `timeout` / `retry_wait_time`, enum `include_fragments`) so the Markdown link-check and offline validation workflows run again. No normative rule IDs added, removed, or retightened.
 * **v1.11.0 (2026-09-19):** Distribution and adoption release. Added the canonical [`skills/web-hig`](./skills/web-hig/SKILL.md) Agent Skill, Windsurf and Copilot path-scoped rule templates, and the `npx @web-hig/install` pinning installer. Added repository quality gates (Markdown link checks, version-bump rules, tag-driven release notes) and documentation-site share metadata. No normative rule IDs added, removed, or retightened.
 * **v1.10.1 (2026-09-15):** Patch release. Synchronized Level 2 module and framework adapter version headers; aligned manifest schema with `default_modules` / `conditional_modules`; added stable rule IDs for document fundamentals (**HIG-DOC-001**–**006**), SEO/share metadata (**HIG-SEO-001**–**003**), performance (**HIG-PERF-001**–**004**), search (**HIG-SRCH-001**–**006**), and data density (**HIG-DEN-001**–**008**); expanded validator coverage for version headers and local Markdown links.
-* **v1.10.0 (2026-09-12):** Expressive Surface Baseline (**HIG-EXP-001**–**014**, [motion-tiers.yaml](./rules/motion-tiers.yaml)); Layer 0 §0.3 surfaces; **HIG-CQ-001**/**002** container-query split; §5.4 target-size labeling; §8.2 [EVALUATOR.md](./EVALUATOR.md) multidimensional report contract.
+* **v1.10.0 (2026-09-12):** Expressive Surface Baseline (**HIG-EXP-001**–**014**, [motion-tiers.yaml](./rules/motion-tiers.yaml)); Layer 0 §0.3 surfaces; **HIG-CQ-001**/**002** container-query split; §5.4 target-size labeling; §8.2 [EVALUATOR.md](./docs/governance/EVALUATOR.md) multidimensional report contract.
 * **v1.9.0 (2026-09-09):** Progressive loading Phase 3. Added archetype rule packs (`rules/archetypes/`), `rules/applicability.md`, `VERSION` file, `scripts/validate-hig.mjs`, and GitHub Actions validation workflow. Agents preload archetype-specific module sets after resolving page type.
 * **v1.8.0 (2026-09-09):** Progressive loading Phase 2. Extracted 16 standalone Level 2 rule modules in `rules/` and 5 framework adapters in `framework/`. Updated manifest to point to module files. HIG.md remains the complete normative contract with module cross-links.
 * **v1.7.0 (2026-09-09):** Progressive loading architecture (Phase 1). Added HIG-CORE.md (Level 0), HIG-LITE.md (Level 1), rules/INDEX.md and rules/manifest.yaml (Level 2). HIG-LITE is a compressed summary with canonical rule ID cross-links — not a divergent standard. Updated INTEGRATION.md and agent templates to default to Level 1 context.

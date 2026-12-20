@@ -1,8 +1,8 @@
 # The Web HIG — Progressive loading manifest
-# Version: 1.28.0
+# Version: 1.29.0
 # Human-readable index: rules/INDEX.md
 
-version: "1.28.0"
+version: "1.29.0"
 
 registries:
   - rules/registry.yaml
@@ -34,6 +34,12 @@ preamble:
   load: session_start
 
 modules:
+  ai-product:
+    file: rules/ai-product.md
+    triggers: [ai assistant, streaming output, stop generation, provenance, agent confirmation]
+    rules: []
+    hig_sections: ["§7.5"]
+
   applicability:
     file: rules/applicability.md
     triggers:
@@ -534,3 +540,10 @@ framework_adapters:
   astro:
     file: framework/astro.md
     triggers: [astro, .astro, client:load, client:visible]
+
+  sveltekit:
+    file: framework/sveltekit.md
+    triggers: [svelte, sveltekit, .svelte]
+  server-html:
+    file: framework/server-html.md
+    triggers: [blade, livewire, htmx, rails, turbo]

@@ -11,16 +11,16 @@ Copy these into a **product** repository. They are not loaded when developing Th
 | **Golden path** (pin + skill + failing `web-hig check`) | [golden-path/](./golden-path/) |
 | Fastest agent + PR workflow | `npx @web-hig/install` then [adoption/quick-profile-walkthrough.md](./adoption/quick-profile-walkthrough.md) |
 | Route → archetype map | [hig-scope.example.md](./hig-scope.example.md) |
-| Full pin list + CI stages | [INTEGRATION.md](../INTEGRATION.md) |
-| Conformance levels | [PROFILES.md](../PROFILES.md) |
+| Full pin list + CI stages | [INTEGRATION.md](../docs/governance/INTEGRATION.md) |
+| Conformance levels | [PROFILES.md](../docs/governance/PROFILES.md) |
 | PR checklist (copy-paste) | [conformance-checklist.md](./conformance-checklist.md) |
 | AccName / AT audit fixtures | [audit-fixtures/](./audit-fixtures/) |
 | Motion transition regression | [audit-fixtures/motion-transition-regression/](./audit-fixtures/motion-transition-regression/) |
 | Content / Marketing examples and scoped review | [content-marketing/](./content-marketing/) |
 | Manual content-route worksheet | [content-marketing/review-worksheet.md](./content-marketing/review-worksheet.md) |
 | Document / hybrid content fixtures | [audit-fixtures/content-marketing/](./audit-fixtures/content-marketing/) |
-| Public listing | [ADOPTERS.md](../ADOPTERS.md) |
-| Share badge (UTM) | [SHARE.md](../SHARE.md) |
+| Public listing | [ADOPTERS.md](../docs/governance/ADOPTERS.md) |
+| Share badge (UTM) | [SHARE.md](../docs/governance/SHARE.md) |
 
 ---
 
@@ -59,4 +59,4 @@ Canonical skill (copy to each editor’s `skills/web-hig/` path): [../skills/web
 
 ## Reference implementations
 
-See [ADOPTERS.md](../ADOPTERS.md) for the live demo and documentation site using these patterns.
+See [ADOPTERS.md](../docs/governance/ADOPTERS.md) for the live demo and documentation site using these patterns.

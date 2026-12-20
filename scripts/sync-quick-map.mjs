@@ -158,7 +158,7 @@ function main() {
   const rel = path.relative(root, outPath);
   if (process.argv.includes('--check')) {
     const current = fs.existsSync(outPath) ? fs.readFileSync(outPath, 'utf8') : '';
-    if (current !== yaml) {
+    if (current.replace(/\r\n/g, '\n') !== yaml) {
       console.error(`${rel} is out of date; run npm run sync:quick-map`);
       process.exit(1);
     }

@@ -14,10 +14,11 @@ import {
 import path from 'node:path';
 import fs from 'node:fs';
 import { collectScopedFiles, runStaticChecks, STATIC_CHECKS } from '../static-checks.mjs';
+import { toSarif } from '../sarif.mjs';
 import { parseOptions } from '../options.mjs';
 
 function parseFlags(argv) {
-  return parseOptions(argv, ['--profile', '--config'], ['--json', '--strict']);
+  return parseOptions(argv, ['--profile', '--config'], ['--json', '--sarif', '--strict']);
 }
 
 export async function runCheck(argv) {
@@ -28,12 +29,14 @@ Options:
   --profile <quick|practical|full>   Override web-hig.yaml profile
   --config <path>                    Config file (default: web-hig.yaml)
   --json                             JSON evaluator output
+  --sarif                            SARIF 2.1.0 output for code scanning
   --strict                           Require a config, matching pin, and nonempty file scope
 `);
     return 0;
   }
 
   const flags = parseFlags(argv);
+  if (flags.json && flags.sarif) throw new Error('Choose --json or --sarif.');
   const cwd = process.cwd();
   const higRoot = resolveHigRoot(cwd);
   if (!higRoot) {
@@ -81,7 +84,9 @@ Options:
       dimension: dimensionForRule(f.rule_id),
       severity_bucket: severityBucketForRule(rule?.severity ?? 'error'),
       message: f.message,
-      location: f.location.replace(cwd.split(path.sep).join('/') + '/', ''),
+      location:
+        path.relative(cwd, f.location.replace(/:\d+$/, '')).split(path.sep).join('/') +
+        (f.location.match(/:\d+$/)?.[0] ?? ''),
       evaluation: 'static',
     };
   });
@@ -102,7 +107,9 @@ Options:
   });
   report.summary = summarizeAssessments(report.assessments);
 
-  if (flags.json) {
+  if (flags.sarif) {
+    console.log(JSON.stringify(toSarif(report, registry), null, 2));
+  } else if (flags.json) {
     console.log(JSON.stringify(report, null, 2));
   } else {
     console.log(printTerminalReport(report));

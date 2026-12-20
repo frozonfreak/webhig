@@ -1,0 +1,25 @@
+{
+  "name": "@web-hig/mcp",
+  "version": "1.29.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "web-hig-mcp": "index.mjs"
+  },
+  "files": [
+    "index.mjs",
+    "contract.mjs",
+    "vendor"
+  ],
+  "scripts": {
+    "prepack": "node sync-payload.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.26.0",
+    "yaml": "^2.7.0",
+    "zod": "^3.25.0"
+  }
+}

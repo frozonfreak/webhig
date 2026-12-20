@@ -76,3 +76,7 @@ Automated Chrome 158 on Windows checked workflow link and focused disclosure vis
 - Compared against baseline commit `628ccf3366c17eb69d36a393849615c42270ae0e` (v1.14.0): normative body, Quick/Lite/Core, evaluator and 36 tracked rule/framework/schema files are unchanged after normalizing version metadata and excluding the labeled informative content-pack addition. IDs, mappings, severity, applicability and motion permissions are preserved.
 - The pre-commit version-bump command skipped because HEAD equaled its comparison ref; a separate baseline comparison confirmed 1.14.0 → 1.15.0 and the required changelog/release-note entries.
 - The browser tool timed out reaching the local HTTP fixture server. No manual matrix row is marked passed. The existing motion browser regression passing does not establish execution of these new fixtures.
+
+### Cross-engine automation
+
+The Playwright suite passed on Windows with bundled Chromium 141 and WebKit 26.0 for document landmarks, the skip link, image naming, and 320 CSS px reflow. Hybrid composition coverage continues in the existing Chromium regression. Native assistive-technology evidence is pending.

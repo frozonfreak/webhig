@@ -24,7 +24,7 @@ function read(file) {
 const higText = read('HIG.md');
 const registrySections = registrySectionsFrom(read('rules/registry.yaml'));
 const numbered = extractQuickNumberedRules(read('HIG-QUICK.md'));
-const mapYaml = read('rules/quick-rule-map.yaml');
+const mapYaml = read('rules/quick-rule-map.yaml').replace(/\r\n/g, '\n');
 const map = parseQuickRuleMapYaml(mapYaml);
 
 function clone(value) {

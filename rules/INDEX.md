@@ -1,6 +1,6 @@
 # The Web HIG — Rule Index (Level 2)
 
-**Version:** v1.28.0 · **Machine-readable:** [manifest.yaml](./manifest.yaml), [registry.yaml](./registry.yaml) · **Quick Reference:** [HIG-QUICK.md](../HIG-QUICK.md) · **Practical:** [HIG-LITE.md](../HIG-LITE.md) · **Full spec:** [HIG.md](../HIG.md)
+**Version:** v1.29.0 · **Machine-readable:** [manifest.yaml](./manifest.yaml), [registry.yaml](./registry.yaml) · **Quick Reference:** [HIG-QUICK.md](../HIG-QUICK.md) · **Practical:** [HIG-LITE.md](../HIG-LITE.md) · **Full spec:** [HIG.md](../HIG.md)
 
 This index maps rule IDs to standalone Layer 2 modules and tells agents **when** to load them. Each module is a self-contained extract; [HIG.md](../HIG.md) remains the complete normative contract (Layer 3).
 
@@ -179,3 +179,9 @@ Not every rule applies to every page. Always resolve archetype first ([§0.2](..
 | HIG-SRCH-* | — | commerce, application |
 | HIG-DEN-* | — | application |
 | HIG-MUT-002 | — | commerce, application |
+
+## Informative adapters and AI product guidance
+
+- [AI product interfaces](./ai-product.md)
+- [SvelteKit](../framework/sveltekit.md)
+- [Server-rendered HTML and HTML over the wire](../framework/server-html.md)

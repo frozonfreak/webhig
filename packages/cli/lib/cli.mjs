@@ -27,7 +27,7 @@ Examples:
 `;
 
 export async function runCli(argv) {
-  if (!argv.length || argv.includes('--help') || argv.includes('-h')) {
+  if (!argv.length || argv[0] === '--help' || argv[0] === '-h') {
     console.log(HELP);
     return 0;
   }

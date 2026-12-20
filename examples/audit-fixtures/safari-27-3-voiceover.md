@@ -12,3 +12,7 @@ Run the cases on stable Safari 27.3 with VoiceOver on supported macOS and iOS de
 | ARIA menu selection | In a representative product menu with a checked radio or checkbox item, move focus among checked and unchecked items and ordinary commands. | The announcement follows the actual checked or selected state. Moving focus through the menu does not announce every item as selected. |
 
 Remove compatibility workarounds that duplicate accessible names only after checking affected versions and assistive technologies. Use the accessibility tree and actual operation for evidence. A Safari regression alone does not establish an authoring defect. Safari and VoiceOver execution is pending.
+
+### Cross-engine automation
+
+Playwright Chromium 141 and WebKit 26.0 on Windows resolved the referenced button name and nested frame button in the accessibility fixture. Native Safari and VoiceOver execution is pending.

@@ -2,7 +2,7 @@
 
 This guide shows an **efficient** way to adopt The Web HIG in a product repo: progressive loading, thin agent rules, then lint/CI — without pasting the full contract into every prompt.
 
-**Current contract:** [HIG.md](./HIG.md) v1.28.0 (see [VERSION](./VERSION)). **Profiles:** [PROFILES.md](./PROFILES.md) · **Adopters:** [ADOPTERS.md](./ADOPTERS.md).
+**Current contract:** [HIG.md](../../HIG.md) v1.29.0 (see [VERSION](../../VERSION)). **Profiles:** [PROFILES.md](./PROFILES.md) · **Adopters:** [ADOPTERS.md](./ADOPTERS.md).
 
 ---
 
@@ -10,20 +10,20 @@ This guide shows an **efficient** way to adopt The Web HIG in a product repo: pr
 
 | Layer | File | Load when |
 | --- | --- | --- |
-| **1 — Quick Reference** | [HIG-QUICK.md](./HIG-QUICK.md) | **Every UI/CSS/front-end task** (default, ~5 min) |
-| **2 — Practical** | [HIG-LITE.md](./HIG-LITE.md) + [rules/](./rules/) + [framework/](./framework/) | Building features — rule IDs, topic modules, archetype packs |
-| **3 — Full specification** | [HIG.md](./HIG.md) | Edge cases, spec conflicts, normative detail |
+| **1 — Quick Reference** | [HIG-QUICK.md](../../HIG-QUICK.md) | **Every UI/CSS/front-end task** (default, ~5 min) |
+| **2 — Practical** | [HIG-LITE.md](../../HIG-LITE.md) + [rules/](../../rules) + [framework/](../../framework) | Building features — rule IDs, topic modules, archetype packs |
+| **3 — Full specification** | [HIG.md](../../HIG.md) | Edge cases, spec conflicts, normative detail |
 
-**Preamble:** [HIG-CORE.md](./HIG-CORE.md) — session start (philosophy, vocabulary, archetypes).
+**Preamble:** [HIG-CORE.md](../../HIG-CORE.md) — session start (philosophy, vocabulary, archetypes).
 
-For reviews of multiple elements in one task, use the [informative journey procedure](./HIG-QUICK.md#compositional-integrity-informative). The agent templates and editor skill route to this section in all three profiles.
+For reviews of multiple elements in one task, use the [informative journey procedure](../../HIG-QUICK.md#compositional-integrity-informative). The agent templates and editor skill route to this section in all three profiles.
 
 **Do not** dump all of `HIG.md` into every system prompt. Agents work better with:
 
-1. [HIG-QUICK.md](./HIG-QUICK.md) as default context (Layer 1) — *"Follow The Web HIG Quick Reference."*
-2. [HIG-LITE.md](./HIG-LITE.md) + topic modules when building features (Layer 2)
+1. [HIG-QUICK.md](../../HIG-QUICK.md) as default context (Layer 1) — *"Follow The Web HIG Quick Reference."*
+2. [HIG-LITE.md](../../HIG-LITE.md) + topic modules when building features (Layer 2)
 3. A short always-on agent rule (archetype + Layer 7 YAML)
-4. [HIG.md](./HIG.md) only for edge cases (Layer 3)
+4. [HIG.md](../../HIG.md) only for edge cases (Layer 3)
 5. CI as the hard backstop (Layer 8)
 
 ---
@@ -57,7 +57,7 @@ npx @web-hig/install --editors cursor      # one editor
 npx @web-hig/install --dry-run
 ```
 
-Package docs: [packages/install/README.md](./packages/install/README.md). Manual copy remains below.
+Package docs: [packages/install/README.md](../../packages/install/README.md). Manual copy remains below.
 
 ---
 
@@ -69,7 +69,7 @@ Pick one pinning strategy and stick to it:
 | --- | --- |
 | **Vendor copy** | Fastest: copy `HIG-QUICK.md`, `HIG-LITE.md`, `HIG.md`, `VERSION`, `rules/`, and `framework/` into e.g. `docs/hig/` |
 | **Git submodule / subtree** | You want upstream pulls without manual copy |
-| **Raw URL pin** | Agent rules link to tagged release files (e.g. `.../blob/v1.28.0/HIG-LITE.md`) |
+| **Raw URL pin** | Agent rules link to tagged release files (e.g. `.../blob/v1.29.0/HIG-LITE.md`) |
 
 **Minimum pin set for agents:**
 
@@ -83,7 +83,7 @@ Pick one pinning strategy and stick to it:
 | `framework/*.md` | Framework adapters (React, Next, Vue, Nuxt, Astro) |
 | `rules/INDEX.md` | Human-readable rule index |
 
-Copy the root [VERSION](./VERSION) file into your pin directory (e.g. `docs/hig/VERSION`) so upgrades are intentional.
+Copy the root [VERSION](../../VERSION) file into your pin directory (e.g. `docs/hig/VERSION`) so upgrades are intentional.
 
 ---
 
@@ -94,7 +94,7 @@ Create a short product-local scope file (example: `docs/hig-scope.md`):
 ```markdown
 # HIG scope for this product
 
-Pinned contract: The Web HIG v1.28.0
+Pinned contract: The Web HIG v1.29.0
 - Quick Reference: `docs/hig/HIG-QUICK.md`
 - Practical guide: `docs/hig/HIG-LITE.md`
 - Full spec: `docs/hig/HIG.md`
@@ -108,7 +108,7 @@ Pinned contract: The Web HIG v1.28.0
 | `/app/*`, `/admin/*` | Application | — | Server rendering + mutation state machines |
 | `/login`, `/settings` | Auth / Account | — | No decorative motion |
 
-**Surface** applies to **content** routes only (`document` default · `hybrid` · `experience`). See [rules/expressive-surface.md](./rules/expressive-surface.md) and [examples/hig-scope.example.md](./examples/hig-scope.example.md).
+**Surface** applies to **content** routes only (`document` default · `hybrid` · `experience`). See [rules/expressive-surface.md](../../rules/expressive-surface.md) and [examples/hig-scope.example.md](../../examples/hig-scope.example.md).
 
 Default for new UI: Application unless the route map says otherwise.
 ```
@@ -119,7 +119,7 @@ Agents and humans should resolve archetype **before** applying Layers 1–9 (see
 
 ## Step 3 — Wire coding agents
 
-Copy the templates under [`examples/agent-rules/`](./examples/agent-rules/) and the canonical skill under [`skills/web-hig/`](./skills/web-hig/) into your product repo — or let `npx @web-hig/install` do it. Keep the always-on rule **short**; default to HIG-QUICK, not the full HIG.
+Copy the templates under [`examples/agent-rules/`](../../examples/agent-rules) and the canonical skill under [`skills/web-hig/`](../../skills/web-hig) into your product repo — or let `npx @web-hig/install` do it. Keep the always-on rule **short**; default to HIG-QUICK, not the full HIG.
 
 ### Loading workflow for agents
 
@@ -263,6 +263,6 @@ npx web-hig check
 
 Keep **`web-hig.yaml` `version`** and **`docs/hig/VERSION`** aligned with the vendored contract. Preview bumps with `web-hig upgrade --dry-run`.
 
-**Maintainers** publishing from this monorepo: [packages/PUBLISHING.md](./packages/PUBLISHING.md). On release, CI runs `npm run validate` and tests, publishes `@web-hig/core`, rewrites `@web-hig/cli` to depend on the released core semver (not monorepo `file:../core`), then publishes CLI and install.
+**Maintainers** publishing from this monorepo: [packages/PUBLISHING.md](../../packages/PUBLISHING.md). On release, CI runs `npm run validate` and tests, publishes `@web-hig/core`, rewrites `@web-hig/cli` to depend on the released core semver (not monorepo `file:../core`), then publishes CLI and install.
 
-Optional consumer CI: [examples/github/workflows/web-hig-check.yml](./examples/github/workflows/web-hig-check.yml). Full Layer 8 report shape: [schema/evaluator-report.schema.json](./schema/evaluator-report.schema.json) and [examples/evaluator-report.example.json](./examples/evaluator-report.example.json).
+Optional consumer CI: [examples/github/workflows/web-hig-check.yml](../../examples/github/workflows/web-hig-check.yml). Full Layer 8 report shape: [schema/evaluator-report.schema.json](../../schema/evaluator-report.schema.json) and [examples/evaluator-report.example.json](../../examples/evaluator-report.example.json).

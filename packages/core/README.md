@@ -103,7 +103,7 @@ See [web-hig.example.yaml](https://github.com/frozonfreak/webhig/blob/main/examp
 | `printTerminalReport(report)` | Human-readable summary |
 | `severityBucketForRule(severity)` | Maps `error` → `blocking`, `warning` → `warnings`, `info` → `observations` |
 
-Finding shape aligns with [EVALUATOR.md](https://github.com/frozonfreak/webhig/blob/main/EVALUATOR.md):
+Finding shape aligns with [EVALUATOR.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/EVALUATOR.md):
 
 ```json
 {
@@ -148,7 +148,7 @@ Normative source: [HIG.md](https://github.com/frozonfreak/webhig/blob/main/HIG.m
 | [`@web-hig/cli`](../cli/) | `web-hig check`, `explain`, `init` |
 | [`@web-hig/install`](../install/) | Pin HIG docs and agent rules into your repo |
 
-Architecture: [NPM-TOOLING.md](https://github.com/frozonfreak/webhig/blob/main/NPM-TOOLING.md)
+Architecture: [NPM-TOOLING.md](https://github.com/frozonfreak/webhig/blob/main/docs/governance/NPM-TOOLING.md)
 
 ---
 

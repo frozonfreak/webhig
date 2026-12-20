@@ -14,7 +14,7 @@ That writes:
 
 ```
 docs/hig/
-  VERSION                 # 1.28.0
+  VERSION                 # 1.29.0
   HIG-CORE.md
   HIG-QUICK.md
 docs/hig-scope.md
@@ -22,7 +22,7 @@ docs/hig-scope.md
 .cursor/skills/web-hig/SKILL.md
 ```
 
-Manual copy: [agent-rules/cursor-hig.mdc](../agent-rules/cursor-hig.mdc). Profile: [PROFILES.md](../../PROFILES.md) — Quick Reference.
+Manual copy: [agent-rules/cursor-hig.mdc](../agent-rules/cursor-hig.mdc). Profile: [PROFILES.md](../../docs/governance/PROFILES.md) — Quick Reference.
 
 ---
 
@@ -69,6 +69,6 @@ When the team adds checkout:
 
 1. Bump to **Practical profile** — vendor `HIG-LITE.md` + `rules/`.
 2. Preload [rules/archetypes/commerce.md](../../rules/archetypes/commerce.md) for `/checkout`.
-3. Read [RELEASE_NOTES.md](../../RELEASE_NOTES.md) before changing `VERSION`.
+3. Read [RELEASE_NOTES.md](../../docs/governance/RELEASE_NOTES.md) before changing `VERSION`.
 
-List the product on [ADOPTERS.md](../../ADOPTERS.md) when pins are public.
+List the product on [ADOPTERS.md](../../docs/governance/ADOPTERS.md) when pins are public.

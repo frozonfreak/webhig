@@ -28,6 +28,17 @@ process.chdir(tmp);
 try {
   const code = await runCheck(['--strict']);
   assert.equal(code, 1, 'expected blocking finding to fail check');
+  const output = [];
+  const originalLog = console.log;
+  console.log = (line) => output.push(line);
+  try {
+    assert.equal(await runCheck(['--strict', '--sarif']), 1);
+  } finally {
+    console.log = originalLog;
+  }
+  const { runs } = JSON.parse(output.join('\n'));
+  assert.equal(runs[0].results[0].ruleId, 'HIG-MOT-001');
+  assert.equal(runs[0].results[0].locations[0].physicalLocation.artifactLocation.uri, 'src/bad.css');
 } finally {
   process.chdir(prevCwd);
   delete process.env.WEB_HIG_ROOT;

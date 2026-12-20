@@ -55,7 +55,7 @@ function repoPath(filePath) {
 
 function walkFiles(dir, predicate, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === '.git' || entry.name === 'node_modules') continue;
+    if (['.git', 'node_modules', 'dist', 'vendor'].includes(entry.name)) continue;
     const filePath = path.join(dir, entry.name);
     if (entry.isDirectory()) {
       walkFiles(filePath, predicate, out);
@@ -92,6 +92,14 @@ function markdownHeadingSlugs(filePath) {
 
 // --- VERSION sync ---
 const versionFile = read('VERSION').trim();
+if (!/^\d+\.\d+\.\d+$/.test(versionFile)) fail('VERSION must be X.Y.Z');
+if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME !== 'v' + versionFile) {
+  fail('Release tag must be v' + versionFile);
+}
+const skillPin = read('skills/web-hig/SKILL.md').match(
+  /^Pinned contract: The Web HIG v(\S+)\s*$/m,
+)?.[1];
+if (skillPin !== versionFile) fail('skills/web-hig/SKILL.md must pin v' + versionFile);
 const manifestYaml = read('rules/manifest.yaml');
 const manifestVersion = manifestYaml.match(/^version:\s*"([^"]+)"/m)?.[1];
 const higVersion = extractVersionFromTitle(read('HIG.md'));
@@ -119,11 +127,12 @@ if (!exists('HIG-QUICK.md')) {
   fail('missing HIG-QUICK.md (Layer 1 Quick Reference)');
 }
 
-for (const pkgRel of [
-  'packages/install/package.json',
-  'packages/core/package.json',
-  'packages/cli/package.json',
-]) {
+const workspaceManifests = fs
+  .readdirSync(path.join(root, 'packages'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .map((entry) => 'packages/' + entry.name + '/package.json')
+  .filter(exists);
+for (const pkgRel of ['package.json', ...workspaceManifests]) {
   if (!exists(pkgRel)) continue;
   const pkg = JSON.parse(read(pkgRel));
   if (pkg.version !== versionFile) {
@@ -179,7 +188,7 @@ for (const file of [
   'rules/evaluator-dimensions.yaml',
   'schema/evaluator-report.schema.json',
   'examples/evaluator-report.example.json',
-  'EVALUATOR.md',
+  'docs/governance/EVALUATOR.md',
 ]) {
   if (!exists(file)) fail(`missing ${file}`);
 }
@@ -500,7 +509,12 @@ if (docsIndex) {
   const jsonLd = docsIndex.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   if (jsonLd) {
     try {
-      JSON.parse(jsonLd[1]);
+      const graph = JSON.parse(jsonLd[1]);
+      for (const node of graph['@graph'] ?? [graph]) {
+        if (node.version !== undefined && node.version !== versionFile) {
+          fail('docs/index.html JSON-LD version must be ' + versionFile);
+        }
+      }
     } catch {
       fail('docs/index.html JSON-LD is not valid JSON');
     }
@@ -557,13 +571,15 @@ if (exists(devtoIntro)) {
 }
 
 // --- Adopters reference implementations pin current VERSION ---
-const adoptersText = exists('ADOPTERS.md') ? read('ADOPTERS.md') : '';
+const adoptersText = exists('docs/governance/ADOPTERS.md')
+  ? read('docs/governance/ADOPTERS.md')
+  : '';
 if (adoptersText) {
   const refBlock = adoptersText.split('## Community adopters')[0] ?? adoptersText;
   for (const label of ['HIG documentation site', 'Live demo (Aruvi Flow)', 'This repository']) {
     const row = refBlock.split('\n').find((line) => line.includes(label));
     if (row && !row.includes(docsVersionLabel)) {
-      fail(`ADOPTERS.md reference row "${label}" must pin ${docsVersionLabel}`);
+      fail(`docs/governance/ADOPTERS.md reference row "${label}" must pin ${docsVersionLabel}`);
     }
   }
 }

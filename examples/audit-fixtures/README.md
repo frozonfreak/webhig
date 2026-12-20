@@ -45,3 +45,7 @@ For landing-page semantics, responsive review and scoped enhancement/reduced-mot
 | [`accname/css-generated-content.html`](./accname/css-generated-content.html) | CSS `::before` / `::after` in name computation |
 | [`accname/prohibited-name-role.html`](./accname/prohibited-name-role.html) | Roles that prohibit naming |
 | [`accname/complex-referenced-content.html`](./accname/complex-referenced-content.html) | List, table, tree, and canvas content inside `aria-labelledby` / `aria-describedby` targets |
+
+## Automated browser checks
+
+Run npm run test:browser with Playwright Chromium and WebKit installed. The suite checks document semantics and reflow, reduced motion, native modal focus, accessible names, nested frames, and authored light/dark screenshot pixels. Native Safari Adaptive Dark Mode and assistive-technology runs have separate execution records.

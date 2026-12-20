@@ -1,0 +1,16 @@
+{
+  "name": "@web-hig/eslint-plugin",
+  "version": "1.29.0",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": "./index.mjs",
+  "files": [
+    "index.mjs"
+  ],
+  "peerDependencies": {
+    "eslint": "^9 || ^10"
+  }
+}

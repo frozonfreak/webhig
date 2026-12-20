@@ -12,6 +12,7 @@ import { PUBLIC_DOC_PAGES, SITE, renderSitemapXml } from './doc-site.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const docs = path.join(root, 'docs');
+const output = process.argv.includes('--publish') ? path.join(root, 'dist/pages') : docs;
 
 export { SITE };
 
@@ -23,7 +24,7 @@ function read(rel) {
 
 function writeDocs(name, contents) {
   fs.writeFileSync(
-    path.join(docs, name),
+    path.join(output, name),
     contents.endsWith('\n') ? contents : `${contents}\n`,
     'utf8',
   );
@@ -34,6 +35,31 @@ function fail(msg) {
 }
 
 const version = read('VERSION').trim();
+if (!/^\d+\.\d+\.\d+$/.test(version)) throw new Error('VERSION must be X.Y.Z');
+if (process.env.GITHUB_REF_TYPE === 'tag' && process.env.GITHUB_REF_NAME !== 'v' + version) {
+  throw new Error('Release tag must be v' + version);
+}
+if (output !== docs) {
+  // The Pages site links readers to the repository for governance documents.
+  fs.cpSync(docs, output, {
+    recursive: true,
+    filter: (source) => source !== path.join(docs, 'governance'),
+  });
+  for (const page of ['index.html', ...PUBLIC_DOC_PAGES]) {
+    const source = read('docs/' + page);
+    const stamp = source
+      .replace(/(class="version-badge">)v\d+\.\d+\.\d+(?=<)/g, '$1v' + version)
+      .replace(/(The Web HIG )v\d+\.\d+\.\d+(?= —)/g, '$1v' + version)
+      .replace(
+        /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,
+        (_, open, json, close) =>
+          open +
+          json.replace(/("version":\s*")\d+\.\d+\.\d+(?=")/g, (_, prefix) => prefix + version) +
+          close,
+      );
+    writeDocs(page, stamp);
+  }
+}
 const home = `${SITE.origin}/`;
 const sitemapUrl = `${SITE.origin}/sitemap.xml`;
 const stylesheet = `${SITE.origin}/css/site.css`;
@@ -71,7 +97,7 @@ writeDocs(
 `,
 );
 
-const index = read('docs/index.html');
+const index = fs.readFileSync(path.join(output, 'index.html'), 'utf8');
 const requiredSnippets = [
   ['canonical URL (HIG-SEO-001)', `rel="canonical" href="${home}"`],
   ['meta description (HIG-SEO-001)', 'name="description"'],
@@ -103,7 +129,7 @@ for (const page of PUBLIC_DOC_PAGES) {
     fail(`docs/${page} is missing (linked from docs/index.html navigation)`);
     continue;
   }
-  const contents = read(`docs/${page}`);
+  const contents = fs.readFileSync(path.join(output, page), 'utf8');
   const releaseLabel = `v${version}`;
   if (!contents.includes(`class="version-badge">${releaseLabel}</span>`)) {
     fail(`docs/${page} must show ${releaseLabel} in its version badge`);

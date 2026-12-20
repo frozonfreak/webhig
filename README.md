@@ -1,6 +1,6 @@
 # The Web HIG
 
-[![Version](https://img.shields.io/badge/version-1.28.0-1d4ed8)](./VERSION)
+[![Version](https://img.shields.io/badge/version-1.29.0-1d4ed8)](./VERSION)
 [![License: MIT](https://img.shields.io/github/license/frozonfreak/webhig)](./LICENSE)
 [![Try HIG Audit](https://img.shields.io/badge/Try_HIG_Audit-0f766e)](https://webhigaudit.sastha.dev)
 [![Validate HIG](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml/badge.svg)](https://github.com/frozonfreak/webhig/actions/workflows/validate.yml)
@@ -159,18 +159,18 @@ Most people only need **HIG-QUICK**.
 | Need                                        | Start here                              |
 | ------------------------------------------- | --------------------------------------- |
 | I just want to understand Web HIG           | [HIG-QUICK.md](./HIG-QUICK.md)          |
-| I want to use it in a project               | [INTEGRATION.md](./INTEGRATION.md)      |
+| I want to use it in a project               | [INTEGRATION.md](./docs/governance/INTEGRATION.md)      |
 | I use Cursor / Claude / Copilot / Windsurf  | [skills/](./skills/)                    |
 | I need individual rule IDs                  | [HIG-LITE.md](./HIG-LITE.md)            |
 | I need the complete normative specification | [HIG.md](./HIG.md)                      |
-| I want to understand why HIG exists         | [RATIONALE.md](./RATIONALE.md)          |
+| I want to understand why HIG exists         | [RATIONALE.md](./docs/governance/RATIONALE.md)          |
 | I want to audit an existing website         | [HIG Audit](https://webhigaudit.sastha.dev/) |
 
-**Current release:** [v1.28.0](https://github.com/frozonfreak/webhig/tree/v1.28.0) · [Changelog](./CHANGELOG.md) · [Release notes](./RELEASE_NOTES.md)
+**Current release:** [v1.29.0](https://github.com/frozonfreak/webhig/tree/v1.29.0) · [Changelog](./CHANGELOG.md) · [Release notes](./docs/governance/RELEASE_NOTES.md)
 
-The installer bundles the contract published on npm. Check its version with `npx @web-hig/install --version`. To pin the current tagged contract when npm trails the tag, copy the files from the tag using the [integration guide](./INTEGRATION.md#step-1--pin-the-contract-in-your-product-repo).
+The installer bundles the contract published on npm. Check its version with `npx @web-hig/install --version`. To pin the current tagged contract when npm trails the tag, copy the files from the tag using the [integration guide](./docs/governance/INTEGRATION.md#step-1--pin-the-contract-in-your-product-repo).
 
-### Native overlays and decorative corners in v1.28.0
+### Native overlays and decorative corners in v1.29.0
 
 Use [native dismissal and hints](./HIG.md#native-dialog-dismissal-and-hint-popovers-informative) with keyboard access and safeguards for unsaved work. Keep rounded corners available where CSS corner shaping is unsupported. Review both behaviors with the [audit fixtures](./examples/audit-fixtures/native-overlays-and-corners/README.md).
 
@@ -186,7 +186,7 @@ This informative guidance uses the existing 98 Quick imperatives and 76 stable r
 
 ### Interaction continuity in v1.24.0
 
-The [release notes](./RELEASE_NOTES.md) link to manual checks for returning to filtered results, correcting reviewed answers, recovering checkout, reading interactive data and preserving edits during AI regeneration.
+The [release notes](./docs/governance/RELEASE_NOTES.md) link to manual checks for returning to filtered results, correcting reviewed answers, recovering checkout, reading interactive data and preserving edits during AI regeneration.
 
 ### Agent authority in v1.23.0
 
@@ -198,19 +198,19 @@ The draft adds guidance and manual review steps for 17 techniques, including [sc
 
 ### New in v1.20.0: accessible credential flows and agent supervision
 
-Review the site’s credential launch, status, and fallback. Keep essential content available when adapting to resource pressure. Show users what a delegated agent can do and how to intervene, and allow review before generated content becomes a consequential record. This release has **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./RELEASE_NOTES.md).
+Review the site’s credential launch, status, and fallback. Keep essential content available when adapting to resource pressure. Show users what a delegated agent can do and how to intervene, and allow review before generated content becomes a consequential record. This release has **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./docs/governance/RELEASE_NOTES.md).
 
 ### New in v1.18.0: agent consumption metadata
 
-Accessibility, forms, motion, and performance rules now carry maturity, browser target, fallback, automated checks, manual checks, and a source date. Audits judge the outcome. A modern API is not a pass. `image-animation` stays an experimental technique and is not a conformance result. Core Web Vitals thresholds, WCAG mappings, and the rule count are unchanged. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./RELEASE_NOTES.md).
+Accessibility, forms, motion, and performance rules now carry maturity, browser target, fallback, automated checks, manual checks, and a source date. Audits judge the outcome. A modern API is not a pass. `image-animation` stays an experimental technique and is not a conformance result. Core Web Vitals thresholds, WCAG mappings, and the rule count are unchanged. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./docs/governance/RELEASE_NOTES.md).
 
 ### New in v1.17.0: authored color schemes and frame diagnostics
 
-Declare supported color schemes in the initial document, before JavaScript. `light dark` is the usual declaration; `light only` is an opt-out, not the default. Safari 27.3 Adaptive Dark Mode can repaint an undeclared light page, and computed styles still show the authored colors, so contrast checks need a screenshot. Long Animation Frames style and layout durations diagnose INP when the browser exposes them and do not add a pass/fail. HTML-in-Canvas stays informative. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./RELEASE_NOTES.md).
+Declare supported color schemes in the initial document, before JavaScript. `light dark` is the usual declaration; `light only` is an opt-out, not the default. Safari 27.3 Adaptive Dark Mode can repaint an undeclared light page, and computed styles still show the authored colors, so contrast checks need a screenshot. Long Animation Frames style and layout durations diagnose INP when the browser exposes them and do not add a pass/fail. HTML-in-Canvas stays informative. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./docs/governance/RELEASE_NOTES.md).
 
 ### New in v1.16.0: field metrics and scroll-driven motion
 
-Stable Core Web Vitals thresholds are unchanged. Experimental CrUX soft-navigation LCP, INP, and CLS variants must be labeled, dated by dataset month, and kept as a separate pass/fail. Scroll-driven animations (`animation-timeline`, `scroll()`, `view()`) are motion; shortening duration does not stop them. Safari 27.2 VoiceOver checks are manual fixtures, not a new author rule. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./RELEASE_NOTES.md).
+Stable Core Web Vitals thresholds are unchanged. Experimental CrUX soft-navigation LCP, INP, and CLS variants must be labeled, dated by dataset month, and kept as a separate pass/fail. Scroll-driven animations (`animation-timeline`, `scroll()`, `view()`) are motion; shortening duration does not stop them. Safari 27.2 VoiceOver checks are manual fixtures, not a new author rule. Still **98 Quick imperatives and 76 stable rule IDs**. See the [release notes](./docs/governance/RELEASE_NOTES.md).
 
 ### New in v1.15.0: Content / Marketing examples
 
@@ -220,7 +220,7 @@ The examples cover semantic hierarchy, keyboard actions, responsive information,
 
 This is an informative guidance release. Existing requirements, severity and applicability are unchanged: **98 Quick imperatives and 76 stable rule IDs**. No prescribed layout, sales CTA or universal no-JavaScript requirement is added. Manual browser and assistive-technology checks for the new fixtures remain untested; see their execution record.
 
-**[Documentation site](https://frozonfreak.github.io/webhig/)** · **[HIG Audit](https://webhigaudit.sastha.dev/)** · **[Integration guide](./INTEGRATION.md)** · **[Adopters](./ADOPTERS.md)**
+**[Documentation site](https://frozonfreak.github.io/webhig/)** · **[HIG Audit](https://webhigaudit.sastha.dev/)** · **[Integration guide](./docs/governance/INTEGRATION.md)** · **[Adopters](./docs/governance/ADOPTERS.md)**
 
 ---
 
@@ -285,7 +285,7 @@ Your design system
 Your application
 ```
 
-See [RATIONALE.md](./RATIONALE.md) for the full reasoning.
+See [RATIONALE.md](./docs/governance/RATIONALE.md) for the full reasoning.
 
 ---
 
@@ -340,7 +340,7 @@ A typical project can:
 5. reference `HIG-*` IDs during reviews where applicable
 6. progressively add automated checks
 
-For a guided adoption path, see [INTEGRATION.md](./INTEGRATION.md).
+For a guided adoption path, see [INTEGRATION.md](./docs/governance/INTEGRATION.md).
 
 For evaluating an existing interface, use **[HIG Audit](https://webhigaudit.sastha.dev/)**.
 
@@ -364,6 +364,10 @@ This repository contains the standard, machine-readable rules, agent integration
 * machine-readable manifests
 * validation fixtures
 
+### Starter lint and agent lookups
+
+Add [ESLint](./packages/eslint-plugin/README.md) and [Stylelint](./packages/stylelint-plugin/README.md) checks to your existing lint setup, send [CLI SARIF reports](./packages/cli/README.md#github-code-scanning) to GitHub code scanning, or load pinned guidance through the [MCP server](./packages/mcp/README.md).
+
 ### Separate audit tooling
 
 For website evaluation and conformance analysis, use:
@@ -374,10 +378,10 @@ For website evaluation and conformance analysis, use:
 
 See:
 
-* [ROADMAP.md](./ROADMAP.md)
-* [NPM-TOOLING.md](./NPM-TOOLING.md)
-* [MACHINE_READABLE.md](./MACHINE_READABLE.md)
-* [EVALUATOR.md](./EVALUATOR.md)
+* [ROADMAP.md](./docs/governance/ROADMAP.md)
+* [NPM-TOOLING.md](./docs/governance/NPM-TOOLING.md)
+* [MACHINE_READABLE.md](./docs/governance/MACHINE_READABLE.md)
+* [EVALUATOR.md](./docs/governance/EVALUATOR.md)
 
 ---
 
@@ -400,7 +404,7 @@ The current specification contains:
 | 8     | CI blocking / warning / observation         |
 | 9     | Security & privacy UX                       |
 
-Full index: [SPECIFICATION.md](./SPECIFICATION.md)
+Full index: [SPECIFICATION.md](./docs/governance/SPECIFICATION.md)
 
 Module index: [rules/INDEX.md](./rules/INDEX.md)
 
@@ -425,7 +429,7 @@ Content surfaces can additionally be classified as:
 
 This prevents teams and agents from blindly applying every requirement everywhere.
 
-See [SPECIFICATION.md](./SPECIFICATION.md) and [PROFILES.md](./PROFILES.md).
+See [SPECIFICATION.md](./docs/governance/SPECIFICATION.md) and [PROFILES.md](./docs/governance/PROFILES.md).
 
 ---
 
@@ -434,24 +438,24 @@ See [SPECIFICATION.md](./SPECIFICATION.md) and [PROFILES.md](./PROFILES.md).
 | Document                                     | Purpose                            |
 | -------------------------------------------- | ---------------------------------- |
 | [HIG-QUICK.md](./HIG-QUICK.md)               | Fast onboarding and everyday rules |
-| [RATIONALE.md](./RATIONALE.md)               | Why the standard exists            |
-| [SPECIFICATION.md](./SPECIFICATION.md)       | Normative layer and module index   |
+| [RATIONALE.md](./docs/governance/RATIONALE.md)               | Why the standard exists            |
+| [SPECIFICATION.md](./docs/governance/SPECIFICATION.md)       | Normative layer and module index   |
 | [HIG.md](./HIG.md)                           | Complete normative specification   |
 | [HIG-LITE.md](./HIG-LITE.md)                 | Practical rule-ID reference        |
-| [PROFILES.md](./PROFILES.md)                 | Quick, Practical and Full profiles |
-| [VERSIONING.md](./VERSIONING.md)             | Semver, pinning and upgrades       |
+| [PROFILES.md](./docs/governance/PROFILES.md)                 | Quick, Practical and Full profiles |
+| [VERSIONING.md](./docs/governance/VERSIONING.md)             | Semver, pinning and upgrades       |
 | [CHANGELOG.md](./CHANGELOG.md)               | Version history                    |
-| [RELEASE_NOTES.md](./RELEASE_NOTES.md)       | Adoption-focused release notes     |
-| [ROADMAP.md](./ROADMAP.md)                   | Standard and tooling direction     |
-| [MACHINE_READABLE.md](./MACHINE_READABLE.md) | Machine-readable contract          |
-| [EVALUATOR.md](./EVALUATOR.md)               | Evaluator and CI report contract   |
-| [INTEGRATION.md](./INTEGRATION.md)           | Project adoption guide             |
+| [RELEASE_NOTES.md](./docs/governance/RELEASE_NOTES.md)       | Adoption-focused release notes     |
+| [ROADMAP.md](./docs/governance/ROADMAP.md)                   | Standard and tooling direction     |
+| [MACHINE_READABLE.md](./docs/governance/MACHINE_READABLE.md) | Machine-readable contract          |
+| [EVALUATOR.md](./docs/governance/EVALUATOR.md)               | Evaluator and CI report contract   |
+| [INTEGRATION.md](./docs/governance/INTEGRATION.md)           | Project adoption guide             |
 | [CONTRIBUTING.md](./CONTRIBUTING.md)         | Governance and contributions       |
-| [ADOPTERS.md](./ADOPTERS.md)                 | Projects using the standard        |
+| [ADOPTERS.md](./docs/governance/ADOPTERS.md)                 | Projects using the standard        |
 | [skills/](./skills/)                         | AI coding-agent skills             |
 | [packages/install](./packages/install/)      | `npx @web-hig/install`             |
 | [examples/](./examples/)                     | Integration examples               |
-| [SHARE.md](./SHARE.md)                       | Badges and sharing                 |
+| [SHARE.md](./docs/governance/SHARE.md)                       | Badges and sharing                 |
 
 ---
 
@@ -495,7 +499,7 @@ Add the Web HIG badge to a project that follows the standard:
 [![The Web HIG](https://frozonfreak.github.io/webhig/badge.svg)](https://github.com/frozonfreak/webhig?utm_source=github_readme&utm_medium=badge&utm_campaign=share)
 ```
 
-Additional badges and attribution options are available in [SHARE.md](./SHARE.md).
+Additional badges and attribution options are available in [SHARE.md](./docs/governance/SHARE.md).
 
 ---
 
@@ -505,7 +509,7 @@ Contributions are welcome.
 
 Read [CONTRIBUTING.md](./CONTRIBUTING.md) before proposing specification changes.
 
-Code of conduct: [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md)
+Code of conduct: [CODE_OF_CONDUCT.md](.github/CODE_OF_CONDUCT.md)
 
 ---
 

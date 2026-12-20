@@ -2,7 +2,7 @@
 
 Ready-to-copy Agent Skills for coding tools. One canonical skill; copy it into the editor-native path.
 
-**Faster:** `npx @web-hig/install` copies this skill, always-on agent rules, and `HIG-QUICK.md` into a product repo. See [INTEGRATION.md](../INTEGRATION.md).
+**Faster:** `npx @web-hig/install` copies this skill, always-on agent rules, and `HIG-QUICK.md` into a product repo. See [INTEGRATION.md](../docs/governance/INTEGRATION.md).
 
 Canonical file: [web-hig/SKILL.md](./web-hig/SKILL.md)
 
