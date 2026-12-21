@@ -1,1 +1,14 @@
-{}
+{
+  "1.29.0": {
+    "content-marketing": {
+      "reviewer": "SasthaKL",
+      "date": "2026-12-21",
+      "result": "pending"
+    },
+    "safari-27-3": {
+      "reviewer": "SasthaKL",
+      "date": "2026-12-21",
+      "result": "pending"
+    }
+  }
+}
