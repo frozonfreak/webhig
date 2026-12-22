@@ -4,11 +4,17 @@ User-facing notes for each published version of The Web HIG. The brief machine-o
 
 Versions follow [Semantic Versioning](https://semver.org/). Newest first.
 
+## [v1.29.1](../../HIG.md) - 2026-12-22
+
+This patch supersedes the v1.29.0 tagged candidate without moving its tag. The full 1.29 series includes AI product guidance, SvelteKit/server-rendered HTML adapters, tall-script and offline recovery guidance, lint plugins, SARIF output, and read-only MCP tooling.
+
+Release drafts no longer require universal manual assistive-technology sign-off. The publication check blocks only required unverified reviews, critical/untriaged failed reviews and invalid evidence. Native Safari/VoiceOver and content/marketing review remain pending. Automated browser runs are separate evidence, not manual conformance. See [readiness](./READINESS.md#risk-based-manual-assistive-technology-review).
+
 ## [v1.29.0](../../HIG.md)
 
 Use the [AI product module](../../rules/ai-product.md) for streaming output, interruption, provenance, and confirmation. The SvelteKit and server-rendered HTML adapters cover progressive enhancement. Internationalization and mutation guidance now cover tall scripts and offline conflicts.
 
-Use the lint plugins for scoped static checks, the CLI SARIF report for GitHub code scanning, and the read-only MCP package for pinned agent lookups. Manual assistive-technology evidence is required before release.
+Use the lint plugins for scoped static checks, the CLI SARIF report for GitHub code scanning, and the read-only MCP package for pinned agent lookups. The original tagged candidate introduced a blanket manual sign-off gate; v1.29.1 replaces it with risk-based review.
 
 ## [v1.28.0](../../HIG.md) - 2026-12-18
 

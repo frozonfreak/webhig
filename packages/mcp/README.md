@@ -7,13 +7,13 @@ Run the stdio server with an exact contract version. The package bundles the pin
   "mcpServers": {
     "web-hig": {
       "command": "npx",
-      "args": ["-y", "@web-hig/mcp@1.29.0"]
+      "args": ["-y", "@web-hig/mcp@1.29.1"]
     }
   }
 }
 ```
 
-In Codex, run `codex mcp add web-hig -- npx -y @web-hig/mcp@1.29.0`. Use the same command and arguments in Claude Code, Cursor, or Windsurf.
+In Codex, run `codex mcp add web-hig -- npx -y @web-hig/mcp@1.29.1`. Use the same command and arguments in Claude Code, Cursor, or Windsurf.
 
 - `resolve_archetype` maps a route's primary user purpose to a manifest archetype.
 - `get_rule` retrieves rule metadata by ID, such as `HIG-A11Y-004`.
