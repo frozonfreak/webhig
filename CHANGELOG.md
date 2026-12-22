@@ -15,6 +15,11 @@ Expanded adoption notes: [RELEASE_NOTES.md](./docs/governance/RELEASE_NOTES.md).
 - Make Quick installation usable by the CLI, generate initial project configuration, preserve user settings, reject incompatible pins and malformed merge blocks before writes, and resolve `init` through its declared installer dependency.
 - Add metadata impact previews for upgrades, source-layout installation regressions, and a Windows/Linux/macOS tooling test matrix. Track remaining adoption and behavioral verification gates in [READINESS.md](./docs/governance/READINESS.md).
 
+## [1.29.1] - 2026-12-22
+
+- Replace the blanket manual assistive-technology gate with risk-based release review. Report pending advisory checks, block unresolved required checks and critical or untriaged failures, and keep automated validation mandatory.
+- Includes the 1.29.0 AI product guidance, framework adapters, static lint plugins, SARIF reports and read-only MCP tooling. Native Safari/VoiceOver and content/marketing manual reviews remain pending; no manual conformance claim is made.
+
 ## [1.29.0]
 
 - Add starter ESLint and Stylelint plugins, CLI SARIF output, and read-only MCP lookups.

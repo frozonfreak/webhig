@@ -1,4 +1,4 @@
-# The Web HIG & Product Engine Contract - v1.29.0
+# The Web HIG & Product Engine Contract - v1.29.1
 
 ## Executive Summary
 
@@ -1735,6 +1735,7 @@ Logs MUST include timestamp, actor, action, and resource — but MUST NOT includ
 
 **Release documentation:** [CHANGELOG.md](./CHANGELOG.md) (Keep a Changelog) · [RELEASE_NOTES.md](./docs/governance/RELEASE_NOTES.md) (adoption notes) · [VERSIONING.md](./docs/governance/VERSIONING.md) (semver policy).
 
+* **v1.29.1:** Risk-based manual accessibility review for releases; no normative rule changes.
 * **v1.29.0:** Adds informative AI product, tall-script, and offline recovery guidance plus SvelteKit and server-rendered HTML adapters. Ships starter lint plugins, CLI SARIF, and pinned MCP lookups.
 * **v1.28.0 (2026-12-18):** Updates informative guidance for native dialog dismissal, hint popovers, and decorative corner shapes. Adds Safari accessibility regression coverage.
 * **v1.27.0 (2026-12-11):** Adds informative trusted confirmation guidance for consequential agent actions and clarifies cross-document View Transitions as a progressive enhancement.

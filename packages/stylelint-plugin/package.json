@@ -1,6 +1,6 @@
 {
   "name": "@web-hig/stylelint-plugin",
-  "version": "1.29.0",
+  "version": "1.29.1",
   "type": "module",
   "license": "MIT",
   "engines": {

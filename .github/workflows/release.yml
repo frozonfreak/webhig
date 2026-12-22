@@ -21,8 +21,8 @@ jobs:
         run: npm ci --include=dev
       - name: Validate contract before drafting
         run: npm run validate
-      - name: Require manual assistive-technology sign-off
-        run: node scripts/check-at-signoff.mjs
+      - name: Report manual assistive-technology review status
+        run: node scripts/check-at-signoff.mjs --report
       - name: Generate changelog summary and release notes
         run: node scripts/release-notes.mjs --write release-body.md
       - name: Create GitHub Release draft

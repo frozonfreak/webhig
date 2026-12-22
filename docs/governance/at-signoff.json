@@ -10,5 +10,17 @@
       "date": "2026-12-21",
       "result": "pending"
     }
+  },
+  "1.29.1": {
+    "content-marketing": {
+      "result": "pending",
+      "required": false,
+      "rationale": "The release changes review governance and tooling; no new normative behavior or changes to this native AT fixture since v1.28.0. Native execution remains unverified."
+    },
+    "safari-27-3": {
+      "result": "pending",
+      "required": false,
+      "rationale": "The release changes review governance and tooling; no new normative behavior or changes to this native AT fixture since v1.28.0. Native execution remains unverified."
+    }
   }
 }

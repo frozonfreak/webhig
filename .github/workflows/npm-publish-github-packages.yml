@@ -91,7 +91,7 @@ jobs:
       - name: Validate repository
         run: npm run validate
 
-      - name: Require manual assistive-technology sign-off
+      - name: Check risk-based manual accessibility publication blockers
         run: node scripts/check-at-signoff.mjs
       - name: Pre-publish checklist (dry-run)
         run: |

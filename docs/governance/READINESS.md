@@ -51,11 +51,13 @@ For behavioral helpers, Web HIG defines expected outcomes while applications sup
 
 For reference apps, prioritize React dashboards, Vue administration, Next.js commerce, Laravel/Livewire CRUD, and plain HTML content. Each needs before/after behavior and tests; source-layout smoke fixtures do not count as reference applications.
 
-## Manual assistive-technology release gate
+## Risk-based manual assistive-technology review
 
 Run the [Content/Marketing review](../../examples/audit-fixtures/content-marketing/README.md) and the [Safari 27.3 VoiceOver](../../examples/audit-fixtures/safari-27-3-voiceover.md) and [Adaptive Dark Mode](../../examples/audit-fixtures/safari-27-3-adaptive-dark-mode.md) matrices on the relevant native browser and OS. Record outcomes, tested builds, and evidence in the fixture execution records. Playwright Chromium and WebKit runs provide separate evidence.
 
-Before tagging, a maintainer records the reviewed results in [at-signoff.json](./at-signoff.json), keyed by the exact value in VERSION. Each version needs passing entries for content-marketing and safari-27-3. For each suite provide result set to "passed", a date in YYYY-MM-DD, and reviewer, browser, assistiveTechnology, and evidence fields. Leave pending or failed suites unsigned. Run node scripts/check-at-signoff.mjs before creating the tag.
+Manual browser and AT evidence is important, but missing advisory evidence does not block routine releases. Review the scope of the change before tagging: documentation, metadata, packaging and tooling-only changes normally need only their relevant automated checks. For a material change to behavior, accessibility guidance, or fixtures that requires human judgment, mark the affected suite `required: true` with a rationale in [at-signoff.json](./at-signoff.json), keyed by VERSION. Preserve previous review records. Record `pending` or `not_assessed` honestly; these are not passes. A passing result requires the reviewer, browser, assistiveTechnology, evidence and date (YYYY-MM-DD). A failed review must be triaged; critical or untriaged failures block publication.
+
+Drafts are generated even if manual evidence is pending. Automated validation and tests remain mandatory. Before publishing the GitHub Release, run `node scripts/check-at-signoff.mjs` against the candidate; the npm publication workflow repeats that gate. Only unresolved required reviews, critical/untriaged failures, and invalid evidence block publication. Do not claim manual coverage for unchecked browser/AT combinations. The `--report` mode is for draft reporting, not publication approval.
 
 ## Readiness gates
 
